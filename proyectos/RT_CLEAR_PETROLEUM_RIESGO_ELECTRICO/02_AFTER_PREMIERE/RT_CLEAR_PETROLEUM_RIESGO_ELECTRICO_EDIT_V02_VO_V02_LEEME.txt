@@ -1,0 +1,15 @@
+﻿RIESGO ELÉCTRICO - CAMBIO DE VOZ (01/12)
+
+Proyecto: RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_V01.prproj (sin guardar después del cambio).
+Secuencia vigente: RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02
+  A1  70 tomas nuevas (03_AI/02_VO/ELEVEN_V4, archivos _V02), Lionel con tags variados, a 0 dB.
+  Video, gráficas, música y duración: sin cambios.
+Respaldo con la voz anterior: RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02_VO_V01
+
+UBICACIÓN
+  Cada frase arranca donde arrancaba la anterior, con corrimientos de hasta 0,4 s
+  para que no se encimen. La toma 3 entra apenas antes del corte.
+
+A TENER EN CUENTA
+  El XML EDIT_V02 sigue apuntando a la voz anterior.
+  Las gráficas de la secuencia se calcularon con la voz anterior.

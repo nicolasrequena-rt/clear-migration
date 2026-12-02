@@ -1,0 +1,570 @@
+[
+ {
+  "n": 1,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC00 · El olor que se fue",
+  "texto": "Mañana en el yacimiento. Yamila pasa cerca de los tanques.",
+  "prompt": "[neutral] Mañana en el yacimiento. Yamila pasa cerca de los tanques."
+ },
+ {
+  "n": 2,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC00 · El olor que se fue",
+  "texto": "De pronto siente un olor fuerte, como a huevo podrido.",
+  "prompt": "[concerned] De pronto siente un olor fuerte, como a huevo podrido."
+ },
+ {
+  "n": 3,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC00 · El olor que se fue",
+  "texto": "Al rato, casi no lo siente.",
+  "prompt": "[thoughtful] Al rato, casi no lo siente."
+ },
+ {
+  "n": 4,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC00 · El olor que se fue",
+  "texto": "Pero el detector fijo sigue marcando una alarma.",
+  "prompt": "[confident] Pero el detector fijo sigue marcando una alarma."
+ },
+ {
+  "n": 5,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC00 · El olor que se fue",
+  "texto": "Gabriela, de HSE, la ubica del lado de donde viene el viento.",
+  "prompt": "[confident] Gabriela, de H-S-E, la ubica del lado de donde viene el viento."
+ },
+ {
+  "n": 6,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC00 · El olor que se fue",
+  "texto": "El olor puede apagarse, y el peligro seguir ahí.",
+  "prompt": "[focused] El olor puede apagarse, y el peligro seguir ahí."
+ },
+ {
+  "n": 7,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "En la base, Gabriela empieza por lo básico: el aire.",
+  "prompt": "[neutral] En la base, Gabriela empieza por lo básico: el aire."
+ },
+ {
+  "n": 8,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "Agente de riesgo es todo lo que puede causar daño.",
+  "prompt": "[confident] Agente de riesgo es todo lo que puede causar daño."
+ },
+ {
+  "n": 9,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "La ley diecinueve mil quinientos ochenta y siete cuida el aire laboral.",
+  "prompt": "[confident] La ley diecinueve mil quinientos ochenta y siete cuida el aire laboral."
+ },
+ {
+  "n": 10,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "La resolución doscientos noventa y cinco fija límites para las sustancias.",
+  "prompt": "[neutral] La resolución doscientos noventa y cinco fija límites para las sustancias."
+ },
+ {
+  "n": 11,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "Respirable: oxígeno entre diecinueve coma cinco y veintitrés por ciento.",
+  "prompt": "[confident] Respirable: oxígeno entre diecinueve coma cinco y veintitrés por ciento."
+ },
+ {
+  "n": 12,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "Fuera de ese rango, o sobre el límite, la atmósfera es peligrosa.",
+  "prompt": "[confident] Fuera de ese rango, o sobre el límite, la atmósfera es peligrosa."
+ },
+ {
+  "n": 13,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "Más grave: inmediatamente peligroso para la vida y la salud.",
+  "prompt": "[concerned] Más grave: inmediatamente peligroso para la vida y la salud."
+ },
+ {
+  "n": 14,
+  "seg": 6,
+  "plano": "Primer plano",
+  "modulo": "SC01 · Cuándo el aire es peligroso",
+  "texto": "Sin equipo, es el máximo del que podrías escapar en treinta minutos sin daño irreversible.",
+  "prompt": "[confident] Sin equipo, es el máximo del que podrías escapar en treinta minutos sin daño irreversible."
+ },
+ {
+  "n": 15,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "Un contaminante puede llegar al aire como polvo, humo, gas o vapor.",
+  "prompt": "[confident] Un contaminante puede shegar al aire como polvo, humo, gas o vapor."
+ },
+ {
+  "n": 16,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "Y puede irritar, corroer, asfixiar o intoxicar.",
+  "prompt": "[concerned] Y puede irritar, corroer, asfixiar o intoxicar."
+ },
+ {
+  "n": 17,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "El polvo nace de procesos mecánicos o naturales.",
+  "prompt": "[neutral] El polvo nace de procesos mecánicos o naturales."
+ },
+ {
+  "n": 18,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "El humo viene de una combustión incompleta. Al soldar, hay humo metálico.",
+  "prompt": "[confident] El humo viene de una combustión incompleta. Al soldar, hay humo metálico."
+ },
+ {
+  "n": 19,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "La niebla son gotitas de líquido, como de aceite.",
+  "prompt": "[confident] La niebla son gotitas de líquido, como de aceite."
+ },
+ {
+  "n": 20,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "El gas no tiene forma fija. El vapor viene de líquidos o sólidos.",
+  "prompt": "[focused] El gas no tiene forma fija. El vapor viene de líquidos o sólidos."
+ },
+ {
+  "n": 21,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "Cuanto más chica la partícula, más profundo puede llegar.",
+  "prompt": "[thoughtful] Cuanto más chica la partícula, más profundo puede shegar."
+ },
+ {
+  "n": 22,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "Las gruesas quedan arriba, las finas llegan al pulmón, las ultrafinas, a la sangre.",
+  "prompt": "[confident] Las gruesas quedan arriba, las finas shegan al pulmón, las ultrafinas, a la sangre."
+ },
+ {
+  "n": 23,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC02 · Qué flota en el aire",
+  "texto": "En aire quieto, una gotita diminuta tarda horas en caer.",
+  "prompt": "[thoughtful] En aire quieto, una gotita diminuta tarda horas en caer."
+ },
+ {
+  "n": 24,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Un ejemplo clave en el petróleo: el sulfuro de hidrógeno.",
+  "prompt": "[confident] Un ejemplo clave en el petróleo: el sulfuro de hidrógeno."
+ },
+ {
+  "n": 25,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "El efecto depende del tiempo, la frecuencia, la concentración y tu sensibilidad.",
+  "prompt": "[confident] El efecto depende del tiempo, la frecuencia, la concentración y tu sensibilidad."
+ },
+ {
+  "n": 26,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Una exposición aguda puede paralizar tu respiración.",
+  "prompt": "[concerned] Una exposición aguda puede paralizar tu respiración."
+ },
+ {
+  "n": 27,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Puede dar dolor de cabeza, mareos y confusión.",
+  "prompt": "[concerned] Puede dar dolor de cabeza, mareos y confusión."
+ },
+ {
+  "n": 28,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Con concentraciones altas, en segundos podés perder la conciencia.",
+  "prompt": "[focused] Con concentraciones altas, en segundos podés perder la conciencia."
+ },
+ {
+  "n": 29,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "La muerte puede ser inmediata.",
+  "prompt": "[concerned] La muerte puede ser inmediata."
+ },
+ {
+  "n": 30,
+  "seg": 3,
+  "plano": "Plano detalle",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Y el olfato se fatiga.",
+  "prompt": "[thoughtful] Y el olfato se fatiga."
+ },
+ {
+  "n": 31,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Más frecuente es la intoxicación crónica: pequeñas cantidades, mucho tiempo.",
+  "prompt": "[confident] Más frecuente es la intoxicación crónica: pequeñas cantidades, mucho tiempo."
+ },
+ {
+  "n": 32,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Puede traer náuseas, tos persistente y bronquitis crónica.",
+  "prompt": "[focused] Puede traer náuseas, tos persistente y bronquitis crónica."
+ },
+ {
+  "n": 33,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Para ocho horas, el límite es diez partes por millón.",
+  "prompt": "[confident] Para ocho horas, el límite es diez partes por millón."
+ },
+ {
+  "n": 34,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "El promedio de quince minutos nunca debe pasar quince partes por millón.",
+  "prompt": "[confident] El promedio de quince minutos nunca debe pasar quince partes por millón."
+ },
+ {
+  "n": 35,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC03 · El sulfuro de hidrógeno",
+  "texto": "Desde cinco partes por millón, ya se aplican medidas y controles.",
+  "prompt": "[focused] Desde cinco partes por millón, ya se aplican medidas y controles."
+ },
+ {
+  "n": 36,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "Antes de pensar en la máscara, hay un orden para controlar.",
+  "prompt": "[confident] Antes de pensar en la máscara, hay un orden para controlar."
+ },
+ {
+  "n": 37,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "Primero, ingeniería: actuar sobre equipos e instalaciones, como la detección fija.",
+  "prompt": "[neutral] Primero, ingeniería: actuar sobre equipos e instalaciones, como la detección fija."
+ },
+ {
+  "n": 38,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "En la fuente: sustituir, aislar o mantener preventivamente.",
+  "prompt": "[confident] En la fuente: sustituir, aislar o mantener preventivamente."
+ },
+ {
+  "n": 39,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "Segundo, controles administrativos: procedimientos, capacitación, ATS, señalización y rotación.",
+  "prompt": "[neutral] Segundo, controles administrativos: procedimientos, capacitación, A-T-S, señalización y rotación."
+ },
+ {
+  "n": 40,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "El EPP es la última barrera entre vos y el peligro.",
+  "prompt": "[confident] El E-P-P es la última barrera entre vos y el peligro."
+ },
+ {
+  "n": 41,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "En el camino del aire: más distancia, barreras o cambiar su dirección.",
+  "prompt": "[confident] En el camino del aire: más distancia, barreras o cambiar su dirección."
+ },
+ {
+  "n": 42,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC04 · Controles antes de la máscara",
+  "texto": "Y mirá el viento: ubicate donde aleje el contaminante de vos.",
+  "prompt": "[focused] Y mirá el viento: ubicate donde aleje el contaminante de vos."
+ },
+ {
+  "n": 43,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "El respirador está diseñado para protegerte de lo que respirás.",
+  "prompt": "[neutral] El respirador está diseñado para protegerte de lo que respirás."
+ },
+ {
+  "n": 44,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "La media máscara cubre nariz y boca.",
+  "prompt": "[neutral] La media máscara cubre nariz y boca."
+ },
+ {
+  "n": 45,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "La máscara completa cubre además los ojos y la barbilla.",
+  "prompt": "[confident] La máscara completa cubre además los ojos y la barbilla."
+ },
+ {
+  "n": 46,
+  "seg": 3,
+  "plano": "Plano detalle",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "El filtro retiene sólidos y aerosoles.",
+  "prompt": "[confident] El filtro retiene sólidos y aerosoles."
+ },
+ {
+  "n": 47,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Filtros y cartuchos cambian según el contaminante: elegí el que corresponde.",
+  "prompt": "[focused] Filtros y cartuchos cambian según el contaminante: elegí el que corresponde."
+ },
+ {
+  "n": 48,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "El sello facial impide que entren contaminantes por los bordes.",
+  "prompt": "[neutral] El sello facial impide que entren contaminantes por los bordes."
+ },
+ {
+  "n": 49,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Tiene que sellar aunque transpires, hables o muevas el cuello.",
+  "prompt": "[focused] Tiene que sellar aunque transpires, hables o muevas el cuello."
+ },
+ {
+  "n": 50,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Reduce tu exposición a un nivel aceptable, no a cero.",
+  "prompt": "[confident] Reduce tu exposición a un nivel aceptable, no a cero."
+ },
+ {
+  "n": 51,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Si falta oxígeno y hay gases tóxicos, corresponde un equipo autónomo.",
+  "prompt": "[confident] Si falta oxígeno y hay gases tóxicos, corresponde un equipo autónomo."
+ },
+ {
+  "n": 52,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Te da aire limpio, independiente del ambiente, y regula la presión.",
+  "prompt": "[neutral] Te da aire limpio, independiente del ambiente, y regula la presión."
+ },
+ {
+  "n": 53,
+  "seg": 3,
+  "plano": "Plano detalle",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Después de usarlo, retirá filtros y cartuchos.",
+  "prompt": "[focused] Después de usarlo, retirá filtros y cartuchos."
+ },
+ {
+  "n": 54,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Lavá la pieza facial en solución tibia, con cepillo suave.",
+  "prompt": "[confident] Lavá la pieza facial en solución tibia, con cepillo suave."
+ },
+ {
+  "n": 55,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Desinfectala, enjuagala y secala al aire en un lugar limpio.",
+  "prompt": "[confident] Desinfectala, enjuagala y secala al aire en un lugar limpio."
+ },
+ {
+  "n": 56,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Inspeccionala: lo dañado se repara o se cambia.",
+  "prompt": "[neutral] Inspeccionala: lo dañado se repara o se cambia."
+ },
+ {
+  "n": 57,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El equipo correcto y cuidado",
+  "texto": "Guardala embolsada, lejos del área contaminada.",
+  "prompt": "[confident] Guardala embolsada, lejos del área contaminada."
+ },
+ {
+  "n": 58,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "En un simulacro, Aníbal hace de víctima junto a los tanques.",
+  "prompt": "[focused] En un simulacro, Aníbal hace de víctima junto a los tanques."
+ },
+ {
+  "n": 59,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "Con equipo autónomo, las rescatistas sacan a la víctima de la zona contaminada.",
+  "prompt": "[confident] Con equipo autónomo, las rescatistas sacan a la víctima de la zona contaminada."
+ },
+ {
+  "n": 60,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "Gabriela activa el rol de llamada: urgencia a coordinación.",
+  "prompt": "[confident] Gabriela activa el rol de llamada: urgencia a coordinación."
+ },
+ {
+  "n": 61,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "Que la víctima no se esfuerce. Hacele inhalar oxígeno a baja presión.",
+  "prompt": "[neutral] Que la víctima no se esfuerce. Hacele inhalar oxígeno a baja presión."
+ },
+ {
+  "n": 62,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "Sacá la ropa contaminada y lavá con agua los ojos irritados.",
+  "prompt": "[confident] Sacá la ropa contaminada y lavá con agua los ojos irritados."
+ },
+ {
+  "n": 63,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "Inconsciente y sin respirar: aflojá cuello y cinturón e iniciá respiración artificial.",
+  "prompt": "[concerned] Inconsciente y sin respirar: aflojá cuello y cinturón e iniciá respiración artificial."
+ },
+ {
+  "n": 64,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC06 · Simulacro de rescate",
+  "texto": "Y seguí hasta que llegue asistencia.",
+  "prompt": "[confident] Y seguí hasta que shegue asistencia."
+ },
+ {
+  "n": 65,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: confiar en tu nariz. Correcto: respetar la alarma.",
+  "prompt": "[focused] Error: confiar en tu nariz. [short pause] [confident] Correcto: respetar la alarma."
+ },
+ {
+  "n": 66,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: usar cualquier filtro. Correcto: elegirlo según el contaminante.",
+  "prompt": "[focused] Error: usar cualquier filtro. [short pause] [confident] Correcto: elegirlo según el contaminante."
+ },
+ {
+  "n": 67,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: guardar la máscara sucia. Correcto: limpia, seca y embolsada.",
+  "prompt": "[neutral] Error: guardar la máscara sucia. [short pause] [confident] Correcto: limpia, seca y embolsada."
+ },
+ {
+  "n": 68,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: quedarte donde llega el gas. Correcto: donde el viento lo aleja.",
+  "prompt": "[focused] Error: quedarte donde shega el gas. [short pause] [confident] Correcto: donde el viento lo aleja."
+ },
+ {
+  "n": 69,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Conocé el aire, controlá la fuente y usá el equipo correcto.",
+  "prompt": "[confident] Conocé el aire, controlá la fuente y usá el equipo correcto."
+ },
+ {
+  "n": 70,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Que ya no lo huelas no significa que no esté.",
+  "prompt": "[neutral] Que ya no lo huelas no significa que no esté."
+ },
+ {
+  "n": 71,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Mirá el viento, protegé tu respiración y volvé a casa.",
+  "prompt": "[focused] Mirá el viento, protegé tu respiración y volvé a casa."
+ }
+]

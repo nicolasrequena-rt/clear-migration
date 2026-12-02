@@ -1,0 +1,44 @@
+RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION · GRAFICAS RENDERIZADAS (sincronizadas con EDIT V01)
+================================================================================
+
+Edit de referencia: 04_WIP\EDITS\RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_V01.mp4 (6:20, 24 fps)
+Todas las gráficas: 1920x1080, 24 fps, ProRes 4444 con canal alfa (straight), color Rec.709.
+
+CONTENIDO
+---------
+1) RT_..._EDIT_V01_CON_GRAFICAS_REFERENCIA.mp4
+   Tu edit con todas las gráficas encima. Es solo para mirar; no usar para finalizar.
+
+2) RT_..._GRAFICAS_COMPLETO_ALPHA_PRORES4444_V01.mov
+   Una sola pieza de 6:20 con todas las gráficas en su lugar y fondo transparente.
+   Si preferís una sola capa en lugar de 56 clips: ponela en V2 desde el cuadro 0 y listo.
+
+3) INDIVIDUALES\RT_..._GFX_T##_NOMBRE_PRORES4444.mov
+   Una gráfica por archivo (56 en total). Cada una arranca y termina donde corresponde
+   dentro del edit (la gráfica entra con la palabra de la VO y sale al terminar la frase).
+
+4) RT_..._GRAFICAS_PREMIERE_V01.xml
+   Secuencia de Premiere solo con las gráficas (2 pistas de video, 56 clips y un marcador
+   por clip), cada clip en su cuadro exacto del edit. Duración: 9121 cuadros = 6:20.
+
+5) render_manifest.json
+   Cuadro de inicio y cantidad de cuadros de cada clip (por si hace falta rearmar algo).
+
+CÓMO USAR EL XML EN PREMIERE
+----------------------------
+1. Archivo > Importar... y elegir el .xml. Aparece la secuencia
+   "RT_CLEAR_PLAN_DE_EVACUACION_GRAFICAS_V01" y una carpeta con los 56 clips.
+2. Abrir esa secuencia, Ctrl+A (seleccionar todo) y Ctrl+C.
+3. Ir a tu secuencia del edit, dejar el cabezal en 00:00:00:00, activar como destino las
+   pistas V2 y V3 (apagar el destino de V1 y la pista de audio) y pegar con Ctrl+V.
+   Los clips mantienen su posición relativa, así que quedan exactos sobre el edit.
+   (Si tus V2/V3 tienen contenido, usá pistas más altas: lo único que importa es pegar en 00:00.)
+4. Si Premiere pide "Vincular medios", apuntar a la carpeta INDIVIDUALES. Los archivos
+   deben quedarse donde están o moverse todos juntos.
+
+NOTAS
+-----
+- El alfa de ProRes 4444 lo lee Premiere sin ajustes; no hace falta "Interpretar material".
+- Las gráficas llevan una sombra oscura suave de fondo (scrim) para legibilidad: ya está
+  dentro del alfa de cada clip. Si se la quiere quitar, hay que volver a renderizar sin scrim.
+- Fuente de las gráficas: 04_WIP\GRAFICAS\GRAFICAS_SYNC_EDIT_V01.html

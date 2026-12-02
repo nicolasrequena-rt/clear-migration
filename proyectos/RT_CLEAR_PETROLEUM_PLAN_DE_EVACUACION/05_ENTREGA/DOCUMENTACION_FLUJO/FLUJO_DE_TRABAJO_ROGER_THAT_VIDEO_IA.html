@@ -1,0 +1,547 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flujo de Producción IA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Concepto: mapa interactivo de producción. Pasos = nodos arrastrables unidos por conectores animados;
+   las revisiones humanas (G1–G7) son nodos rojos con dos salidas: aprobado avanza, rechazado vuelve.
+   Marca: Pantone 1805C #D41920 y 5463C #003745, Montserrat. */
+:root{
+  --bg:#f3f6f7; --panel:#ffffff; --panel2:#e8f0f2; --fg:#06303c; --muted:#4d6b75; --line:#cbdadf;
+  --petro:#003745; --red:#d41920; --redsoft:#fbe7e8; --redtxt:#b3121a;
+  --cv:#e4edf0; --dots:rgba(0,55,69,.14); --band:rgba(255,255,255,.62); --edge:#6f929d;
+  --skill:#0b6b5c; --mcp:#5a3fc0; --model:#a15a00; --cli:#2b5fa8;
+  --skillbg:#e2f3ef; --mcpbg:#ece8fb; --modelbg:#fbeeda; --clibg:#e3edf9;
+  --shadow:0 1px 0 rgba(0,55,69,.05),0 10px 26px rgba(0,55,69,.10);
+  --display:'Montserrat','Segoe UI',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#021a22; --panel:#07303b; --panel2:#0a3d4b; --fg:#e6f1f4; --muted:#96b5be; --line:#16505f;
+  --redsoft:#3a1a22; --redtxt:#ff7a7f;
+  --cv:#00242e; --dots:rgba(255,255,255,.09); --band:rgba(7,48,59,.55); --edge:#5b93a3;
+  --skill:#6fe0c8; --mcp:#b7a6ff; --model:#ffbf6b; --cli:#8fbcf5;
+  --skillbg:#0c3f3c; --mcpbg:#2a2358; --modelbg:#4a3213; --clibg:#12335a;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 12px 30px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#021a22; --panel:#07303b; --panel2:#0a3d4b; --fg:#e6f1f4; --muted:#96b5be; --line:#16505f;
+  --redsoft:#3a1a22; --redtxt:#ff7a7f;
+  --cv:#00242e; --dots:rgba(255,255,255,.09); --band:rgba(7,48,59,.55); --edge:#5b93a3;
+  --skill:#6fe0c8; --mcp:#b7a6ff; --model:#ffbf6b; --cli:#8fbcf5;
+  --skillbg:#0c3f3c; --mcpbg:#2a2358; --modelbg:#4a3213; --clibg:#12335a;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 12px 30px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 72px}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* ── hero con marca ── */
+.hero{background:var(--petro);color:#fff;border-radius:18px;border-top:5px solid var(--red);padding:22px clamp(18px,3vw,34px) 26px;display:grid;gap:16px;box-shadow:var(--shadow)}
+.brandbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rt{font-weight:800;letter-spacing:.24em;font-size:15px}
+.rt span{color:#ff6b70;margin-left:.35em}
+.x{font:500 16px var(--mono);opacity:.55}
+.logo svg{display:block;height:38px;width:auto}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+h1{font-weight:800;font-size:clamp(28px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:21ch}
+h1 em{font-style:normal;color:#ff6b70}
+.lead{max-width:70ch;color:rgba(255,255,255,.8);font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:rgba(255,255,255,.72)}
+
+/* ── escenario interactivo ── */
+h2{font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin:44px 0 6px}
+.sub{color:var(--muted);max-width:72ch;margin-bottom:16px}
+.phases{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.phases button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:8px 12px;border-radius:10px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.phases button b{font:600 11px var(--mono);color:var(--muted)}
+.phases button .g{font:700 10px var(--mono);background:var(--red);color:#fff;border-radius:3px;padding:0 4px}
+.phases button[aria-current="true"]{background:var(--petro);color:#fff;border-color:var(--petro)}
+.phases button[aria-current="true"] b{color:rgba(255,255,255,.7)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font:600 12px var(--mono);border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.pill i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pill[aria-pressed="true"]{background:var(--petro);color:#fff;border-color:var(--petro)}
+.pill.primary{background:var(--red);border-color:var(--red);color:#fff}
+.pill.primary[aria-pressed="true"]{background:var(--redtxt);color:#fff}
+.pill.sq{padding:7px 11px;min-width:34px;justify-content:center}
+.pill.k-skill i{background:var(--skill)}.pill.k-mcp i{background:var(--mcp)}.pill.k-model i{background:var(--model)}.pill.k-cli i{background:var(--cli)}.pill.k-human i{background:var(--red)}
+
+.stage{position:relative}
+.canvas{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--cv);box-shadow:var(--shadow)}
+.vp{height:min(78vh,780px);overflow:auto;position:relative;touch-action:none;cursor:grab;
+  background-image:radial-gradient(var(--dots) 1.2px,transparent 1.4px);background-size:24px 24px;background-attachment:local}
+.vp.pan{cursor:grabbing}
+#world{position:relative;transform-origin:0 0}
+#zoomer{position:relative}
+.band{position:absolute;left:0;border-radius:14px;background:var(--band);border:1px solid var(--line);pointer-events:none}
+.band.on{border-color:var(--red)}
+.band .bl{position:absolute;left:16px;top:16px;width:148px;display:grid;gap:3px}
+.band .bl .n{font:600 11px var(--mono);letter-spacing:.12em;color:var(--red)}
+.band .bl h3{font-size:17px;font-weight:800;line-height:1.15}
+.band .bl p{font-size:11.5px;color:var(--muted);line-height:1.35}
+#edges{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.edge{fill:none;stroke:var(--edge);stroke-width:2;stroke-dasharray:7 7;animation:flow 1.1s linear infinite}
+.edge.act{stroke:var(--red);stroke-width:3}
+.edge.loop{stroke:var(--red);opacity:.5;stroke-dasharray:2 6;animation:none}
+.edge.loop.act{opacity:1}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.ah{fill:var(--edge)}.ahr{fill:var(--red)}
+.elab rect{fill:var(--panel);stroke:var(--line)}
+.elab text{font:600 9px var(--mono);fill:var(--muted);text-anchor:middle;dominant-baseline:central;letter-spacing:.04em}
+.elab.loop text{fill:var(--redtxt)}
+.elab.loop rect{stroke:var(--red)}
+
+/* nodos */
+.node{position:absolute;width:212px;text-align:left;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px 12px;
+  display:grid;gap:5px;box-shadow:var(--shadow);cursor:grab;touch-action:none;transition:box-shadow .15s,opacity .2s,border-color .15s;font-size:13px;line-height:1.3;user-select:none;-webkit-user-select:none}
+.node:hover{border-color:var(--petro)}
+.node.drag{cursor:grabbing;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:5}
+.node.sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red),var(--shadow);z-index:4}
+.node .num{font:600 10px var(--mono);color:var(--muted);letter-spacing:.08em}
+.node .nt{font-weight:800;font-size:14px;line-height:1.2}
+.node .ntag{font:500 10px var(--mono);color:var(--muted);font-style:normal;position:absolute;right:10px;top:10px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.node .nd{color:var(--muted);font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.node .chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font:500 10.5px var(--mono);padding:2px 6px;border-radius:5px;white-space:nowrap}
+.chip.skill{background:var(--skillbg);color:var(--skill)}
+.chip.mcp{background:var(--mcpbg);color:var(--mcp)}
+.chip.model{background:var(--modelbg);color:var(--model)}
+.chip.cli{background:var(--clibg);color:var(--cli)}
+.chip.human{background:var(--redsoft);color:var(--redtxt);font-weight:600}
+.chip.more{background:var(--panel2);color:var(--muted)}
+.node.gate{background:var(--redsoft);border:2px solid var(--red);padding-top:12px}
+.node.gate .nt{color:var(--redtxt)}
+.node .hex{width:36px;height:32px;background:var(--red);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);color:#fff;font:700 12px var(--mono);display:grid;place-items:center}
+.node.gate .okno{display:flex;gap:6px;font:600 10px var(--mono)}
+.node.gate .okno span{padding:1px 6px;border-radius:4px}
+.node.gate .okno .ok{background:var(--petro);color:#fff}
+.node.gate .okno .no{border:1px solid var(--red);color:var(--redtxt)}
+/* filtros */
+[data-f="skill"] .node:not(.k-skill),[data-f="mcp"] .node:not(.k-mcp),[data-f="model"] .node:not(.k-model),[data-f="cli"] .node:not(.k-cli),[data-f="human"] .node:not(.gate){opacity:.18}
+.hint{position:absolute;left:12px;bottom:10px;font:500 11px var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;pointer-events:none;max-width:calc(100% - 24px)}
+
+/* vista de lista (móvil) */
+.listview{display:grid;gap:14px}
+.lsec{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lsec>header{background:var(--petro);color:#fff;padding:14px 16px;display:grid;gap:2px}
+.lsec>header .n{font:600 11px var(--mono);letter-spacing:.12em;color:#ff8a8f}
+.lsec>header h3{font-size:18px;font-weight:800}
+.lsec>header p{font-size:12.5px;color:rgba(255,255,255,.75)}
+.lstack{padding:14px;display:grid;gap:0}
+.lnode{position:relative;width:100%;cursor:pointer;touch-action:auto}
+.lnode .ntag{position:static;justify-self:start}
+.larr{display:block;text-align:center;color:var(--edge);font:700 20px var(--mono);line-height:1.5}
+.larr::before{content:"\2193"}
+
+/* panel de detalle */
+.drawer{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;width:min(430px,calc(100vw - 32px));max-height:min(82vh,780px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .22s ease-out}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.drawer[hidden]{display:none}
+.dh{padding:16px 18px 10px;display:grid;gap:6px;position:sticky;top:0;background:var(--panel);z-index:1}
+.dh .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh .lane{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.dh h3{font-size:20px;font-weight:800;line-height:1.2}
+.x-btn{border:1px solid var(--line);background:var(--panel2);color:var(--fg);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;line-height:1}
+.prog{height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.db{padding:6px 18px 16px;display:grid;gap:12px;font-size:13.5px}
+.db .d{color:var(--muted)}
+.chips2{display:flex;flex-wrap:wrap;gap:5px}
+.io{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;background:var(--panel2);border-radius:10px;padding:10px 12px}
+.io b{font:600 10.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
+.db ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.decide{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.decide div{border-radius:10px;padding:10px 12px;display:grid;gap:2px;font-size:12.5px}
+.decide b{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.decide .ok{background:var(--petro);color:#fff}
+.decide .ok span{color:rgba(255,255,255,.8)}
+.decide .rej{border:1.5px solid var(--red);background:var(--redsoft)}
+.decide .rej b{color:var(--redtxt)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;bottom:0;background:var(--panel);padding:10px 18px 14px;border-top:1px solid var(--line)}
+.nav span{font:500 11px var(--mono);color:var(--muted)}
+
+/* secciones inferiores */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.box h3{font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13.5px}
+.box li{display:grid;gap:1px}
+.box li code{font:500 12px var(--mono);color:var(--petro);word-break:break-word}
+:root[data-theme="dark"] .box li code{color:#a9d0da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box li code{color:#a9d0da}}
+.box li span{color:var(--muted);font-size:12.5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel2)}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:14px 16px;font-size:13.5px;display:grid;gap:4px}
+.lesson b{font-size:14px}
+.lesson span{color:var(--muted)}
+footer{margin-top:48px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 24px}
+@media (max-width:899px){.vp{height:70vh}.hide-m{display:none}.drawer{left:16px;right:16px;width:auto;bottom:12px;max-height:72vh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.edge{animation:none}.drawer{animation:none}.prog i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="brandbar">
+      <div class="rt">ROGER<span>THAT</span></div><span class="x">×</span>
+      <span class="logo" role="img" aria-label="Clear Petroleum"><svg xmlns="http://www.w3.org/2000/svg" viewBox="130 208 242 86"><path fill="#ffffff" d="M162.764 272.498 C164.651 262.327 148.537 249.207 147.542 234.515 L147.494 234.563 C144.397 238.637 141.687 242.26 140.411 244.108 C136.927 249.151 135.412 254.192 135.412 258.787 C135.412 271.054 142.688 280.261 153.409 283.557 C156.82 281.57 160.578 277.61 162.764 272.498"/><path fill="#d41920" d="M184.458 243.991 C180.468 238.242 162.475 215.114 162.475 215.114 C162.475 215.114 159.934 218.379 156.546 222.765 C153.012 228.47 152.269 236.155 161.377 252.008 C165 258.315 165.257 264.408 163.796 269.603 C163.514 270.606 163.162 271.568 162.765 272.498 C160.578 277.61 156.821 281.57 153.41 283.557 C153.472 283.576 153.532 283.595 153.595 283.614 C156.352 284.44 159.332 284.885 162.475 284.885 C177.956 284.885 189.538 274.268 189.538 258.787 C189.538 254.156 187.986 249.073 184.458 243.991"/><path fill="#ffffff" d="M274.978 251.069 L286.973 251.069 C286.818 250.577 286.617 250.052 286.371 249.496 C286.125 248.94 285.815 248.43 285.444 247.968 C285.074 247.504 284.633 247.127 284.124 246.834 C283.614 246.539 283.021 246.391 282.34 246.391 L274.978 246.391 L274.978 237.5 L288.548 237.5 L288.548 232.73 L268.355 232.73 L268.355 266.402 L289.29 266.402 L289.29 261.63 L274.978 261.63 Z"/><path fill="#ffffff" d="M256.307 264.721 C256.049 264.14 255.725 263.606 255.337 263.118 C254.948 262.635 254.488 262.237 253.952 261.93 C253.419 261.624 252.798 261.469 252.084 261.469 L244.735 261.469 L244.735 232.73 L238.065 232.73 L238.065 266.401 L256.87 266.401 L256.834 266.371 L256.938 266.371 C256.777 265.854 256.567 265.306 256.307 264.721"/><path fill="#ffffff" d="M309.89 232.73 L297.803 266.401 L304.657 266.401 L312.994 241.345 L313.364 239.631 L313.781 241.438 L317.717 253.434 L318.273 254.358 L317.578 254.266 L314.059 254.266 C313.381 254.266 312.793 254.421 312.299 254.73 C311.806 255.039 311.373 255.426 311.001 255.888 C310.632 256.352 310.316 256.869 310.053 257.439 C309.789 258.012 309.582 258.544 309.428 259.038 L319.477 259.038 L321.932 266.401 L328.462 266.401 L316.375 232.73 Z"/><path fill="#ffffff" d="M362.989 262.024 C362.603 260.589 362.217 259.229 361.832 257.948 C361.446 256.667 360.988 255.479 360.465 254.384 C359.939 253.286 359.213 252.337 358.289 251.533 C358.164 251.443 357.994 251.348 357.778 251.257 C357.563 251.163 357.392 251.086 357.27 251.026 L358.566 250.517 C359.955 249.681 361.067 248.586 361.902 247.229 C362.735 245.867 363.151 244.263 363.151 242.41 C363.151 240.775 362.803 239.314 362.108 238.035 C361.415 236.753 360.465 235.673 359.261 234.792 C358.057 233.913 356.65 233.242 355.046 232.776 C353.44 232.314 351.728 232.081 349.906 232.081 C349.072 232.081 348.283 232.099 347.543 232.129 C346.803 232.159 346.038 232.214 345.251 232.289 C344.462 232.368 343.59 232.476 342.633 232.616 C341.676 232.753 340.579 232.932 339.345 233.147 L339.345 266.402 L346.015 266.402 L346.015 237.132 C346.415 237.099 346.77 237.061 347.08 237.015 C347.389 236.967 347.681 236.938 347.959 236.923 C348.238 236.908 348.524 236.892 348.817 236.874 C349.109 236.861 349.473 236.852 349.906 236.852 C350.801 236.852 351.642 236.991 352.431 237.269 C353.217 237.548 353.895 237.934 354.467 238.428 C355.038 238.921 355.493 239.509 355.833 240.185 C356.173 240.867 356.343 241.608 356.343 242.41 C356.343 243.153 356.219 243.845 355.973 244.494 C355.726 245.144 355.394 245.707 354.978 246.186 C354.581 246.64 354.121 247.003 353.601 247.288 L353.238 247.406 C353.238 247.406 351.055 247.849 350.545 248.14 C350.037 248.434 349.598 248.811 349.225 249.275 C348.856 249.739 348.545 250.249 348.3 250.805 C348.054 251.36 347.853 251.887 347.698 252.379 L351.599 252.379 C351.837 252.487 352.032 252.559 352.082 252.554 C352.947 253.233 353.626 254.112 354.119 255.191 C354.613 256.273 355.046 257.447 355.417 258.712 C355.788 259.981 356.135 261.283 356.46 262.626 C356.782 263.973 357.223 265.228 357.778 266.402 L364.588 266.402 C363.907 264.919 363.374 263.461 362.989 262.024"/><path fill="#ffffff" d="M211.705 240.908 C212.6 239.735 213.728 238.785 215.086 238.06 C216.445 237.336 218.051 236.972 219.903 236.972 C220.953 236.972 221.955 237.049 222.914 237.202 C223.871 237.359 225.028 237.636 226.386 238.037 L228.055 233.775 C226.572 233.219 225.167 232.82 223.84 232.571 C222.511 232.325 221.2 232.201 219.903 232.201 C217.125 232.201 214.624 232.656 212.4 233.567 C210.178 234.477 208.293 235.721 206.749 237.296 C205.204 238.869 204.025 240.718 203.206 242.83 C202.389 244.946 201.98 247.208 201.98 249.614 C201.98 252.055 202.373 254.332 203.161 256.446 C203.948 258.563 205.105 260.405 206.634 261.98 C208.162 263.555 210.039 264.79 212.261 265.686 C214.484 266.582 217.031 267.031 219.903 267.031 C221.2 267.031 222.535 266.852 223.909 266.497 C225.282 266.143 226.666 265.609 228.055 264.9 L226.341 260.686 C224.118 261.735 221.972 262.259 219.903 262.259 C218.051 262.259 216.445 261.905 215.086 261.194 C213.728 260.484 212.6 259.536 211.705 258.346 C210.81 257.158 210.139 255.807 209.69 254.293 C209.243 252.78 209.02 251.219 209.02 249.614 C209.02 248.009 209.243 246.452 209.69 244.937 C210.139 243.424 210.81 242.081 211.705 240.908"/><path fill="#ffffff" d="M214.292 275.047 C214.292 275.669 214.171 276.224 213.929 276.715 C213.687 277.206 213.363 277.628 212.96 277.982 C212.556 278.335 212.097 278.618 211.581 278.829 C211.065 279.041 210.528 279.171 209.969 279.22 C209.683 279.246 209.386 279.249 209.075 279.229 C208.764 279.211 208.435 279.152 208.087 279.053 C208.161 278.879 208.245 278.696 208.339 278.503 C208.432 278.311 208.543 278.134 208.674 277.972 C208.804 277.811 208.953 277.674 209.121 277.562 C209.289 277.451 209.478 277.383 209.69 277.358 C209.95 277.332 210.193 277.254 210.416 277.124 C210.64 276.995 210.836 276.827 211.004 276.621 C211.171 276.416 211.305 276.178 211.404 275.904 C211.503 275.631 211.553 275.345 211.553 275.047 C211.553 274.723 211.49 274.422 211.367 274.142 C211.242 273.863 211.065 273.618 210.836 273.407 C210.606 273.196 210.332 273.028 210.015 272.904 C209.699 272.78 209.348 272.718 208.963 272.718 C208.789 272.718 208.643 272.72 208.526 272.727 C208.407 272.734 208.293 272.739 208.18 272.745 C208.069 272.753 207.95 272.764 207.827 272.783 C207.702 272.802 207.559 272.817 207.397 272.83 L207.397 284.606 L204.714 284.606 L204.714 271.227 C205.212 271.14 205.652 271.069 206.037 271.013 C206.422 270.957 206.773 270.913 207.09 270.882 C207.407 270.851 207.714 270.83 208.012 270.817 C208.311 270.805 208.627 270.799 208.963 270.799 C209.72 270.799 210.423 270.898 211.069 271.096 C211.714 271.296 212.277 271.577 212.755 271.944 C213.233 272.311 213.609 272.754 213.882 273.277 C214.156 273.798 214.292 274.388 214.292 275.047"/><path fill="#ffffff" d="M226.218 278.438 C226.28 278.239 226.361 278.028 226.46 277.804 C226.559 277.581 226.684 277.376 226.833 277.19 C226.982 277.004 227.159 276.851 227.364 276.733 C227.569 276.615 227.808 276.556 228.081 276.556 L230.336 276.556 L230.336 278.438 Z M222.846 271.059 L230.97 271.059 L230.97 272.979 L225.51 272.979 L225.51 282.686 L231.268 282.686 L231.268 284.606 L222.846 284.606 Z"/><path fill="#ffffff" d="M238.498 272.978 L238.498 271.059 L248.225 271.059 L248.225 272.978 L244.684 272.978 L244.684 284.605 L242.038 284.605 L242.038 272.978 Z"/><path fill="#ffffff" d="M265.628 274.953 C265.628 275.698 265.46 276.345 265.124 276.891 C264.79 277.437 264.342 277.878 263.783 278.214 L263.262 278.419 C263.311 278.444 263.38 278.474 263.467 278.512 C263.553 278.549 263.622 278.587 263.671 278.623 C264.044 278.946 264.336 279.329 264.547 279.77 C264.758 280.211 264.941 280.689 265.097 281.205 C265.252 281.72 265.407 282.267 265.563 282.844 C265.717 283.421 265.932 284.008 266.205 284.605 L263.467 284.605 C263.243 284.133 263.066 283.627 262.935 283.086 C262.805 282.546 262.665 282.022 262.516 281.512 C262.367 281.002 262.193 280.53 261.994 280.096 C261.795 279.661 261.522 279.307 261.175 279.033 C260.914 279.059 260.637 279.062 260.345 279.043 C260.054 279.025 259.746 278.966 259.423 278.867 C259.497 278.692 259.581 278.509 259.675 278.316 C259.768 278.124 259.879 277.944 260.01 277.776 C260.14 277.608 260.289 277.469 260.457 277.357 C260.625 277.244 260.814 277.177 261.026 277.152 C261.286 277.127 261.528 277.056 261.752 276.937 C261.976 276.819 262.172 276.664 262.34 276.471 C262.506 276.279 262.64 276.053 262.739 275.791 C262.839 275.53 262.888 275.251 262.888 274.953 C262.888 274.631 262.821 274.333 262.684 274.059 C262.547 273.786 262.364 273.55 262.134 273.349 C261.904 273.151 261.631 272.997 261.314 272.884 C260.998 272.772 260.659 272.717 260.299 272.717 C260.124 272.717 259.979 272.72 259.861 272.726 C259.742 272.733 259.628 272.738 259.516 272.744 C259.405 272.752 259.286 272.764 259.162 272.782 C259.038 272.801 258.895 272.816 258.733 272.83 L258.733 284.605 L256.05 284.605 L256.05 271.226 C256.547 271.139 256.988 271.068 257.373 271.012 C257.758 270.956 258.109 270.912 258.426 270.881 C258.743 270.851 259.05 270.829 259.348 270.816 C259.646 270.804 259.963 270.798 260.299 270.798 C261.032 270.798 261.721 270.891 262.367 271.077 C263.013 271.263 263.579 271.533 264.062 271.888 C264.547 272.242 264.929 272.676 265.208 273.192 C265.488 273.708 265.628 274.295 265.628 274.953"/><path fill="#ffffff" d="M280.945 272.698 C280.299 272.698 279.734 272.835 279.249 273.109 C278.766 273.382 278.358 273.755 278.029 274.227 C277.7 274.699 277.452 275.246 277.284 275.867 C277.116 276.487 277.032 277.139 277.032 277.823 C277.032 278.469 277.116 279.099 277.284 279.714 C277.452 280.329 277.7 280.876 278.029 281.354 C278.358 281.832 278.766 282.217 279.249 282.509 C279.734 282.802 280.299 282.947 280.945 282.947 C281.454 282.947 281.945 282.833 282.417 282.602 C282.89 282.373 283.305 282.04 283.666 281.606 C284.026 281.171 284.315 280.636 284.532 280.003 C284.749 279.37 284.859 278.642 284.859 277.823 C284.859 277.09 284.768 276.409 284.588 275.783 C284.408 275.155 284.151 274.615 283.815 274.161 C283.479 273.709 283.07 273.35 282.585 273.09 C282.1 272.83 281.554 272.698 280.945 272.698 M280.945 284.867 C279.864 284.867 278.908 284.686 278.075 284.326 C277.243 283.965 276.538 283.472 275.961 282.845 C275.383 282.217 274.945 281.476 274.647 280.617 C274.349 279.761 274.2 278.829 274.2 277.823 C274.2 276.854 274.352 275.94 274.657 275.083 C274.96 274.227 275.402 273.478 275.98 272.839 C276.557 272.198 277.263 271.696 278.094 271.329 C278.927 270.963 279.876 270.78 280.945 270.78 C282.162 270.78 283.197 270.991 284.048 271.413 C284.898 271.835 285.594 272.384 286.135 273.061 C286.675 273.739 287.066 274.497 287.309 275.335 C287.551 276.174 287.672 277.004 287.672 277.823 C287.672 278.742 287.523 279.624 287.225 280.468 C286.927 281.314 286.495 282.062 285.93 282.715 C285.364 283.367 284.662 283.888 283.824 284.279 C282.986 284.67 282.026 284.867 280.945 284.867"/><path fill="#ffffff" d="M295.777 271.059 L298.46 271.059 L298.46 282.686 L303.342 282.686 L303.342 284.605 L295.777 284.605 Z"/><path fill="#ffffff" d="M315.211 278.438 C315.273 278.239 315.355 278.028 315.453 277.804 C315.552 277.581 315.677 277.376 315.826 277.19 C315.975 277.004 316.152 276.851 316.357 276.733 C316.562 276.615 316.801 276.556 317.074 276.556 L319.329 276.556 L319.329 278.438 Z M311.839 271.059 L319.963 271.059 L319.963 272.979 L314.503 272.979 L314.503 282.686 L320.261 282.686 L320.261 284.606 L311.839 284.606 Z"/><path fill="#ffffff" d="M334.367 284.867 C333.534 284.867 332.782 284.748 332.112 284.512 C331.441 284.276 330.873 283.929 330.407 283.469 C329.941 283.009 329.581 282.441 329.326 281.764 C329.072 281.087 328.944 280.308 328.944 279.426 L328.944 271.059 L331.553 271.059 L331.553 279.704 C331.553 280.214 331.624 280.668 331.768 281.065 C331.911 281.462 332.107 281.802 332.357 282.081 C332.606 282.36 332.902 282.575 333.245 282.724 C333.588 282.873 333.959 282.947 334.357 282.947 C334.756 282.947 335.127 282.873 335.47 282.724 C335.812 282.575 336.109 282.36 336.358 282.081 C336.607 281.802 336.804 281.462 336.946 281.065 C337.089 280.668 337.162 280.214 337.162 279.704 L337.162 271.059 L339.771 271.059 L339.771 279.426 C339.771 280.246 339.646 280.991 339.398 281.661 C339.149 282.332 338.792 282.907 338.327 283.385 C337.861 283.863 337.292 284.23 336.622 284.484 C335.95 284.739 335.199 284.867 334.367 284.867"/><path fill="#ffffff" d="M349.776 271.059 L353.15 271.059 L356.112 281.512 L356.243 282.183 L356.392 281.512 L359.336 271.059 L362.727 271.059 L363.994 284.605 L361.553 284.605 L360.826 274.394 L360.77 273.5 L360.547 274.394 L357.603 284.42 L354.863 284.42 L351.882 274.376 L351.659 273.5 L351.603 274.376 L350.913 284.605 L348.472 284.605 Z"/></svg></span>
+    </div>
+    <div class="eyebrow">Flujo interactivo · Producción de video con IA</div>
+    <h1>De un PDF del cliente a un video terminado, <em>con revisión humana en 7 puntos</em></h1>
+    <p class="lead">Así se hizo «Tres de la mañana», un video de capacitación animado de 6:20 sobre planes de evacuación. Cada paso lo ejecutó Claude con Skills, MCPs y herramientas de línea de comandos; una persona aprobó el guion, las imágenes, los clips, la voz, el edit, las gráficas y la entrega.</p>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <h2>El mapa del flujo</h2>
+  <p class="sub">Tocá un paso para ver qué entra, qué sale y con qué herramienta se hace. Los nodos rojos son revisiones humanas: si se aprueban, el flujo avanza; si se rechazan, vuelve al paso anterior solo con lo marcado.</p>
+
+  <section class="stage" id="stage" aria-label="Mapa interactivo del flujo">
+    <div class="phases" id="phases" aria-label="Fases"></div>
+    <div class="toolbar">
+      <div class="group" id="filters" role="group" aria-label="Resaltar por tipo">
+        <button class="pill" data-f="all" aria-pressed="true">Todo</button>
+        <button class="pill k-skill" data-f="skill" aria-pressed="false"><i></i>Skills</button>
+        <button class="pill k-mcp" data-f="mcp" aria-pressed="false"><i></i>MCPs</button>
+        <button class="pill k-model" data-f="model" aria-pressed="false"><i></i>Modelos</button>
+        <button class="pill k-cli" data-f="cli" aria-pressed="false"><i></i>Línea de comandos</button>
+        <button class="pill k-human" data-f="human" aria-pressed="false"><i></i>Revisión humana</button>
+      </div>
+      <div class="group">
+        <button class="pill primary" id="play" aria-pressed="false">▶ Recorrer el flujo</button>
+        <button class="pill" id="modeBtn" aria-pressed="false">Ver como lista</button>
+        <span class="group hide-m" id="zoomGrp"><button class="pill sq" id="zOut" aria-label="Alejar">−</button><button class="pill sq" id="zFit">Ajustar</button><button class="pill sq" id="zIn" aria-label="Acercar">+</button></span>
+        <button class="pill" id="reset">Restablecer</button>
+      </div>
+    </div>
+
+    <div class="canvas" id="canvasWrap">
+      <div class="vp" id="vp" tabindex="0" aria-label="Lienzo del flujo. Arrastrá el fondo para moverte.">
+        <div id="zoomer"><div id="world"><div id="bands"></div><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div></div>
+      </div>
+      <div class="hint">Arrastrá el fondo para moverte · arrastrá un paso para reubicarlo · Ctrl + rueda para zoom</div>
+    </div>
+    <div class="listview" id="list" hidden></div>
+  </section>
+
+  <aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+
+  <h2>Herramientas del flujo</h2>
+  <p class="sub">Todo corre desde Claude Code en una PC con Windows. Los Skills guardan la receta de cada paso; los MCPs conectan con los servicios de IA.</p>
+  <div class="grid3" id="tools"></div>
+
+  <h2>Qué cuesta cada pieza</h2>
+  <p class="sub">Créditos de Magnific tal como los informó cada herramienta antes de generar.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Pieza</th><th>Modelo</th><th>Créditos</th><th>Cuándo conviene</th></tr></thead>
+    <tbody id="costs"></tbody>
+  </table></div>
+
+  <h2>Lo que aprendimos</h2>
+  <p class="sub">Problemas reales de este proyecto y cómo se resolvieron. Sirven para no repetirlos.</p>
+  <div class="lessons" id="lessons"></div>
+
+  <footer>
+    <span>Proyecto de ejemplo: «Tres de la mañana» · Plan de evacuación · Clear Petroleum</span>
+    <span>Flujo documentado a partir de una sesión de trabajo completa</span>
+  </footer>
+</div>
+
+<script>
+const KPIS=[['63','tomas animadas'],['6:20','duración del edit final'],['144','clips de video generados y regenerados'],['63','voces por escena'],['55','gráficas animadas con marca'],['7','revisiones humanas']];
+const LANES=[
+ {id:'base',n:'FASE 0',t:'Base de marca',d:'Se hace una vez por cliente y se reutiliza en cada video.',
+  steps:[
+   {t:'Manual de marca a tokens',tag:'PDF',d:'Se leen colores, logo y tipografía del PDF de marca.',chips:[['cli','PowerShell'],['cli','Edge headless']],
+    io:[['entra','Manual de marca (PDF de 4 páginas)'],['sale','Colores, logo vectorial SVG en color y blanco, fuente']],
+    more:['El PDF se descomprime con .NET desde PowerShell y se leen las curvas del logo.','Pantone 1805C = #D41920 (rojo) y Pantone 5463C = #003745 (azul petróleo).','El manual no define tipografía: se usó Montserrat, la del video guía del cliente.','No se subió el manual a servicios externos.']},
+   {t:'Personajes y locaciones reutilizables',tag:'Biblioteca',d:'Hojas turnaround de 13 personajes y plates de locación (día, noche, amanecer).',chips:[['mcp','Magnific · imágenes'],['model','Nano Banana 2.1']],
+    io:[['entra','Descripciones de personajes y lugares'],['sale','Hojas de personaje y plates que se adjuntan como referencia en cada toma']],
+    more:['Mantienen la cara y el uniforme iguales entre tomas.','Las plates son fondos sin personas, sin texto y sin logos.','Se reutilizan en todos los videos de la serie.']}
+  ],hand:['Marca y biblioteca lista','Fase 1']},
+ {id:'guion',n:'FASE 1',t:'Guion y planificación',d:'De la capacitación en PDF a una historia con tomas numeradas.',
+  steps:[
+   {t:'Guion',tag:'Paso 1',d:'La presentación del cliente se convierte en un guion de película corta.',chips:[['skill','rt-clear-petroleum-ppt-a-guion'],['model','Claude']],
+    io:[['entra','PDF del cliente y feedback'],['sale','63 tomas, 4:33, locución, quiz por módulo, simulación y checklist']],
+    more:['Un narrador en tercera persona, con voseo, que le habla al operario.','Fiel al contenido técnico del PDF, sin inventar cifras.','Feedback de Clear: la emergencia inicial pasa a interior y de noche, el elenco cambia.']},
+   {gate:'G1',t:'Revisión del guion',d:'Una persona valida historia, elenco y contenido técnico antes de gastar créditos.',chips:[['human','Humano']],
+    more:['Se corrigen decisiones de contenido en el texto, no después en el video.','Se anotan las preguntas abiertas para el cliente.']},
+   {t:'Shot list',tag:'Paso 2',d:'Cada toma recibe plano, lente, cámara lenta, lugar, personajes y referencias.',chips:[['skill','rt-clear-petroleum-guion-a-shot-list'],['model','Claude']],
+    io:[['entra','Guion aprobado'],['sale','Tabla maestra de 63 tomas y guía de texto sobre el video']],
+    more:['Reglas de variedad de planos y máximo de tres personajes por toma.','Define qué texto aparece sobre el video y con qué palabra de la voz entra.']}
+  ],hand:['Guion y shot list aprobados','Fase 2']},
+ {id:'imagen',n:'FASE 2',t:'Imagen',d:'El primer cuadro de cada toma fija cómo se ve todo.',
+  steps:[
+   {t:'Plates nuevas',tag:'Paso 3',d:'Se crean solo los lugares que todavía no existen en la biblioteca.',chips:[['skill','rt-clear-petroleum-shot-list-a-location-plates'],['mcp','Magnific'],['model','Nano Banana 2.1 · 2K']],
+    io:[['entra','Mapa de lugares del shot list'],['sale','Plates aprobadas en 16:9']],
+    more:['Variantes de luz sobre la misma plate base.','Todo lo que cambia entre tomas se agrega en el frame, no en la plate.']},
+   {t:'First frames',tag:'Paso 4',d:'Una imagen por toma, con hoja de personaje y plate como referencias.',chips:[['skill','rt-clear-petroleum-shot-list-a-first-frames'],['mcp','Magnific'],['model','Nano Banana 2.1 · 2K']],
+    io:[['entra','Shot list, hojas de personaje, plates'],['sale','2 versiones por toma (V01, V02) y nuevas si hace falta (V03)']],
+    more:['130 imágenes de first frame en la carpeta del proyecto.','Los errores de escala u objetos se corrigen regenerando el frame con la versión anterior como referencia.']},
+   {gate:'G2',t:'Elegir first frames',d:'Una persona elige la versión de cada toma y rechaza las que tienen errores.',chips:[['human','Humano']],
+    more:['Se revisa uniforme, EPP, manos, escala de vehículos y texto accidental.']}
+  ],hand:['Frames aprobados','Fase 3']},
+ {id:'video',n:'FASE 3',t:'Video',d:'Cada first frame se anima en un clip de 8 segundos.',
+  steps:[
+   {t:'Prompts de video',tag:'Paso 5',d:'Un prompt por toma con tramos de tiempo, cámara y línea de cosas a evitar.',chips:[['skill','rt-clear-petroleum-shot-list-frames-a-prompts-de-video'],['model','Claude']],
+    io:[['entra','Shot list y first frames'],['sale','Prompts adaptados a Kling, Omni y Seedance']],
+    more:['El mismo texto sirve para varios modelos con pequeños ajustes.','Nunca se nombran personajes en el prompt: se usan etiquetas físicas.']},
+   {t:'Generación de 63 tomas',tag:'Magnific',d:'Cada toma se genera con Kling 4.0 y Kling 4.0 Omni a 720p y 8 s.',chips:[['mcp','Magnific · video'],['model','Kling 4.0'],['model','Kling 4.0 Omni'],['cli','curl']],
+    io:[['entra','First frame + prompt'],['sale','126 clips MP4 (63 por modelo)']],
+    more:['Los archivos locales se suben con un enlace firmado (curl) y se finalizan en Magnific.','Se espera con creations_wait y se mira el resultado con video_view_frames antes de aceptarlo.','Se registra la descarga y se guarda con nombre de proyecto.']},
+   {t:'Regeneración selectiva',tag:'Magnific',d:'Las tomas que salen mal se rehacen con otro modelo o con otro first frame.',chips:[['mcp','Magnific'],['model','Seedance 2.5'],['model','Kling 4.0']],
+    io:[['entra','Lista de tomas con problemas'],['sale','13 clips Seedance 2.5 y 5 clips Kling 4.0 nuevos']],
+    more:['Seedance 2.5 con audio ambiente: 12 tomas y un plano general nocturno nuevo.','Para evacuaciones se usan las hojas de personaje como referencia y un máximo de 8 personas.','Cinco tomas (S41, S43, S44, S54, S60) vuelven a first frame nuevo y Kling 4.0 por errores de escala y objetos.']},
+   {gate:'G3',t:'Revisión de clips',d:'Una persona decide qué clip entra y cuál se regenera.',chips:[['human','Humano']],
+    more:['Se miran cuadros clave: manos, escala, personas de más, objetos que aparecen o desaparecen.']}
+  ],hand:['Clips aprobados','Fase 4']},
+ {id:'audio',n:'FASE 4',t:'Voz y música',d:'La voz fija el ritmo del edit; la música lo acompaña.',
+  steps:[
+   {t:'Voz en off',tag:'Paso 6',d:'Un archivo de voz por toma y una versión completa, con tags de emoción suaves.',chips:[['skill','rt-clear-petroleum-guion-a-vo'],['mcp','ElevenLabs'],['model','Eleven v4']],
+    io:[['entra','Guion aprobado'],['sale','63 voces por toma + VO completa con la voz clonada de la serie']],
+    more:['Se usa una toma por archivo para poder acomodar cada voz en el edit.','Tags suaves ([calm], [warm], pausas) tras el feedback de que los fuertes exageraban.','Las tomas 48 a 59 se reescribieron para explicar lo mismo que la gráfica.']},
+   {gate:'G4',t:'Escuchar la voz',d:'Una persona valida pronunciación, ritmo y que se entienda.',chips:[['human','Humano']],
+    more:['Una frase que no se entiende se corrige en el texto y se regenera la toma.']},
+   {t:'Música',tag:'Paso 7',d:'Prompts de música y generación instrumental por pieza.',chips:[['skill','rt-clear-petroleum-guion-a-musica'],['mcp','Magnific · música'],['model','ElevenLabs Music v2']],
+    io:[['entra','Tema de referencia y estructura del video'],['sale','Intro tensa de 40 s y versión larga del tema final de 5:00']],
+    more:['La referencia se analiza con ffmpeg: 98 BPM, -14,5 LUFS, fade final.','Magnific no acepta audio de referencia: el resultado es parecido, no idéntico.']}
+  ],hand:['Voz y música listas','Fase 5']},
+ {id:'edit',n:'FASE 5',t:'Edit',d:'Todo se junta en una línea de tiempo.',
+  steps:[
+   {t:'Edits de prueba por XML',tag:'Premiere',d:'Scripts generan secuencias de Premiere con clips, voz y marcadores por toma.',chips:[['cli','Node.js'],['cli','XML xmeml v4']],
+    io:[['entra','Clips, voces, tiempos por toma'],['sale','XML importable con V1 Kling, V2 Omni apagado, A1 voz y 63 marcadores']],
+    more:['Tres variantes: voz completa, voz por escena con aire entre tomas y voz suave.','Los tiempos del XML se recalculan si cambia la duración de una voz.','Un .jsx de ExtendScript es de After Effects, no de Premiere: Premiere se arma con XML.']},
+   {gate:'G5',t:'Edit final del editor',d:'La persona que edita arma el montaje definitivo en Premiere y lo aprueba.',chips:[['human','Humano · Premiere']],
+    more:['Resultado: un mp4 de 6:20 con 65 planos, voz y música.','Ese mp4 es la fuente de verdad para sincronizar las gráficas.']}
+  ],hand:['Edit aprobado (mp4)','Fase 6']},
+ {id:'graf',n:'FASE 6',t:'Gráficas animadas',d:'Palabras clave y cifras sobre el footage, con el estilo de la marca.',
+  steps:[
+   {t:'Momentos clave',tag:'Guion + VO',d:'Se eligen las frases, cifras y listas que merecen gráfica.',chips:[['model','Claude']],
+    io:[['entra','Guion, VO y guía de texto del shot list'],['sale','55 momentos con tipo de gráfica, texto y palabra que la dispara']],
+    more:['Doce plantillas: título con panel, lista, tarjetas legales, anillo de porcentaje, reloj, etiquetas, escala, etapas, incorrecto/correcto, frase en bandas, cierre con logo y tracker de etapas.']},
+   {t:'Motor de gráficas HTML',tag:'Diseño',d:'Un motor determinista dibuja cada gráfica en función del tiempo, con la marca real.',chips:[['cli','HTML + JS'],['cli','Edge headless']],
+    io:[['entra','Tokens de marca y datos de cada momento'],['sale','Vista previa sobre los clips y la voz; capturas para revisar']],
+    more:['Un mismo render(t) sirve para previsualizar y para renderizar cuadro a cuadro.','Logo vectorial extraído del PDF de marca; tipografía Montserrat.','Se revisó con hojas de contacto de 12 tomas por captura.']},
+   {gate:'G6',t:'Aprobar el diseño',d:'Una persona aprueba estilo, textos y posición de las gráficas.',chips:[['human','Humano']],
+    more:['Aprobado con «están geniales»; los textos se corrigen con el motor y se vuelve a renderizar.']},
+   {t:'Versión After Effects',tag:'Opcional',d:'Un script genera una precomposición por toma con formas, texto y logo nativos.',chips:[['cli','ExtendScript .jsx']],
+    io:[['entra','Datos de gráficas y tiempos'],['sale','55 precomps editables y una composición maestra']],
+    more:['Se probó contra una simulación de la API; no se corrió en After Effects.']},
+   {t:'Sincronía con el edit',tag:'Audio',d:'Se ubica cada voz dentro del audio del edit para colocar cada gráfica en su segundo exacto.',chips:[['cli','ffmpeg'],['cli','Node.js']],
+    io:[['entra','mp4 del editor + 63 voces por toma'],['sale','Segundo de inicio de cada voz (confianza 91 a 99 %)']],
+    more:['Se comparan envolventes de energía de cada voz con el audio del edit.','Cada gráfica se coloca por el inicio de su voz y la posición de su palabra clave.','El HTML final reproduce el edit con las gráficas encima.']}
+  ],hand:['Gráficas aprobadas y sincronizadas','Fase 7']},
+ {id:'entrega',n:'FASE 7',t:'Entrega',d:'Archivos listos para pegar en la secuencia del editor.',
+  steps:[
+   {t:'Render con transparencia',tag:'ProRes 4444',d:'El navegador sin pantalla captura cada cuadro transparente y ffmpeg lo codifica.',chips:[['cli','Edge CDP'],['cli','ffmpeg · prores_ks']],
+    io:[['entra','HTML sincronizado'],['sale','56 clips individuales (7,4 GB) y un .mov completo con alfa (7,9 GB)']],
+    more:['9.122 cuadros en unos 21 minutos en una sola PC.','Las gráficas individuales y la completa salen de la misma pasada.']},
+   {t:'Paquete para Premiere',tag:'XML + mp4',d:'Secuencia solo con gráficas y un mp4 de referencia con todo junto.',chips:[['cli','Node.js'],['cli','ffmpeg · libx264']],
+    io:[['entra','Clips con alfa y manifiesto de cuadros'],['sale','XML con 56 clips en 2 pistas, 56 marcadores, mp4 de referencia y LEEME']],
+    more:['El editor copia y pega la secuencia del XML sobre la suya, en el cuadro 0.','El XML se validó como documento; falta probar la importación en Premiere.']},
+   {gate:'G7',t:'Entrega',d:'El editor pega las gráficas, revisa y exporta el video final.',chips:[['human','Humano · Premiere']],
+    more:['Se revisa contra el mp4 de referencia.']}
+  ],hand:null}
+];
+const TOOLS=[
+ {h:'Skills',c:'skill',items:[
+  ['rt-clear-petroleum-ppt-a-guion','PDF o PPT a guion de película corta'],
+  ['rt-clear-petroleum-guion-a-shot-list','Guion a shot list de producción'],
+  ['rt-clear-petroleum-shot-list-a-location-plates','Mapa de lugares y prompts de plates'],
+  ['rt-clear-petroleum-shot-list-a-first-frames','Prompts de imagen para cada first frame'],
+  ['rt-clear-petroleum-shot-list-frames-a-prompts-de-video','Prompts de video por modelo'],
+  ['rt-clear-petroleum-guion-a-vo','Prompts de voz con tags y ritmo'],
+  ['rt-clear-petroleum-guion-a-musica','Prompt de música por tramos']]},
+ {h:'MCPs',c:'mcp',items:[
+  ['Magnific','imágenes (images_generate), video (video_generate), música (audio_music_generate), subida de archivos, simulate_cost, creations_wait, video_view_frames'],
+  ['ElevenLabs','creative_generate_speech, creative_get_flow_run_status, creative_list_voices'],
+  ['Navegador integrado','abrir y mirar páginas y PDFs dentro de la app'],
+  ['Artifact','publicar páginas como esta para compartirlas'],
+  ['Adobe (disponible, no usado)','habría implicado subir el manual del cliente a un servicio externo']]},
+ {h:'Modelos',c:'model',items:[
+  ['Nano Banana 2.1 · 2K','imágenes, plates, first frames y nuevas versiones'],
+  ['Kling 4.0 y Kling 4.0 Omni','video desde first frame, 720p, 8 s, sin audio'],
+  ['Seedance 2.5','video con audio ambiente, admite referencias de personaje'],
+  ['Eleven v4','voz clonada en español rioplatense'],
+  ['ElevenLabs Music v2','música instrumental hasta 5 minutos'],
+  ['Claude','guion, shot list, prompts y los scripts de todo el flujo']]},
+ {h:'Línea de comandos',c:'cli',items:[
+  ['ffmpeg 7.1','extraer cuadros, medir audio, ProRes 4444, mp4 de referencia'],
+  ['Node.js 22','sincronía de audio, XML de Premiere, automatización del navegador'],
+  ['Edge headless por CDP','render cuadro a cuadro con fondo transparente'],
+  ['PowerShell y curl','leer el PDF de marca, subir y bajar archivos'],
+  ['Premiere Pro','edit final; importa XML y ProRes 4444 con alfa'],
+  ['After Effects','opcional, con el script .jsx']]}
+];
+const COSTS=[
+ ['First frame o plate','Nano Banana 2.1 · 2K','65','Siempre; se generan 2 variantes por toma crítica'],
+ ['Clip de 8 s, 720p','Kling 4.0','1.520','Escenas con personajes y objetos que se mueven poco'],
+ ['Clip de 8 s, 720p, con audio','Seedance 2.5','3.520','Multitudes, referencias de personaje y audio ambiente'],
+ ['Voz por toma','Eleven v4','46 a 112','Una por toma; se regenera solo lo que cambia'],
+ ['Música de 40 s','ElevenLabs Music v2','800','Intro o cortinas'],
+ ['Música de 5:00','ElevenLabs Music v2','6.000','Tema largo para el final'],
+ ['Música de 30 s a 3 min','Lyria 3 Pro','160','Borradores baratos; no controla el largo']
+];
+const LESSONS=[
+ ['Elegí el modo según lo que necesites fijar','En Seedance 2.5, usar first frame excluye las referencias. Con first frame se conserva el encuadre; con referencias se conservan los personajes. Para multitudes, referencias.'],
+ ['La escala se arregla en la imagen, no en el video','Los vehículos que crecían o se achicaban se resolvieron regenerando el first frame con todo en el mismo plano de piso y el clip con poco movimiento.'],
+ ['Una voz por toma','Cada voz en su archivo permite acomodar, reemplazar y re-sincronizar sin regenerar todo.'],
+ ['Si la voz no se entiende, se reescribe el texto','Las tomas 48 a 59 repetían lo que la gráfica ya explicaba mejor; se reescribió el guion y se regeneró.'],
+ ['El edit del editor manda','Las gráficas se sincronizaron contra el mp4 final midiendo dónde está cada voz, no contra los tiempos planificados.'],
+ ['La estimación por palabra tiene margen','La posición de cada palabra se calcula por caracteres: error de hasta unos 0,3 s. Para precisión, hay que alinear por palabra.'],
+ ['No todo tiene audio','Kling 4.0 en Magnific genera video sin sonido. Seedance 2.5 sí genera audio ambiente.'],
+ ['Un .jsx es de After Effects','Premiere se arma con XML (xmeml). Conviene decirlo al principio para no perder una vuelta.'],
+ ['Avisos antes de gastar','simulate_cost antes de cada generación y miradas a los cuadros antes de aceptar un clip evitaron repetir lo caro.'],
+ ['El render con alfa pesa','Dos pasadas de ProRes 4444 suman unos 15 GB para 6 minutos: conviene renderizar solo lo necesario.']
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chipHtml=c=>c.map(x=>`<span class="chip ${x[0]}">${x[1]}</span>`).join('');
+
+/* ── datos derivados ── */
+const NODES=[];
+LANES.forEach((l,r)=>l.steps.forEach((s,c)=>NODES.push({id:NODES.length,r,c,lane:l,s,k:new Set((s.chips||[]).map(x=>x[0]))})));
+const N=NODES.length;
+const NW=212,GAP=90,LBL=180,ROWH=214,PADX=24;
+const maxCols=Math.max(...LANES.map(l=>l.steps.length));
+const WW=LBL+PADX+maxCols*(NW+GAP)+PADX, WH=LANES.length*ROWH+24;
+NODES.forEach(n=>{n.x0=LBL+PADX+n.c*(NW+GAP);n.y0=22+n.r*ROWH+26;n.x=n.x0;n.y=n.y0;n.w=NW;n.h=150;n.els=[]});
+
+/* ── hero ── */
+$('#kpis').innerHTML=KPIS.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+
+/* ── nodo (mapa y lista) ── */
+const nodeInner=n=>{const s=n.s,ch=s.chips||[];
+  const head=s.gate?`<span class="hex">${s.gate}</span>`:`<span class="num">${String(n.id+1).padStart(2,'0')} · ${n.lane.n}</span>`;
+  const tail=s.gate?`<span class="okno"><span class="ok">Aprobado → sigue</span><span class="no">Rechazo ↺</span></span>`:`<span class="chips">${chipHtml(ch.slice(0,3))}${ch.length>3?`<span class="chip more">+${ch.length-3}</span>`:''}</span>`;
+  return `${head}<span class="nt">${s.t}</span>${s.tag?`<i class="ntag">${s.tag}</i>`:''}<span class="nd">${s.d}</span>${tail}`};
+const nodeCls=n=>'node'+(n.s.gate?' gate':'')+[...n.k].map(k=>' k-'+k).join('');
+
+/* ── mapa ── */
+const SVGNS='http://www.w3.org/2000/svg';
+const vp=$('#vp'),world=$('#world'),zoomer=$('#zoomer'),nodesEl=$('#nodes'),edgesEl=$('#edges'),bandsEl=$('#bands');
+world.style.width=WW+'px';world.style.height=WH+'px';
+edgesEl.setAttribute('width',WW);edgesEl.setAttribute('height',WH);
+bandsEl.innerHTML=LANES.map((l,r)=>`<div class="band" data-r="${r}" style="top:${22+r*ROWH}px;width:${WW}px;height:${ROWH-18}px"><div class="bl"><span class="n">${l.n}</span><h3>${l.t}</h3><p>${l.d}</p></div></div>`).join('');
+NODES.forEach(n=>{const b=document.createElement('button');b.type='button';b.className=nodeCls(n);b.dataset.id=n.id;b.style.left=n.x+'px';b.style.top=n.y+'px';
+  b.setAttribute('aria-label',`${n.s.gate?'Revisión '+n.s.gate+': ':'Paso '+(n.id+1)+': '}${n.s.t}`);b.innerHTML=nodeInner(n);nodesEl.appendChild(b);n.els.push(b);n.el=b});
+const defs=document.createElementNS(SVGNS,'defs');
+defs.innerHTML='<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahr" d="M0 0L10 5L0 10z"/></marker>';
+edgesEl.appendChild(defs);
+const EDGES=[];
+for(let i=0;i<N-1;i++)EDGES.push({a:NODES[i],b:NODES[i+1],t:'seq'});
+NODES.forEach((n,i)=>{if(n.s.gate&&i>0)EDGES.push({a:n,b:NODES[i-1],t:'loop'})});
+EDGES.forEach(e=>{const p=document.createElementNS(SVGNS,'path');p.setAttribute('class','edge'+(e.t==='loop'?' loop':''));p.setAttribute('marker-end',e.t==='loop'?'url(#ahr)':'url(#ah)');edgesEl.appendChild(p);e.el=p;
+  const txt=e.t==='loop'?'RECHAZADO · SE REGENERA':(e.a.s.gate?'APROBADO':null);
+  if(txt){const g=document.createElementNS(SVGNS,'g');g.setAttribute('class','elab'+(e.t==='loop'?' loop':''));const w=txt.length*5.6+14;
+    g.innerHTML=`<rect x="${-w/2}" y="-9" width="${w}" height="18" rx="9"/><text>${txt}</text>`;edgesEl.appendChild(g);e.lab=g}});
+const bez=(x1,y1,c1x,c1y,c2x,c2y,x2,y2,t)=>{const u=1-t;return[u*u*u*x1+3*u*u*t*c1x+3*u*t*t*c2x+t*t*t*x2,u*u*u*y1+3*u*u*t*c1y+3*u*t*t*c2y+t*t*t*y2]};
+function draw(){EDGES.forEach(e=>{const a=e.a,b=e.b;let d,m;
+  if(e.t==='loop'){const x1=a.x+a.w/2,y1=a.y+a.h,x2=b.x+b.w/2,y2=b.y+b.h,dy=Math.abs(y1-y2)/2+58;
+    d=`M${x1},${y1} C${x1},${y1+dy} ${x2},${y2+dy} ${x2},${y2}`;m=bez(x1,y1,x1,y1+dy,x2,y2+dy,x2,y2,.5)}
+  else if(b.x>a.x+a.w+26){const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,dx=(x2-x1)/2;
+    d=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2-2},${y2}`;m=bez(x1,y1,x1+dx,y1,x2-dx,y2,x2,y2,.5)}
+  else{const x1=a.x+a.w/2,y1=a.y+a.h,x2=b.x+b.w/2,y2=b.y,dy=Math.max(44,Math.abs(y2-y1)/2);
+    d=`M${x1},${y1} C${x1},${y1+dy} ${x2},${y2-dy} ${x2},${y2-2}`;m=bez(x1,y1,x1,y1+dy,x2,y2-dy,x2,y2,.5)}
+  e.el.setAttribute('d',d);if(e.lab)e.lab.setAttribute('transform',`translate(${m[0]},${m[1]})`)})}
+const place=n=>{n.el.style.left=n.x+'px';n.el.style.top=n.y+'px'};
+const measure=()=>{NODES.forEach(n=>{n.h=n.el.offsetHeight||n.h})};
+
+/* ── zoom y desplazamiento ── */
+let scale=.8,inited=false;
+const apply=()=>{world.style.transform=`scale(${scale})`;zoomer.style.width=WW*scale+'px';zoomer.style.height=WH*scale+'px'};
+function setScale(s){const cx=(vp.scrollLeft+vp.clientWidth/2)/scale,cy=(vp.scrollTop+vp.clientHeight/2)/scale;scale=clamp(s,.4,1.4);apply();vp.scrollLeft=cx*scale-vp.clientWidth/2;vp.scrollTop=cy*scale-vp.clientHeight/2}
+const fitScale=()=>clamp(vp.clientWidth/WW,.4,.95);
+$('#zIn').onclick=()=>setScale(scale*1.15);$('#zOut').onclick=()=>setScale(scale/1.15);$('#zFit').onclick=()=>{scale=fitScale();apply();vp.scrollTo(0,0)};
+vp.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setScale(scale*(e.deltaY<0?1.08:.92))}},{passive:false});
+let pan=null;
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('.node'))return;const r=vp.getBoundingClientRect();if(e.clientX-r.left>vp.clientWidth||e.clientY-r.top>vp.clientHeight)return;
+  pan={sx:e.clientX,sy:e.clientY,sl:vp.scrollLeft,st:vp.scrollTop};vp.setPointerCapture(e.pointerId);vp.classList.add('pan')});
+vp.addEventListener('pointermove',e=>{if(!pan)return;vp.scrollLeft=pan.sl-(e.clientX-pan.sx);vp.scrollTop=pan.st-(e.clientY-pan.sy)});
+const endPan=()=>{pan=null;vp.classList.remove('pan')};vp.addEventListener('pointerup',endPan);vp.addEventListener('pointercancel',endPan);
+const centerOn=n=>{const open=!$('#drawer').hidden&&innerWidth>=900;const fx=open?.34:.5;
+  vp.scrollTo({left:(n.x+n.w/2)*scale-vp.clientWidth*fx,top:(n.y+n.h/2)*scale-vp.clientHeight*.5,behavior:RM?'auto':'smooth'})};
+
+/* ── arrastrar nodos ── */
+let drag=null;
+nodesEl.addEventListener('pointerdown',e=>{const el=e.target.closest('.node');if(!el)return;const n=NODES[+el.dataset.id];
+  drag={n,sx:e.clientX,sy:e.clientY,ox:n.x,oy:n.y,moved:false};el.setPointerCapture(e.pointerId)});
+nodesEl.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.sx)/scale,dy=(e.clientY-drag.sy)/scale;
+  if(!drag.moved&&Math.hypot(dx,dy)*scale<5)return;if(!drag.moved){drag.moved=true;drag.n.el.classList.add('drag')}
+  const n=drag.n;n.x=clamp(drag.ox+dx,0,WW-n.w);n.y=clamp(drag.oy+dy,0,WH-n.h);place(n);draw()});
+const endDrag=e=>{if(!drag)return;const {n,moved}=drag;drag=null;n.el.classList.remove('drag');if(!moved&&e.type==='pointerup'){stopPlay();select(n.id,{center:false})}};
+nodesEl.addEventListener('pointerup',endDrag);nodesEl.addEventListener('pointercancel',endDrag);
+nodesEl.addEventListener('click',e=>{const el=e.target.closest('.node');if(el&&e.detail===0){stopPlay();select(+el.dataset.id,{center:true})}});
+
+/* ── lista (móvil) ── */
+$('#list').innerHTML=LANES.map((l,r)=>`<section class="lsec" id="L${r}"><header><span class="n">${l.n}</span><h3>${l.t}</h3><p>${l.d}</p></header><div class="lstack">${
+  NODES.filter(n=>n.r===r).map(n=>`<button type="button" class="${nodeCls(n)} lnode" data-id="${n.id}">${nodeInner(n)}</button>`).join('<span class="larr" aria-hidden="true"></span>')}</div></section>`).join('');
+$$('#list .lnode').forEach(b=>{const n=NODES[+b.dataset.id];n.els.push(b);b.addEventListener('click',()=>{stopPlay();select(n.id,{center:true})})});
+
+/* ── fases ── */
+$('#phases').innerHTML=LANES.map((l,i)=>`<button type="button" data-lane="${i}"><b>${String(i).padStart(2,'0')}</b>${l.t}${l.steps.filter(s=>s.gate).map(s=>`<span class="g">${s.gate}</span>`).join('')}</button>`).join('');
+$$('#phases button').forEach(b=>b.addEventListener('click',()=>{stopPlay();select(NODES.find(n=>n.r===+b.dataset.lane).id,{center:true})}));
+
+/* ── selección y panel ── */
+let sel=null,mode='map';
+const drawer=$('#drawer');
+function drawerHtml(n){const s=n.s,prev=NODES[n.id-1],next=NODES[n.id+1];
+  const io=s.io?`<div class="io">${s.io.map(r=>`<b>${r[0]}</b><span>${r[1]}</span>`).join('')}</div>`:'';
+  const dec=s.gate?`<div class="decide"><div class="ok"><b>Aprobado ✓</b><span>Sigue: ${next?next.s.t:'fin del flujo'}</span></div><div class="rej"><b>Rechazado ↺</b><span>Vuelve a: ${prev?prev.s.t:'—'}, solo las tomas marcadas</span></div></div>`:'';
+  return `<div class="dh"><div class="row"><span class="lane">${n.lane.n} · ${n.lane.t}</span><button class="x-btn" id="dClose" aria-label="Cerrar">✕</button></div><h3>${s.gate?s.gate+' · ':''}${s.t}</h3><div class="prog" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${n.id+1}"><i style="width:${(n.id+1)/N*100}%"></i></div></div>
+  <div class="db"><p class="d">${s.d}</p>${dec}<div class="chips2">${chipHtml(s.chips||[])}</div>${io}<ul>${(s.more||[]).map(m=>`<li>${m}</li>`).join('')}</ul></div>
+  <div class="nav"><button class="pill" id="dPrev" ${prev?'':'disabled'}>← Anterior</button><span>Paso ${n.id+1} de ${N}</span><button class="pill primary" id="dNext" ${next?'':'disabled'}>Siguiente →</button></div>`}
+function select(id,o={}){sel=id;const n=NODES[id];
+  NODES.forEach(m=>m.els.forEach(el=>el.classList.toggle('sel',m.id===id)));
+  EDGES.forEach(e=>e.el.classList.toggle('act',e.a.id===id||(e.t==='seq'&&e.b.id===id)));
+  $$('.band').forEach(b=>b.classList.toggle('on',+b.dataset.r===n.r));
+  $$('#phases button').forEach(b=>{const on=+b.dataset.lane===n.r;on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');if(on&&o.center)b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})});
+  drawer.innerHTML=drawerHtml(n);drawer.hidden=false;
+  $('#dClose').onclick=closeDrawer;$('#dPrev').onclick=()=>{stopPlay();select(sel-1,{center:true})};$('#dNext').onclick=()=>{stopPlay();select(sel+1,{center:true})};
+  if(o.center){if(mode==='map')centerOn(n);else n.els[1].scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}}
+function closeDrawer(){drawer.hidden=true;const n=NODES[sel];sel=null;NODES.forEach(m=>m.els.forEach(el=>el.classList.remove('sel')));EDGES.forEach(e=>e.el.classList.remove('act'));$$('.band').forEach(b=>b.classList.remove('on'));$$('#phases button').forEach(b=>b.removeAttribute('aria-current'));if(n)n.els[mode==='map'?0:1].focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(drawer.hidden)return;if(e.key==='Escape')closeDrawer();else if(e.key==='ArrowRight'&&sel<N-1&&!/INPUT|TEXTAREA/.test(e.target.tagName)){stopPlay();select(sel+1,{center:true})}else if(e.key==='ArrowLeft'&&sel>0){stopPlay();select(sel-1,{center:true})}});
+
+/* ── recorrido guiado ── */
+let timer=null;const playBtn=$('#play');
+function stopPlay(){if(!timer)return;clearInterval(timer);timer=null;playBtn.setAttribute('aria-pressed','false');playBtn.textContent='▶ Recorrer el flujo'}
+playBtn.onclick=()=>{if(timer){stopPlay();return}
+  if(sel===null||sel>=N-1)select(0,{center:true});
+  playBtn.setAttribute('aria-pressed','true');playBtn.textContent='❚❚ Pausar';
+  timer=setInterval(()=>{if(sel>=N-1){stopPlay();return}select(sel+1,{center:true})},4500)};
+
+/* ── filtros, modo, reinicio ── */
+$$('#filters .pill').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;$$('#filters .pill').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));f==='all'?$('#stage').removeAttribute('data-f'):$('#stage').setAttribute('data-f',f)}));
+function setMode(m){mode=m;$('#canvasWrap').hidden=m!=='map';$('#list').hidden=m!=='list';$('#zoomGrp').style.display=m==='map'?'':'none';
+  $('#modeBtn').textContent=m==='map'?'Ver como lista':'Ver como mapa';
+  if(m==='map'){if(!inited){scale=Math.min(.9,fitScale());apply();inited=true}measure();draw()}}
+$('#modeBtn').onclick=()=>setMode(mode==='map'?'list':'map');
+$('#reset').onclick=()=>{stopPlay();NODES.forEach(n=>{n.x=n.x0;n.y=n.y0;place(n)});measure();draw();closeDrawer();
+  $$('#filters .pill')[0].click();if(mode==='map'){scale=Math.min(.9,fitScale());apply();vp.scrollTo(0,0)}else scrollTo({top:$('#stage').offsetTop-20})};
+
+/* ── secciones inferiores ── */
+$('#tools').innerHTML=TOOLS.map(t=>`<div class="box"><h3><span class="chip ${t.c}">${t.h}</span></h3><ul>${t.items.map(i=>`<li><code>${i[0]}</code><span>${i[1]}</span></li>`).join('')}</ul></div>`).join('');
+$('#costs').innerHTML=COSTS.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="n">${c[2]}</td><td>${c[3]}</td></tr>`).join('');
+$('#lessons').innerHTML=LESSONS.map(l=>`<div class="lesson"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('');
+
+/* ── arranque ── */
+setMode(innerWidth>=900?'map':'list');
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{if(mode==='map'){measure();draw()}});
+addEventListener('resize',()=>{if(mode==='map'){measure();draw()}});
+</script>
+</body></html>

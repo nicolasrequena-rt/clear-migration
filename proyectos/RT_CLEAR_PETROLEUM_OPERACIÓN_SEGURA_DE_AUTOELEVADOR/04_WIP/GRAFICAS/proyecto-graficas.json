@@ -1,0 +1,12 @@
+{
+  "prefijo": "AUTOELEVADOR",
+  "graficas": {
+    "pie": "Clear Petroleum · Operación segura de autoelevador"
+  },
+  "raiz": "H:/Shared drives/028_CLEAR_PETROLEUM/RT_CLEAR_PETROLEUM_OPERACIÓN SEGURA DE AUTOELEVADOR",
+  "titulo": "Operación segura de autoelevador",
+  "edit": "04_WIP/GRAFICAS/montaje-referencia.json",
+  "vo": {
+    "patron": "03_AI/02_VO/ELEVEN_V4/AUTOELEVADOR_VO_S{nn}_ELEVENV4_V01.mp3"
+  }
+}

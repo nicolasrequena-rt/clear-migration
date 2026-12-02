@@ -1,0 +1,50 @@
+/* ============================================================
+   MOMENTOS CLAVE: toma -> gráficas. at = palabra de la voz que las dispara
+   (o [toma, palabra] cuando la gráfica sigue en las tomas siguientes).
+   Los textos salen del guion.
+   ============================================================ */
+const MODS = [
+  ['Introducción', [1, 3, 5, 7]],
+  ['Qué es la línea de fuego', [8, 9, 10, 11]],
+  ['Antes de empezar', [13, 16, 17, 19]],
+  ['Dónde pararte', [21, 22, 23, 24, 25, 26, 27, 28, 29, 30]],
+  ['Energías y objetos sueltos', [32, 33, 34]],
+  ['La autoridad para parar', [38, 39, 40]],
+  ['Autocuidado', [41]],
+  ['Errores y cierre', [48, 49, 51, 52]],
+];
+const G = {
+  1: { label: 'Título: Línea de Fuego', items: [{ type: 'statement', kicker: 'Salud Ocupacional', lines: [{ t: 'Línea de fuego', c: 'r', at: /ocho/ }], pos: 'bl' }] },
+  3: { label: 'Objeto suelto', items: [{ type: 'alert', kicker: 'Arriba', title: 'Objeto suelto', at: /herramienta/, pos: 'br' }] },
+  5: { label: '¡Pará!', items: [{ type: 'alert', title: '¡Pará!', huge: true, at: /detiene/, pos: 'br' }] },
+  7: { label: 'A un paso', items: [{ type: 'statement', kicker: 'Estuvo a un paso', lines: [{ t: 'Eso es la', c: 'w', sm: 1, at: /ese lugar/ }, { t: 'Línea de fuego', c: 'r', at: /línea/ }], pos: 'br' }] },
+  8: { label: 'Definición', items: [{ type: 'key', kicker: 'Línea de fuego', title: 'Puede ser impactada', sub: 'Una persona, o parte de su cuerpo', at: /línea de fuego/, subAt: /persona/, pos: 'bc' }] },
+  9: { label: 'Impactada · golpeada · atrapada', items: [{ type: 'list', kicker: 'Una persona puede ser', rows: [{ t: 'Impactada', at: /también/ }, { t: 'Golpeada', at: /golpeada/ }, { t: 'Atrapada', at: /atrapada/ }], pos: 'cl' }] },
+  10: { label: 'Mantené distancia', items: [{ type: 'alert', kicker: 'Radio de acción', title: 'Mantené distancia', at: /mantené/, pos: 'br' }] },
+  11: { label: 'Controles', items: [{ type: 'list', kicker: 'Controles', rows: [{ n: 1, t: 'Bloqueo', at: /bloqueo/ }, { n: 2, t: 'Barreras', at: /barreras/ }, { n: 3, t: 'Ubicación', at: /ubicación/ }], pos: 'cl' }] },
+  13: { label: 'ATS · RO-100 · SOP', until: 15, items: [{ type: 'badges', kicker: 'Antes de cada tarea', cards: [{ k: 'Análisis', v: 'ATS', at: /ATS/ }, { k: 'Permiso', v: 'RO-100', at: [14, /permiso/] }, { k: 'Observación', v: 'SOP', at: [15, /SOP/] }], pos: 'br' }] },
+  16: { label: 'Dueño de área', items: [{ type: 'key', kicker: 'En cada tarea operativa', title: 'Dueño de área', at: /concepto/, pos: 'bl' }] },
+  17: { label: 'Todos la conocen', items: [{ type: 'statement', kicker: 'El trabajo no comienza', lines: [{ t: 'Hasta que todos', c: 'w', sm: 1, at: /hasta/ }, { t: 'la conozcan', c: 'r', at: /conozcan/ }], pos: 'bl' }] },
+  19: { label: 'Estado y certificación', items: [{ type: 'list', kicker: 'Estado y certificación', rows: [{ sm: 1, t: 'Eslingas', at: /eslingas/ }, { sm: 1, t: 'Guinches', at: /guinches/ }, { sm: 1, t: 'Elevadores', at: /elevadores/ }, { sm: 1, t: 'Herramientas', at: /herramientas/ }], pos: 'tr' }] },
+  21: { label: 'Zona de exclusión', items: [{ type: 'key', kicker: 'Instalá y respetá', title: 'Zona de exclusión', sub: 'Barreras en las áreas inseguras', at: /barreras/, subAt: /exclusión/, pos: 'bl' }] },
+  22: { label: 'Solo imprescindibles', items: [{ type: 'alert', kicker: 'Fuera de la línea de fuego', title: 'Solo imprescindibles', at: /imprescindible/, pos: 'br' }] },
+  23: { label: 'Objetos que caen', items: [{ type: 'key', kicker: 'Dónde no pararte · 1', title: 'Objetos que caen', at: /posición/, pos: 'br' }] },
+  24: { label: 'Objetos en movimiento', items: [{ type: 'key', kicker: 'Dónde no pararte · 2', title: 'Objetos en movimiento', at: /objetos/, pos: 'bl' }] },
+  25: { label: 'Vehículos', items: [{ type: 'key', kicker: 'Dónde no pararte · 3', title: 'Vehículos', sub: 'Nunca donde puedan alcanzarte', at: /vehículos/, subAt: /nunca/, pos: 'br' }] },
+  26: { label: 'Liberación de presión', items: [{ type: 'key', kicker: 'Dónde no pararte · 4', title: 'Liberación de presión', sub: 'Ubicate donde no te alcance', at: /presión/, subAt: /liberación/, pos: 'br' }] },
+  27: { label: 'Nunca bajo la carga', items: [{ type: 'alert', kicker: 'Carga suspendida', title: 'Nunca bajo la carga', at: /nunca/, pos: 'bl' }] },
+  28: { label: 'Radio de giro', items: [{ type: 'alert', kicker: 'Maquinaria', title: 'Radio de giro', at: /radio/, pos: 'br' }] },
+  29: { label: 'Punto ciego', items: [{ type: 'alert', kicker: 'Vehículos y equipos móviles', title: 'Punto ciego', at: /puntos/, pos: 'bl' }] },
+  30: { label: 'Sogas, pértigas, extractores', items: [{ type: 'tags', kicker: 'Manipulá con', tags: [{ t: 'Sogas', at: /sogas/ }, { t: 'Pértigas', at: /pértigas/ }, { t: 'Extractores', at: /extractores/ }], pos: 'bl' }] },
+  32: { label: 'Aislamiento de energías', items: [{ type: 'key', kicker: 'Antes de intervenir', title: 'Aislamiento de energías', at: /aislamiento/, pos: 'bl' }] },
+  33: { label: 'Bloqueá y etiquetá', items: [{ type: 'statement', lines: [{ t: 'Bloqueá', c: 'r', at: /bloqueá/ }, { t: 'y etiquetá', c: 'w', at: /etiquetá/ }], pos: 'br' }] },
+  34: { label: 'Asegurar e informar', until: 35, items: [{ type: 'list', kicker: 'Objetos sueltos', rows: [{ n: 1, t: 'Asegurar', at: /asegura/ }, { n: 2, t: 'Informar', at: [35, /informa/] }], pos: 'bl' }] },
+  38: { label: 'Regla PL-05', items: [{ type: 'steps', kicker: 'Regla PL-05 · Ante la duda', cards: [{ t: 'Parar', at: /parar/ }, { t: 'Informar', at: /informar/ }, { t: 'Actuar', s: 'Tomar acción', at: /tomar/ }], pos: 'bc' }] },
+  39: { label: 'Volver a evaluar', items: [{ type: 'key', kicker: 'Si las condiciones cambian', title: 'Volver a evaluar', at: /para/, pos: 'bl' }] },
+  40: { label: 'Vos también', items: [{ type: 'statement', kicker: 'Detener una tarea insegura', lines: [{ t: 'Todos pueden', c: 'w', sm: 1, at: /todos/ }, { t: 'Vos también', c: 'r', at: /vos/ }], pos: 'bl' }] },
+  41: { label: 'Autocuidado (tomas 41 a 47)', until: 47, items: [{ type: 'tags', kicker: 'Autocuidado', tags: [{ t: 'Siempre alerta', at: [42, /alerta/] }, { t: 'Orden y limpieza', at: [43, /orden/] }, { t: 'Postura segura', at: [44, /postura/] }, { t: 'EPP adecuado', at: [45, /EPP/] }, { t: 'Detenete · pensá · actuá', at: [46, /detenete/] }, { t: 'Emergencias', at: [47, /emergencia/] }], pos: 'bl' }] },
+  48: { label: 'Error / correcto: la carga', scrim: 'bc', items: [{ type: 'split', bad: 'Pararte bajo la carga', ok: 'Quedarte afuera y guiarla con soga', atBad: /error/, atOk: /correcto/ }] },
+  49: { label: 'Error / correcto: la duda', scrim: 'bc', items: [{ type: 'split', bad: 'Callar la duda', ok: 'Parar, informar y actuar', atBad: /error/, atOk: /correcto/ }] },
+  51: { label: 'Sano y salvo', items: [{ type: 'statement', kicker: 'Reglas inquebrantables', lines: [{ t: 'Volver a casa', c: 'w', at: /volver/ }, { t: 'sano y salvo', c: 'r', at: /sano/ }], pos: 'tl' }] },
+  52: { label: 'Cierre con logo', items: [{ type: 'end', big: ['¿Estás en la', 'línea de fuego?'], sub: 'Antes de moverte, mirá', at: /estás/ }] },
+};

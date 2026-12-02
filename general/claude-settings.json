@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    }
+  },
+  "theme": "dark",
+  "enabledPlugins": {
+    "hyperframes@hyperframes": true
+  }
+}

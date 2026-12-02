@@ -1,0 +1,66 @@
+﻿LÍNEA DE FUEGO - EDIT V01
+Roger That × Clear Petroleum
+
+IMPORTAR EN PREMIERE
+  Archivo > Importar > 02_PREMIERE_AFTER/RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_EDIT_V01.xml
+  Secuencia 1920x1080, 24 fps, duración 00:04:48:07.
+  Si pide ubicar medios, apuntar a la carpeta del proyecto en la unidad H:.
+
+PISTAS
+  V1  Videos por toma (escalados para llenar 1920x1080). El audio de los clips no está incluido.
+  V2  33 gráficas ProRes 4444 con alfa (straight).
+  A1  Voz en off, una toma por clip (52).
+  A2+A3  Música estéreo a -15 dB: RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_MUSICA_EDIT_V01.wav
+  Marcadores: uno por toma, con el texto de la locución.
+
+TIEMPOS DE LA VOZ
+  Entra 0,5 s después del corte (1,5 s al arrancar un módulo).
+  Hay como mínimo 1 s de aire entre una frase y la siguiente.
+  La voz sigue sobre el plano siguiente en: T11 (+0.1 s), T15 (+0.4 s), T30 (+1.5 s), T37 (+0.2 s), T38 (+1.2 s), T48 (+0.2 s), T49 (+1.2 s), T50 (+0.2 s).
+
+A TENER EN CUENTA
+  - Las tomas 1 a 7 no tienen video: van imágenes fijas provisorias con acercamiento lento
+    (02_PREMIERE_AFTER/PLACEHOLDERS). Reemplazar cuando estén los clips.
+  - La música se alargó repitiendo un tramo central (empalme alrededor de 02:20).
+  - La placa final cubre toda la pantalla; el video de la toma 52 termina 0.5 s antes que la placa.
+  - El XML se controló por script (archivos, tiempos y solapes). No se abrió en Premiere.
+  - Pendiente de HSE: toma 48 y la pronunciación de las siglas.
+
+REFERENCIA
+  05_ENTREGA/RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_EDIT_V01_REFERENCIA.mp4 (720p, mismos tiempos que el XML)
+
+GRÁFICAS (05_ENTREGA/GRAFICAS_RENDER/INDIVIDUALES, 2.7 GB en total)
+Toma ENTRA        DURACIÓN     NOMBRE
+T01  00:00:00:00  00:00:05:00  Título: Línea de Fuego
+T03  00:00:09:18  00:00:04:00  Objeto suelto
+T05  00:00:18:11  00:00:04:14  ¡Pará!
+T07  00:00:27:21  00:00:06:00  A un paso
+T08  00:00:33:21  00:00:07:16  Definición
+T09  00:00:41:13  00:00:06:12  Impactada · golpeada · atrapada
+T10  00:00:48:01  00:00:06:12  Mantené distancia
+T11  00:00:54:13  00:00:06:20  Controles
+T13  00:01:07:13  00:00:16:17  ATS · RO-100 · SOP
+T16  00:01:24:06  00:00:06:12  Dueño de área
+T17  00:01:30:18  00:00:05:10  Todos la conocen
+T19  00:01:42:02  00:00:06:12  Estado y certificación
+T21  00:01:54:16  00:00:06:12  Zona de exclusión
+T22  00:02:01:04  00:00:05:06  Solo imprescindibles
+T23  00:02:06:10  00:00:04:07  Objetos que caen
+T24  00:02:10:17  00:00:03:23  Objetos en movimiento
+T25  00:02:14:16  00:00:05:01  Vehículos
+T26  00:02:19:17  00:00:06:08  Liberación de presión
+T27  00:02:26:01  00:00:04:08  Nunca bajo la carga
+T28  00:02:30:09  00:00:04:00  Radio de giro
+T29  00:02:34:09  00:00:05:12  Punto ciego
+T30  00:02:39:21  00:00:05:13  Sogas, pértigas, extractores
+T32  00:02:50:01  00:00:06:12  Aislamiento de energías
+T33  00:02:56:13  00:00:05:02  Bloqueá y etiquetá
+T34  00:03:01:15  00:00:08:15  Asegurar e informar
+T38  00:03:20:01  00:00:06:12  Regla PL-05
+T39  00:03:26:13  00:00:06:12  Volver a evaluar
+T40  00:03:33:01  00:00:06:03  Vos también
+T41  00:03:39:04  00:00:34:20  Autocuidado (tomas 41 a 47)
+T48  00:04:14:00  00:00:07:23  Error / correcto: la carga
+T49  00:04:21:23  00:00:07:22  Error / correcto: la duda
+T51  00:04:34:23  00:00:06:09  Sano y salvo
+T52  00:04:41:08  00:00:06:23  Cierre con logo

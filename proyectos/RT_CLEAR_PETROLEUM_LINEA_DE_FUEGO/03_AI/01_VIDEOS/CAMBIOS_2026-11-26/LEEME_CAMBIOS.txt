@@ -1,0 +1,53 @@
+﻿LÍNEA DE FUEGO · CAMBIOS 26/11/2026
+Estado: las dos rondas están colocadas en la secuencia RT_CLEAR_LINEA_DE_FUEGO_EDIT_V02_CAMBIOS.
+Los tiempos de las secciones de ronda 1 son anteriores a tus últimos movimientos; los de «COLOCADO RONDA 2» son los vigentes.
+
+IMÁGENES (elegidas en IMAGENES, descartes en IMAGENES/ALTERNATIVAS). Tiempo = inicio del clip actual en el timeline.
+S12   00:01:05:06  CAMBIOS_S12_A      pose sin brazos cruzados
+S13   00:01:11:18  CAMBIOS_S13_C      hoja ATS
+S14   00:01:16:22  CAMBIOS_S14_A      permiso RO-100
+S26   00:02:26:16  CAMBIOS_S26_G      guante del sheet, manómetro, fuga hacia atrás
+S32B  00:03:05:06  CAMBIOS_S32B_A     escena nueva, sugerida entre S32 y S33
+S35   00:03:14:07  CAMBIOS_S35ALT_F   alternativa, contrapicado, aviso en calma
+S41   00:03:50:02  CAMBIOS_S41_C      perspectiva corregida
+S50   00:04:39:09  CAMBIOS_S50_J      charla con el equipo, personajes según sus hojas
+Sheet de guantes: SHEET_GUANTES_V01 (copia en 03_AI/00_IMAGENES/Props).
+
+GRÁFICAS (carpeta GRAFICAS, ProRes 4444 con alfa, 1920x1080, 24 fps)
+T29  RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_GFX_T29_PUNTO-CIEGO_PRORES4444_V02.mov
+     Mismo largo que la actual (5,5 s): en Premiere, reemplazar el material. Entra en 00:02:42:16.
+T36  RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_GFX_T36_CAMBIO-DE-CONDICION_PRORES4444_V02.mov
+     Nueva (6,33 s): colocar en V3 en 00:03:20:16, junto con el clip S36.
+T52  RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_GFX_T52_CIERRE-CON-LOGO_PRORES4444_V02.mov
+     Mismo largo que la actual (6,96 s): reemplazar el material. Está en V7 desde 00:04:50:07.
+Fuente de las gráficas: 04_WIP/GRAFICAS/GRAFICAS_PREVIEW_CAMBIOS_2026-11-26.html
+
+El marcador de T24 se descartó a pedido (ya borrado).
+
+VIDEOS (carpeta VIDEOS, MiniMax H3, 1344x768, 24 fps, 6,58 s). Revisados por cuadros; el audio no se escuchó.
+S12    00:01:05:06  CLIP_S12_MINIMAXH3TURBO_V02  usar 0 a 5,5 s. Al final el hombre de la izquierda queda cortado por el borde.
+S13    00:01:11:18  CLIP_S13_MINIMAXH3TURBO_V02  usar 6 s. Texto estable. Desde 3,5 s aparece un tilde chico al lado de «Zona de exclusión».
+S14    00:01:16:22  CLIP_S14_MINIMAXH3TURBO_V04  usar 6 s. Texto estable.
+S26    00:02:26:16  CLIP_S26_MINIMAXH3TURBO_V03  usar 6 s. Fuga hacia atrás. Hacia la mitad la aguja pasa por encima del «2500».
+S32B   00:03:05:06  CLIP_S32B_MINIMAXH3TURBO_V01  usar 0 a 4 s. Desde 4 s el casco toca el borde superior.
+S35ALT 00:03:14:07  CLIP_S35ALT_MINIMAXH3TURBO_V02  usar 6 s. Luz pareja, aviso en calma. El V01 está en VIDEOS/DESCARTADOS.
+S41    00:03:50:02  CLIP_S41_MINIMAXH3TURBO_V02  usar 6 s. Baja la mano y la cámara se acerca; polvo suave.
+S50    00:04:39:09  CLIP_S50_MINIMAXH3TURBO_V02  usar 6 s. Las cinco caras se mantienen.
+Reel vigente de los 8: RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_CAMBIOS_VIDEOS_REVISION_V02.mp4
+Créditos del 26/11: 2.340 en imágenes y 2.160 en videos (4.500 en total).
+
+RONDA 2 (marcadores sobre la secuencia V02_CAMBIOS)
+S21    CLIP_S21_MINIMAXH3TURBO_V02      cinta de la barrera quieta.
+S35CEN CLIP_S35CEN_MINIMAXH3TURBO_V01   cenital desde la llave.
+S35PP  CLIP_S35PP_MINIMAXH3TURBO_V01    primer plano con handy. Parpadea cerca de los 4,4 s (fuera del tramo usado).
+VO S14 (vigente)   VO/RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_VO_S14_ELEVENV4_V05_PAUSAS_CORTAS.mp3  «erre, o, cien», 3,87 s, pausas recortadas.
+                   V04 es la misma toma con las pausas originales (4,44 s). Sin escuchar. ElevenLabs quedó con 16 créditos.
+Reel de la ronda 2: RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_CAMBIOS_RONDA2_REVISION.mp4
+
+COLOCADO RONDA 2 (secuencia V02_CAMBIOS; videos sin audio, de VIDEOS/SIN_AUDIO; escala 93,75 como el resto)
+S21     V1  00:01:58:10 a 00:02:04:22  reemplaza al clip anterior
+VO S14  A1  00:01:16:22 (3,87 s)       reemplaza a la voz anterior
+S35CEN  V2  00:03:13:18 a 00:03:16:21  reemplaza la primera parte de S35ALT
+S35PP   V2  00:03:16:21 a 00:03:20:03  reemplaza el resto de S35ALT; el S35 original sigue debajo en V1
+Revisado por cuadros exportados; el audio no se escuchó. Falta guardar el proyecto.
+Aviso: los videos 1344x768 dejan un borde negro de 10 px a cada lado (también los que no se tocaron, ej. S20).

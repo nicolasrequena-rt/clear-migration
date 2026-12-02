@@ -1,0 +1,230 @@
+[
+  {
+    "n": 1,
+    "seg": 4,
+    "texto": "Tomás espera del otro lado del cruce.",
+    "prompt": "[calm] Tomás espera del otro lado del cruce."
+  },
+  {
+    "n": 2,
+    "seg": 4,
+    "texto": "Desde el asiento, Fernanda ve las cajas.",
+    "prompt": "[calm] Desde el asiento, Fernanda ve las cajas."
+  },
+  {
+    "n": 3,
+    "seg": 4,
+    "texto": "Pero a Tomás ya no lo ve.",
+    "prompt": "[calm] Pero a Tomás ya no lo ve."
+  },
+  {
+    "n": 4,
+    "seg": 4,
+    "texto": "¿Cómo sabés que el camino está libre?",
+    "prompt": "[calm] ¿Cómo sabés que el camino está libre?"
+  },
+  {
+    "n": 5,
+    "seg": 4,
+    "texto": "La respuesta empieza antes de subir al equipo.",
+    "prompt": "[calm] La respuesta empieza antes de subir al equipo."
+  },
+  {
+    "n": 6,
+    "seg": 4,
+    "texto": "Para conducir, necesitás autorización de tu empleador.",
+    "prompt": "[calm] Para conducir, necesitás autorización de tu empleador."
+  },
+  {
+    "n": 7,
+    "seg": 3,
+    "texto": "La experiencia sola no te habilita.",
+    "prompt": "[calm] La experiencia sola no te habilita."
+  },
+  {
+    "n": 8,
+    "seg": 4,
+    "texto": "La capacitación combina teoría, práctica y evaluación final.",
+    "prompt": "[calm] La capacitación combina teoría, práctica y evaluación final."
+  },
+  {
+    "n": 9,
+    "seg": 4,
+    "texto": "Al empezar el turno, usá el RO-43.",
+    "prompt": "[calm] Al empezar el turno, usá el erre o cuarenta y tres."
+  },
+  {
+    "n": 10,
+    "seg": 4,
+    "texto": "Recorré el equipo antes de completar el control.",
+    "prompt": "[calm] Recorré el equipo antes de completar el control."
+  },
+  {
+    "n": 11,
+    "seg": 4,
+    "texto": "Una rueda dañada merece atención antes de arrancar.",
+    "prompt": "[calm] Una rueda dañada merece atención antes de arrancar."
+  },
+  {
+    "n": 12,
+    "seg": 3,
+    "texto": "Revisá la fijación de las horquillas.",
+    "prompt": "[calm] Revisá la fijación de las horquillas."
+  },
+  {
+    "n": 13,
+    "seg": 4,
+    "texto": "Si encontrás una pérdida, detené la puesta en marcha.",
+    "prompt": "[calm] Si encontrás una pérdida, detené la puesta en marcha."
+  },
+  {
+    "n": 14,
+    "seg": 4,
+    "texto": "Avisá para que se evalúe la falla.",
+    "prompt": "[calm] Avisá para que se evalúe la falla."
+  },
+  {
+    "n": 15,
+    "seg": 4,
+    "texto": "En el equipo apto, ajustá el asiento.",
+    "prompt": "[calm] En el equipo apto, ajustá el asiento."
+  },
+  {
+    "n": 16,
+    "seg": 4,
+    "texto": "El cinturón te acompaña durante toda la maniobra.",
+    "prompt": "[calm] El cinturón te acompaña durante toda la maniobra."
+  },
+  {
+    "n": 17,
+    "seg": 4,
+    "texto": "Comprobá que puedas ver por ambos espejos.",
+    "prompt": "[calm] Comprobá que puedas ver por ambos espejos."
+  },
+  {
+    "n": 18,
+    "seg": 4,
+    "texto": "El aviso de retroceso tiene luz y sonido.",
+    "prompt": "[calm] El aviso de retroceso tiene luz y sonido."
+  },
+  {
+    "n": 19,
+    "seg": 3,
+    "texto": "¿Puede este equipo mover ese pallet?",
+    "prompt": "[calm] ¿Puede este equipo mover ese pallet?"
+  },
+  {
+    "n": 20,
+    "seg": 4,
+    "texto": "Buscá el peso en los datos de la carga.",
+    "prompt": "[calm] Buscá el peso en los datos de la carga."
+  },
+  {
+    "n": 21,
+    "seg": 5,
+    "texto": "Consultá la tabla para la configuración que vas a usar.",
+    "prompt": "[calm] Consultá la tabla para la configuración que vas a usar."
+  },
+  {
+    "n": 22,
+    "seg": 4,
+    "texto": "Si falta el dato, la carga espera.",
+    "prompt": "[calm] Si falta el dato, la carga espera."
+  },
+  {
+    "n": 23,
+    "seg": 4,
+    "texto": "Volvemos al cruce. ¿Dónde está Tomás ahora?",
+    "prompt": "[calm] Volvemos al cruce. ¿Dónde está Tomás ahora?"
+  },
+  {
+    "n": 24,
+    "seg": 4,
+    "texto": "Desde la cabina, el frente sigue tapado.",
+    "prompt": "[calm] Desde la cabina, el frente sigue tapado."
+  },
+  {
+    "n": 25,
+    "seg": 4,
+    "texto": "Antes de retroceder, comprobá el recorrido detrás tuyo.",
+    "prompt": "[calm] Antes de retroceder, comprobá el recorrido detrás tuyo."
+  },
+  {
+    "n": 26,
+    "seg": 4,
+    "texto": "Esperá hasta que la zona de maniobra quede libre.",
+    "prompt": "[warm] Esperá hasta que la zona de maniobra quede libre."
+  },
+  {
+    "n": 27,
+    "seg": 4,
+    "texto": "Si la carga tapa el frente, circulá en reversa.",
+    "prompt": "[calm] Si la carga tapa el frente, circulá en reversa."
+  },
+  {
+    "n": 28,
+    "seg": 4,
+    "texto": "Mantené manos y pies dentro del equipo.",
+    "prompt": "[calm] Mantené manos y pies dentro del equipo."
+  },
+  {
+    "n": 29,
+    "seg": 4,
+    "texto": "Nadie puede pasar por debajo de una carga.",
+    "prompt": "[calm] Nadie puede pasar por debajo de una carga."
+  },
+  {
+    "n": 30,
+    "seg": 4,
+    "texto": "En una rampa, seguí derecho y evitá girar.",
+    "prompt": "[calm] En una rampa, seguí derecho y evitá girar."
+  },
+  {
+    "n": 31,
+    "seg": 4,
+    "texto": "¿Y si alguien te pide que lo acerques?",
+    "prompt": "[calm] ¿Y si alguien te pide que lo acerques?"
+  },
+  {
+    "n": 32,
+    "seg": 4,
+    "texto": "El autoelevador no lleva pasajeros en ninguna parte.",
+    "prompt": "[calm] El autoelevador no lleva pasajeros en ninguna parte."
+  },
+  {
+    "n": 33,
+    "seg": 3,
+    "texto": "El celular queda guardado mientras conducís.",
+    "prompt": "[calm] El celular queda guardado mientras conducís."
+  },
+  {
+    "n": 34,
+    "seg": 4,
+    "texto": "Antes de retirarte, dejá la carga apoyada.",
+    "prompt": "[calm] Antes de retirarte, dejá la carga apoyada."
+  },
+  {
+    "n": 35,
+    "seg": 4,
+    "texto": "Al estacionar, bajá las horquillas hasta el piso.",
+    "prompt": "[calm] Al estacionar, bajá las horquillas hasta el piso."
+  },
+  {
+    "n": 36,
+    "seg": 4,
+    "texto": "Aplicá el freno de estacionamiento antes de bajar.",
+    "prompt": "[warm] Aplicá el freno de estacionamiento antes de bajar."
+  },
+  {
+    "n": 37,
+    "seg": 4,
+    "texto": "Tomás llega al módulo. Fernanda también termina su turno.",
+    "prompt": "[warm] Tomás llega al módulo. Fernanda también termina su turno."
+  },
+  {
+    "n": 38,
+    "seg": 4,
+    "texto": "Si no ves el recorrido, frená y comprobalo.",
+    "prompt": "[warm] Si no ves el recorrido, frená y comprobalo."
+  }
+]

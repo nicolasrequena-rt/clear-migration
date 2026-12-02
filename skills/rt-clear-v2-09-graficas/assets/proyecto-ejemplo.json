@@ -1,0 +1,62 @@
+{
+  "prefijo": "RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO",
+  "titulo": "Línea de Fuego",
+  "raiz": "H:/Shared drives/028_CLEAR_PETROLEUM/RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO",
+  "fps": 24,
+  "ancho": 1920,
+  "alto": 1080,
+  "tomas": "04_WIP/EDITS/tomas.json",
+  "vo": {
+    "patron": "03_AI/02_VO/ELEVEN_V4/{prefijo}_VO_S{nn}_ELEVENV4_V01.mp3"
+  },
+  "clips": {
+    "tabla": "03_AI/04_PROMPTS/roger-that-clear-linea-de-fuego-video-prompts.md",
+    "carpeta": "03_AI/01_VIDEOS/",
+    "archivos": {
+      "14": "03_AI/01_VIDEOS/MINIMAXH3TURBO_768p_6s/RT_CLEAR_PETROLEUM_LINEA_DE_FUEGO_CLIP_S14_MINIMAXH3TURBO_V03.mp4"
+    },
+    "rangos": {
+      "14": [
+        0,
+        99
+      ],
+      "30": [
+        0,
+        3.9
+      ],
+      "33": [
+        1.5,
+        99
+      ]
+    }
+  },
+  "provisorias": {
+    "patron": "03_AI/00_IMAGENES/FIRST_FRAMES/{prefijo}_FIRST_FRAME_S{nn}_{v}.png",
+    "version": {
+      "1": "V02",
+      "2": "V03",
+      "3": "V04",
+      "4": "V02",
+      "5": "V02",
+      "6": "V02",
+      "7": "V02"
+    }
+  },
+  "tiempos": {
+    "entrada": 0.5,
+    "cola": 0.6,
+    "aire": 1,
+    "respiroModulo": 1,
+    "final": 3
+  },
+  "musica": {
+    "archivo": "03_AI/03_MUSICA/{prefijo}_MUSICA_COMPLETA_ELEVENMUSIC_V01.mp3",
+    "nivelDb": -15,
+    "repetirDesde": 140
+  },
+  "graficas": {
+    "datos": "04_WIP/GRAFICAS/graficas-datos.js",
+    "pie": "Salud Ocupacional"
+  },
+  "edit": "04_WIP/EDITS/edit.json"
+}

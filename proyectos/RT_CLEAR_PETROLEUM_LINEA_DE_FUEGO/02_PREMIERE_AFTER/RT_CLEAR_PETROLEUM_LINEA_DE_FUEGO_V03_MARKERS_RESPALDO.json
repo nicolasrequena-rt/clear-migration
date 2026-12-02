@@ -1,0 +1,470 @@
+[
+  {
+    "name": "T01",
+    "comments": "Son las ocho de la mañana en la playa de tubos.",
+    "guid": "f954221f-f77a-4e62-be3e-8829e51fc3ba",
+    "color": 0,
+    "startSeconds": 0,
+    "endSeconds": 0,
+    "type": "Comment"
+  },
+  {
+    "name": "T02",
+    "comments": "Tomás tiene veinte años y está aprendiendo el oficio.",
+    "guid": "63bd1cee-bc3e-4cb0-8907-de4d827991c3",
+    "color": 0,
+    "startSeconds": 5,
+    "endSeconds": 5,
+    "type": "Comment"
+  },
+  {
+    "name": "T03",
+    "comments": "Arriba, una herramienta quedó sin asegurar.",
+    "guid": "e143fe00-7162-401e-98ec-8883bea02e19",
+    "color": 0,
+    "startSeconds": 9.75,
+    "endSeconds": 9.75,
+    "type": "Comment"
+  },
+  {
+    "name": "T04",
+    "comments": "La llave empieza a caer, justo sobre su camino.",
+    "guid": "c7183a5c-2731-4de2-beae-0872b3c9eeb6",
+    "color": 0,
+    "startSeconds": 13.75,
+    "endSeconds": 13.75,
+    "type": "Comment"
+  },
+  {
+    "name": "T05",
+    "comments": "Aníbal lo ve, no duda y detiene a Tomás.",
+    "guid": "92aef666-e1a5-47d5-8fc3-7b914a04e3e5",
+    "color": 0,
+    "startSeconds": 18.4583333333333,
+    "endSeconds": 18.4583333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T06",
+    "comments": "La llave golpea el piso, donde Tomás iba a pisar.",
+    "guid": "ed1a0647-25f4-4f03-bcf4-eb1d356671d7",
+    "color": 0,
+    "startSeconds": 22.4166666666667,
+    "endSeconds": 22.4166666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T07",
+    "comments": "Ese lugar se llama línea de fuego. Y estuvo a un paso.",
+    "guid": "9357e498-5dc8-418c-8f89-51849cc63426",
+    "color": 0,
+    "startSeconds": 27.25,
+    "endSeconds": 27.25,
+    "type": "Comment"
+  },
+  {
+    "name": "T08",
+    "comments": "La línea de fuego es donde una persona, o parte de su cuerpo, puede ser impactada.",
+    "guid": "a225c55d-cac4-492c-a2cf-6fa81116b18e",
+    "color": 0,
+    "startSeconds": 33.25,
+    "endSeconds": 33.25,
+    "type": "Comment"
+  },
+  {
+    "name": "T09",
+    "comments": "También golpeada o atrapada por objetos, materiales o energía que se libera de golpe.",
+    "guid": "e21ae6f9-27bb-40dc-86a8-04d30f8c6fb4",
+    "color": 0,
+    "startSeconds": 39.8333333333333,
+    "endSeconds": 39.8333333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T10",
+    "comments": "Mantené distancia del radio de acción de cargas, herramientas, equipos y energías.",
+    "guid": "6947068d-93d7-412e-bc17-a7ead3ab6775",
+    "color": 0,
+    "startSeconds": 46.3333333333333,
+    "endSeconds": 46.3333333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T11",
+    "comments": "Para evitarlo hay controles: bloqueo, barreras de protección y buena ubicación.",
+    "guid": "4aadfa94-fe3c-422d-af5e-6690b6f18340",
+    "color": 0,
+    "startSeconds": 52.8333333333333,
+    "endSeconds": 52.8333333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T12",
+    "comments": "Antes de cada tarea, identificá y analizá las líneas de fuego.",
+    "guid": "f7e2d73e-baab-42cf-956c-73260d7cceee",
+    "color": 0,
+    "startSeconds": 59.3333333333333,
+    "endSeconds": 59.3333333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T13",
+    "comments": "Usá el análisis de trabajo seguro, el ATS.",
+    "guid": "d4774a5d-8f6b-41db-93a2-d20bfc9b05a9",
+    "color": 0,
+    "startSeconds": 65.8333333333333,
+    "endSeconds": 65.8333333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T14",
+    "comments": "Sumá el permiso de trabajo RO-100.",
+    "guid": "42942b64-c9fe-4107-8e05-5183c9b1f741",
+    "color": 0,
+    "startSeconds": 71,
+    "endSeconds": 71,
+    "type": "Comment"
+  },
+  {
+    "name": "T15",
+    "comments": "El sistema de observación preventiva, SOP, ayuda a detectar peligros y riesgos.",
+    "guid": "8de6ede5-eb73-4036-a433-684638297bf0",
+    "color": 0,
+    "startSeconds": 76.0416666666667,
+    "endSeconds": 76.0416666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T16",
+    "comments": "En cada tarea operativa se aplica un concepto: el dueño de área.",
+    "guid": "78fb6f32-313e-4488-b55f-1a0c9bee9050",
+    "color": 0,
+    "startSeconds": 82.5416666666667,
+    "endSeconds": 82.5416666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T17",
+    "comments": "El trabajo no comienza hasta que todos conozcan la línea de fuego.",
+    "guid": "6d79d862-9fc8-474b-80ae-210cc1555c5a",
+    "color": 0,
+    "startSeconds": 89.0416666666667,
+    "endSeconds": 89.0416666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T18",
+    "comments": "Verificá que cada peligro tenga sus protecciones, en condiciones óptimas.",
+    "guid": "e2a3b7f4-8ad3-495c-b420-ca72cc1570d8",
+    "color": 0,
+    "startSeconds": 94.4583333333333,
+    "endSeconds": 94.4583333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T19",
+    "comments": "Revisá estado y certificación de eslingas, guinches, elevadores y herramientas.",
+    "guid": "249f1df1-3975-409f-b4ab-0ca108366c1e",
+    "color": 0,
+    "startSeconds": 100.375,
+    "endSeconds": 100.375,
+    "type": "Comment"
+  },
+  {
+    "name": "T20",
+    "comments": "Equipos, protecciones y barreras se inspeccionan según plan y check list.",
+    "guid": "69af7246-0323-4c93-8af9-1e9dfc1d941c",
+    "color": 0,
+    "startSeconds": 106.875,
+    "endSeconds": 106.875,
+    "type": "Comment"
+  },
+  {
+    "name": "T21",
+    "comments": "Instalá y respetá barreras y zonas de exclusión en las áreas inseguras.",
+    "guid": "3a3801fe-0d40-4221-a106-de79fa92d04b",
+    "color": 0,
+    "startSeconds": 113.041666666667,
+    "endSeconds": 113.041666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T22",
+    "comments": "Si no sos imprescindible, quedate fuera de la línea de fuego.",
+    "guid": "dc35defe-8c07-41a1-9409-d4009ca5eda4",
+    "color": 0,
+    "startSeconds": 119.541666666667,
+    "endSeconds": 119.541666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T23",
+    "comments": "Buscá una posición que evite la caída de objetos.",
+    "guid": "c3044b69-3f8f-4b22-a45f-6563d641b2a0",
+    "color": 0,
+    "startSeconds": 124.791666666667,
+    "endSeconds": 124.791666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T24",
+    "comments": "También los objetos que se mueven.",
+    "guid": "7ede63a6-aee6-4339-b056-d52cfef4227b",
+    "color": 0,
+    "startSeconds": 129,
+    "endSeconds": 129,
+    "type": "Comment"
+  },
+  {
+    "name": "T25",
+    "comments": "Y los vehículos: nunca te pares donde puedan alcanzarte.",
+    "guid": "8a6ef512-340f-44de-8b5c-7d4a1bd6d9b5",
+    "color": 0,
+    "startSeconds": 133.958333333333,
+    "endSeconds": 133.958333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T26",
+    "comments": "Frente a la presión, ubicate donde una liberación repentina no te alcance.",
+    "guid": "a6156489-0b78-44e2-b233-038c9f9ce320",
+    "color": 0,
+    "startSeconds": 139,
+    "endSeconds": 139,
+    "type": "Comment"
+  },
+  {
+    "name": "T27",
+    "comments": "Nunca trabajes debajo de una carga suspendida.",
+    "guid": "013fd03d-6bef-42a9-914f-c1b58a688c2b",
+    "color": 0,
+    "startSeconds": 147.083333333333,
+    "endSeconds": 147.083333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T28",
+    "comments": "Ni dentro del radio de giro de una maquinaria.",
+    "guid": "443a38e8-128d-4e79-aad2-d909e8d5cbb3",
+    "color": 0,
+    "startSeconds": 151.416666666667,
+    "endSeconds": 151.416666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T29",
+    "comments": "Jamás te expongas en los puntos ciegos de vehículos o equipos móviles.",
+    "guid": "66f6cb43-fb48-417b-b9c6-5775ad1ead9e",
+    "color": 0,
+    "startSeconds": 155.416666666667,
+    "endSeconds": 155.416666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T30",
+    "comments": "Manipulá cargas y herramientas con sogas, pértigas o extractores.",
+    "guid": "f84234e4-6bc6-4f15-9d9f-d5f84b5b32f0",
+    "color": 0,
+    "startSeconds": 160.916666666667,
+    "endSeconds": 160.916666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T31",
+    "comments": "Tomá cada herramienta por su zona de agarre seguro.",
+    "guid": "5ce52185-2a8b-482f-8197-831e46bb5237",
+    "color": 0,
+    "startSeconds": 164.75,
+    "endSeconds": 164.75,
+    "type": "Comment"
+  },
+  {
+    "name": "T32",
+    "comments": "Antes de intervenir un equipo, Silvana aplica el aislamiento de energías.",
+    "guid": "61ea399f-ebea-4de2-acba-537af381d832",
+    "color": 0,
+    "startSeconds": 171.083333333333,
+    "endSeconds": 171.083333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T33",
+    "comments": "Bloqueá y etiquetá como si tu vida dependiera de eso.",
+    "guid": "6029697c-b7d7-40bf-bcc1-8499ee7ca18e",
+    "color": 0,
+    "startSeconds": 177.583333333333,
+    "endSeconds": 177.583333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T34",
+    "comments": "Lo que está suelto, se asegura.",
+    "guid": "caafdeaa-7b6a-4353-b2a6-08f513b1fa79",
+    "color": 0,
+    "startSeconds": 182.666666666667,
+    "endSeconds": 182.666666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T35",
+    "comments": "Y se informa: avisá sobre cualquier objeto que pueda caer.",
+    "guid": "df6301c1-64f3-4a2e-8937-b9a18e61e7fa",
+    "color": 0,
+    "startSeconds": 186.125,
+    "endSeconds": 186.125,
+    "type": "Comment"
+  },
+  {
+    "name": "T36",
+    "comments": "De repente cambia el viento y la carga se balancea.",
+    "guid": "c771915c-777a-45f2-8496-44d7f818bfe6",
+    "color": 0,
+    "startSeconds": 191.291666666667,
+    "endSeconds": 191.291666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T37",
+    "comments": "Tomás tiene una duda. Y no se la guarda.",
+    "guid": "40040a4e-122d-464e-81fc-67f720c44492",
+    "color": 0,
+    "startSeconds": 197.125,
+    "endSeconds": 197.125,
+    "type": "Comment"
+  },
+  {
+    "name": "T38",
+    "comments": "Es la PL-05: ante la duda, parar, informar y tomar acción.",
+    "guid": "dc9d91c9-d880-4f93-b6af-06e95b340163",
+    "color": 0,
+    "startSeconds": 201.083333333333,
+    "endSeconds": 201.083333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T39",
+    "comments": "Si las condiciones cambian, se para y se vuelve a evaluar.",
+    "guid": "bfda9148-70dc-4d99-9834-9737e78185ed",
+    "color": 0,
+    "startSeconds": 207.583333333333,
+    "endSeconds": 207.583333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T40",
+    "comments": "Todos están autorizados a detener una tarea insegura. Vos también.",
+    "guid": "30a3962f-8594-4ab8-8813-48b124f9c206",
+    "color": 0,
+    "startSeconds": 214.083333333333,
+    "endSeconds": 214.083333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T41",
+    "comments": "Autocuidado es todo lo que razonablemente podés hacer para no accidentarte.",
+    "guid": "30e92938-fa68-4e47-bbf3-171a1a6055a0",
+    "color": 0,
+    "startSeconds": 220.208333333333,
+    "endSeconds": 220.208333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T42",
+    "comments": "Estate siempre alerta: mirá el área por donde te movés.",
+    "guid": "eff5df17-b7c2-4449-b131-06798b551d9f",
+    "color": 0,
+    "startSeconds": 226.708333333333,
+    "endSeconds": 226.708333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T43",
+    "comments": "Mantené el orden y la limpieza.",
+    "guid": "b0809aa7-5d81-4cd5-9db4-35a3f9ce2cbe",
+    "color": 0,
+    "startSeconds": 232.041666666667,
+    "endSeconds": 232.041666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T44",
+    "comments": "Adoptá una postura segura para tu cuerpo.",
+    "guid": "c002b6e8-baa0-4c66-8a3b-d61dfc97a486",
+    "color": 0,
+    "startSeconds": 235.458333333333,
+    "endSeconds": 235.458333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T45",
+    "comments": "Identificá los peligros y usá el EPP adecuado.",
+    "guid": "6c190d3c-47f6-477e-9740-12166bce0a04",
+    "color": 0,
+    "startSeconds": 239.458333333333,
+    "endSeconds": 239.458333333333,
+    "type": "Comment"
+  },
+  {
+    "name": "T46",
+    "comments": "Si la tarea no sale como estaba planeada, detenete, pensá y recién actuá.",
+    "guid": "00d9e600-c510-405c-9a18-297ad474a627",
+    "color": 0,
+    "startSeconds": 244.5,
+    "endSeconds": 244.5,
+    "type": "Comment"
+  },
+  {
+    "name": "T47",
+    "comments": "Y sabé qué hacer en caso de emergencia.",
+    "guid": "abff53bf-098c-4ca0-b706-81c8d87f5406",
+    "color": 0,
+    "startSeconds": 251,
+    "endSeconds": 251,
+    "type": "Comment"
+  },
+  {
+    "name": "T48",
+    "comments": "Error: pararte bajo la carga. Correcto: quedarte afuera y guiarla con soga.",
+    "guid": "8ef231f1-2a3e-4e0e-a950-2149ffa7dcb1",
+    "color": 0,
+    "startSeconds": 255.041666666667,
+    "endSeconds": 255.041666666667,
+    "type": "Comment"
+  },
+  {
+    "name": "T49",
+    "comments": "Error: callar la duda. Correcto: parar, informar y actuar.",
+    "guid": "6e2bf528-6895-44e5-98f8-dcfe79fc3661",
+    "color": 0,
+    "startSeconds": 263,
+    "endSeconds": 263,
+    "type": "Comment"
+  },
+  {
+    "name": "T50",
+    "comments": "Compartí estas reglas: todo el equipo las tiene que conocer y cumplir.",
+    "guid": "2e895680-9a44-4b16-999d-73d470857748",
+    "color": 0,
+    "startSeconds": 269.5,
+    "endSeconds": 269.5,
+    "type": "Comment"
+  },
+  {
+    "name": "T51",
+    "comments": "Cumplir las reglas inquebrantables es volver a casa sano y salvo.",
+    "guid": "f6ee2ad3-ebe5-4cb4-a5e5-060a4344295f",
+    "color": 0,
+    "startSeconds": 276,
+    "endSeconds": 276,
+    "type": "Comment"
+  },
+  {
+    "name": "T52",
+    "comments": "Antes de moverte, mirá: ¿estás en la línea de fuego?",
+    "guid": "9891c1c7-0cb1-4119-8a13-423419c1001f",
+    "color": 0,
+    "startSeconds": 282.375,
+    "endSeconds": 282.375,
+    "type": "Comment"
+  }
+]

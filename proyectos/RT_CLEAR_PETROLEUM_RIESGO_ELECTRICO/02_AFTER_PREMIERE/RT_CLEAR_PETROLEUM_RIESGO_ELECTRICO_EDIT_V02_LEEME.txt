@@ -1,0 +1,76 @@
+﻿RIESGO ELÉCTRICO - EDIT V02
+Roger That × Clear Petroleum
+
+IMPORTAR EN PREMIERE
+  Archivo > Importar > 02_AFTER_PREMIERE/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02.xml
+  Secuencia 1920x1080, 24 fps, duración 00:05:57:23.
+  Si pide ubicar medios, apuntar a la carpeta del proyecto en la unidad compartida.
+  Después de importar, revisar en un clip que Motion > Scale tenga la escala correcta.
+
+PISTAS
+  V1  Videos por toma (sin su audio).
+  V2  46 gráficas ProRes 4444 con alfa (straight).
+  A1  Voz en off, una toma por clip (70).
+  A2+A3  Música estéreo a -15 dB.
+  Marcadores: uno por toma, con el texto de la locución.
+
+TIEMPOS DE LA VOZ
+  Entra 0.2 s después del corte (0.6 s al arrancar un módulo).
+  Mínimo 0.4 s de aire entre una frase y la siguiente.
+  La voz sigue sobre el plano siguiente en: ninguna toma.
+
+A TENER EN CUENTA
+  - Escuchar el empalme de la música si el edit es más largo que la pista.
+  - El XML se controla por script (archivos, tiempos y solapes): confirmar la importación en Premiere.
+
+CAMBIOS
+  Ver 03_AI/01_VIDEOS/CAMBIOS_2026-11-30/LEEME_CAMBIOS.txt
+
+GRÁFICAS (05_ENTREGA/GRAFICAS_RENDER/INDIVIDUALES, 2.6 GB)
+Toma ENTRA        DURACIÓN     NOMBRE
+T01  00:00:00:00  00:00:04:11  Título: Antes de tocar
+T05  00:00:19:08  00:00:04:01  Puede matarte
+T07  00:00:29:03  00:00:05:00  Electricidad
+T12  00:00:53:21  00:00:05:00  No se ve ni se oye
+T14  00:01:04:08  00:00:05:00  Tu cuerpo es conductor
+T15  00:01:09:08  00:00:05:02  Riesgo eléctrico
+T17  00:01:18:10  00:00:05:05  Tres condiciones
+T18  00:01:23:15  00:00:07:01  Electrización y electrocución
+T19  00:01:30:16  00:00:04:19  Contacto directo
+T20  00:01:35:11  00:00:05:00  Contacto indirecto
+T21  00:01:40:11  00:00:04:05  Arco eléctrico
+T22  00:01:44:16  00:00:04:06  Incendio o explosión
+T24  00:01:55:07  00:00:04:17  7 miliamperios
+T25  00:02:00:00  00:00:04:16  10 a 15 miliamperios
+T26  00:02:04:16  00:00:05:06  30 miliamperios: fibrilación
+T27  00:02:09:22  00:00:03:00  Principal causa de muerte
+T31  00:02:29:11  00:00:05:00  Intensidad y tiempo
+T34  00:02:44:15  00:00:07:09  Aislamiento
+T35  00:02:52:00  00:00:05:00  Puesta a tierra
+T36  00:02:57:00  00:00:05:00  Equipotencialidad
+T37  00:03:02:00  00:00:05:16  Barreras y envolventes
+T38  00:03:07:16  00:00:06:04  Distancias de seguridad
+T39  00:03:13:20  00:00:05:10  Interruptor diferencial
+T40  00:03:19:06  00:00:05:08  Baja tensión
+T42  00:03:29:02  00:00:05:15  Permiso de trabajo
+T43  00:03:34:17  00:00:08:12  Qué define el permiso
+T45  00:03:43:05  00:00:05:01  Solicitante
+T46  00:03:48:06  00:00:05:01  Autorizante
+T47  00:03:53:07  00:00:05:05  Empleada autorizada
+T48  00:03:58:12  00:00:04:15  Participante
+T49  00:04:03:03  00:00:06:06  Tipos de permiso
+T53  00:04:26:00  00:00:04:03  Cinco reglas de oro
+T54  00:04:30:03  00:00:04:14  Regla 1: cortar
+T55  00:04:34:17  00:00:04:06  Regla 2: bloquear
+T56  00:04:38:23  00:00:04:06  Peligro, no operar
+T57  00:04:43:05  00:00:05:14  Regla 3: verificar
+T58  00:04:48:19  00:00:03:14  Regla 4: poner a tierra
+T59  00:04:52:09  00:00:03:07  Regla 5: señalizar
+T60  00:04:55:16  00:00:04:14  Registro PO-37 y RO-95
+T63  00:05:08:22  00:00:06:20  Error y correcto: adaptadores
+T64  00:05:15:18  00:00:06:06  Error y correcto: cable dañado
+T65  00:05:22:00  00:00:07:10  Error y correcto: agua
+T66  00:05:29:10  00:00:06:21  Error y correcto: sistema de seguridad
+T67  00:05:36:07  00:00:05:06  Formación y autorización
+T69  00:05:45:18  00:00:04:00  Considerá que tiene tensión
+T70  00:05:49:18  00:00:08:05  Cierre con logo

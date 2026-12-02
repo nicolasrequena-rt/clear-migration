@@ -1,0 +1,39 @@
+﻿RIESGO ELÉCTRICO · RONDA DE CAMBIOS 01/12/2026
+
+EN PREMIERE
+  Secuencia vigente: RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02 (cambios aplicados encima).
+  Respaldo previo:   RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02_ANTES_CAMBIOS_12-01
+  El proyecto quedó SIN GUARDAR.
+
+MARKERS ROJOS (hasta el minuto 3)
+  Toma 1    Plano nuevo como el de la toma 2 (S01 V06). La portada T01 pasó abajo a la izquierda (V04): tapaba la cara de Tomás.
+  Toma 2    Dos primeros planos: Tomás (S02A) y Norma (S02B).
+  Toma 5    VO y gráfica «Puede ser letal»; la gráfica entra con el corte (V04).
+  Toma 15   Clip nuevo (se congelaba).
+  Toma 16   Cortocircuito realista, en cámara lenta.
+  Toma 18   Descarga al tocar un tablero real.
+  1:38      Placa «¿Cómo llega al cuerpo?» con voz. Se corrieron 3 s todos los clips posteriores.
+  Toma 23   Clip nuevo (se congelaba).
+  Toma 29   Clip nuevo (se congelaba).
+  30 a 31   Transición de marca sobre el corte.
+
+VOZ
+  22 tomas nuevas (las que eran serious o calm, la 5 y la placa). Ver el documento de VO.
+
+TOCADO ADEMÁS
+  Logo fijo: se agregó un tramo de 3 s al final para que cubra lo mismo que antes.
+  El conector bloqueó las ediciones después de un intento fallido de estirar ese logo; revisé la secuencia y lo destrabé.
+
+SIN TOCAR (revisar)
+  El final de la línea de tiempo (6:18 a 6:25) tiene el cierre de LÍNEA DE FUEGO («¿Estás en la línea de fuego?»), reducido,
+  precedido de unos 2 s de negro.
+  La música termina en 5:58 y el video sigue hasta el cierre.
+  Markers posteriores al minuto 3: no vi ninguno en la secuencia.
+
+A COMPROBAR
+  No se reprodujo la secuencia ni se escuchó el audio: revisé cuadros sueltos y posiciones.
+  El congelado local del equipo de bombeo (tomas 2, 18 y 23): mirar los bordes de las personas en movimiento.
+  En la toma 1 el equipo de bombeo se ve quieto en los cuadros revisados.
+
+CRÉDITOS
+  Magnific 9.580 (imágenes 650 + video 8.930). ElevenLabs 1.736.

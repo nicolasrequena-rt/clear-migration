@@ -1,0 +1,45 @@
+RIESGO ELÉCTRICO · RONDA DE CAMBIOS 30/11/2026
+
+EN PREMIERE
+  Secuencia nueva: RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02 (5:58). La V01 queda en el proyecto.
+  70 tomas, guion y voz sin cambios, 46 gráficas con los tiempos nuevos, música a -15 dB.
+  El proyecto quedó SIN GUARDAR.
+
+QUÉ CAMBIÓ EN EL EDIT
+  Aire entre voces: unos 0,5 s (antes 1 s o más). De 6:41 a 5:58.
+  Música: pista de Línea de Fuego extendida a 5:58, repite un tramo (empalme cerca de 2:39; escucharlo).
+  Gráficas nuevas con sufijo _V02 (la placa final es _V03). La de la toma 5 pasó abajo a la izquierda.
+  Placa final con el logo de Clear todo blanco.
+
+CLIPS NUEVOS (Kling 4.0 Omni 720p, carpeta VIDEOS). Reemplazan al clip anterior de cada toma.
+  Toma  Archivo (sin el prefijo)             Nota
+   1    S01_KLING40OMNI_V05
+   2    S02_KLING40OMNI_V06_QUIETO           segundo intento; equipo de bombeo congelado en local
+   3    S03_KLING40OMNI_V02_REENCUADRE       113 %, saca el equipo de bombeo
+   4    S04_KLING40OMNI_V03
+   5    S05_KLING40OMNI_V02_REENCUADRE       115 %, saca el equipo de bombeo
+   6    S06_KLING40OMNI_V03
+   9    S09_KLING40OMNI_V02_COLOR            fondo corregido en local
+  22    S22_KLING40OMNI_V02                  imagen nueva: tres enchufes
+  30    S30_KLING40OMNI_V02
+  34    S34_KLING40OMNI_V02                  imagen nueva: toma en la pared; corte interno a los 4 s
+  36    S36_KLING40OMNI_V03_QUIETO           equipo de bombeo congelado en local
+  37    S37_KLING40OMNI_V03                  imagen nueva: reja; el equipo de bombeo se mueve
+  45    S45_KLING40OMNI_V03                  segundo intento
+  49    S49_KLING40OMNI_V02                  imagen nueva: pictogramas de permisos, sin texto
+  52    S52_KLING40OMNI_V02
+  61    S61_KLING40OMNI_V02_QUIETO           equipo de bombeo congelado en local
+  63    S63_KLING40OMNI_V02                  imagen nueva: tomacorrientes
+  64    S64_KLING40OMNI_V02
+  Imágenes nuevas: 03_AI/00_IMAGENES/FIRST_FRAMES, S22, S34, S37, S49 y S63 en _V02.
+
+PENDIENTE
+  Toma 23: tiene marker de Kling pero no label Rose; no se regeneró. Queda quieta unos 4 s.
+  Toma 51: sin marker; queda quieta unos 3 s (el clip anterior no alcanza).
+  Toma 37: el equipo de bombeo se mueve, sobre todo al principio.
+  Regenerar las tres: unos 3.800 créditos.
+  Quietos cortos que quedan: 10 (1 s), 15, 18 y 66 (medio segundo); en la 70 lo tapa la placa.
+  Sin escuchar la mezcla.
+
+CRÉDITOS DE MAGNIFIC
+  Imágenes 650 + video 22.800 (20 clips, dos reintentos) = 23.450.

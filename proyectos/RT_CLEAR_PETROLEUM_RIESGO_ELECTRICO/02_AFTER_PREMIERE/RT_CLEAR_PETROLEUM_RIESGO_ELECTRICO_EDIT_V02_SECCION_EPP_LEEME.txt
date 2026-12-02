@@ -1,0 +1,43 @@
+RIESGO ELÉCTRICO · Sección de Elementos de Protección Personal (01/12/2026)
+
+Secuencia modificada: RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02
+Respaldo previo:      RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V02_ANTES_EPP
+Proyecto SIN GUARDAR por Claude.
+El video pasó de 6:32,5 a 7:02,5 de timeline; el contenido termina en 6:52,5 (placa de cierre).
+
+SECCIÓN (tiempos del edit)
+  4:36.9  050A  Elementos de protección personal.
+  4:39.9  050B  Son equipos y accesorios que te protegen de accidentes por contacto con la electricidad.
+  4:45.7  050C  Como descargas eléctricas, quemaduras, arcos eléctricos o explosiones.
+  4:51.1  051   Para esta tarea, Norma revisa casco, anteojos, calzado y guantes dieléctricos.
+  4:57.7  051B  Completan el equipo la protección auditiva y la ropa de trabajo.
+  5:03.2  051C  También hay elementos aislantes, como la pértiga y la banqueta.
+  5:08.2  052   Cada elemento dieléctrico sirve para una tensión determinada y se ensaya periódicamente.
+  5:13.9  052B  Esas pruebas eléctricas verifican que mantiene sus propiedades aislantes.
+
+PISTAS
+  V1  5 clips nuevos (copias _SINAUDIO de MiniMax). 51B entra desde 2,5 s y 52B desde 1,3 s.
+      Escala 142,9; la 51B a 150 porque el diagrama está calculado para esa escala.
+  V2  7 gráficas nuevas (T50B, T50C, T51, T51B, T51C, T52, T52B). T51 y T52 no tenían gráfica.
+  V5  Placa T50A (3 s); debajo, V1 queda vacío, igual que en la placa de 1:38.
+  A1  6 voces nuevas.
+  A2  Se quitó el fundido final de la música, se agregaron 29,9 s de continuación del mismo tema
+      y el fundido se rehízo con keyframes al nuevo final (9,5 s, mismo largo).
+  V4  Un tramo más de logo (copia nueva de Logo.png en la carpeta SECCION EPP).
+  Todo lo que venía después de la toma 050 se corrió sin cambiar su contenido.
+
+AVISOS
+  - El conector pidió recuperación al fallar el recorte del logo. Claude revisó la secuencia,
+    confirmó que no había cambios no previstos y la destrabó.
+  - Los marcadores de secuencia no se corrieron.
+  - Sigue en el timeline el resto del cierre de Línea de Fuego, después de unos 9 s de negro.
+
+SIN COMPROBAR
+  Reproducción, escucha de las voces y del empalme y fundido de la música.
+  Se revisaron posiciones de clips y cuadros exportados.
+
+POR CONFIRMAR CON HSE
+  Pértiga y banqueta aislante (salen de las fotos de la lámina 13).
+
+CRÉDITOS DE LA SECCIÓN
+  Magnific 3.920 (1.040 imágenes + 2.880 video). ElevenLabs 455.

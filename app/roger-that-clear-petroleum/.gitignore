@@ -1,0 +1,16 @@
+node_modules
+.next
+dist
+coverage
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# render
+packages/render/dist
+render-out
+
+# datos locales de la app (links de revision y sus respuestas)
+.data/

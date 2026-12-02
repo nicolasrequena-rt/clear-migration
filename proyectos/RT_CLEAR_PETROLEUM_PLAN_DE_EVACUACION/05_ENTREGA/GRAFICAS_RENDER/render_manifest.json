@@ -1,0 +1,342 @@
+{
+ "fps": 24,
+ "seqFrames": 9122,
+ "clips": [
+  {
+   "take": 1,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T01_03-00-DE-LA-MANANA_PRORES4444.mov",
+   "start": 48,
+   "count": 71
+  },
+  {
+   "take": 8,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T08_EL-PLAN-FUNCIONO_PRORES4444.mov",
+   "start": 702,
+   "count": 147
+  },
+  {
+   "take": 10,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T10_PLAN-DE-CONTINGENCIAS_PRORES4444.mov",
+   "start": 986,
+   "count": 142
+  },
+  {
+   "take": 11,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T11_ESTRATEGICA_PRORES4444.mov",
+   "start": 1119,
+   "count": 117
+  },
+  {
+   "take": 13,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T13_NO-USA-LAS-SALIDAS_PRORES4444.mov",
+   "start": 1352,
+   "count": 141
+  },
+  {
+   "take": 14,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T14_NI-SIQUIERA-INTENTA-USARLAS_PRORES4444.mov",
+   "start": 1484,
+   "count": 119
+  },
+  {
+   "take": 15,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T15_PARA-QUE-NO-TENGAS_PRORES4444.mov",
+   "start": 1599,
+   "count": 119
+  },
+  {
+   "take": 16,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T16_VISITANTES-Y-COLABORADORES_PRORES4444.mov",
+   "start": 1738,
+   "count": 155
+  },
+  {
+   "take": 17,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T17_CUMPLIMIENTO-LEGAL_PRORES4444.mov",
+   "start": 1890,
+   "count": 117
+  },
+  {
+   "take": 18,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T18_LEY-DECRETO-ISO_PRORES4444.mov",
+   "start": 1998,
+   "count": 247
+  },
+  {
+   "take": 19,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T19_CONTINGENCIA_PRORES4444.mov",
+   "start": 2268,
+   "count": 170
+  },
+  {
+   "take": 20,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T20_CONTINGENCIA_PRORES4444.mov",
+   "start": 2448,
+   "count": 151
+  },
+  {
+   "take": 21,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T21_EMERGENCIA_PRORES4444.mov",
+   "start": 2594,
+   "count": 142
+  },
+  {
+   "take": 22,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T22_EVACUACION_PRORES4444.mov",
+   "start": 2736,
+   "count": 164
+  },
+  {
+   "take": 23,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T23_11-CONTINGENCIAS-1-A-4_PRORES4444.mov",
+   "start": 2926,
+   "count": 178
+  },
+  {
+   "take": 24,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T24_CONTINGENCIAS-5-A-8_PRORES4444.mov",
+   "start": 3098,
+   "count": 165
+  },
+  {
+   "take": 25,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T25_CONTINGENCIAS-9-A-11_PRORES4444.mov",
+   "start": 3267,
+   "count": 138
+  },
+  {
+   "take": 26,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T26_MAGNITUD_PRORES4444.mov",
+   "start": 3430,
+   "count": 150
+  },
+  {
+   "take": 27,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T27_MAGNITUD-BAJA_PRORES4444.mov",
+   "start": 3573,
+   "count": 136
+  },
+  {
+   "take": 28,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T28_MAGNITUD-MEDIA_PRORES4444.mov",
+   "start": 3737,
+   "count": 150
+  },
+  {
+   "take": 29,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T29_MAGNITUD-ALTA_PRORES4444.mov",
+   "start": 3908,
+   "count": 146
+  },
+  {
+   "take": 30,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T30_ANTES-DURANTE-DESPUES_PRORES4444.mov",
+   "start": 4084,
+   "count": 130
+  },
+  {
+   "take": 31,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T31_EL-ANTES-ES-EL-ESCUDO_PRORES4444.mov",
+   "start": 4236,
+   "count": 137
+  },
+  {
+   "take": 32,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T32_IDENTIFICAR-RIESGOS_PRORES4444.mov",
+   "start": 4368,
+   "count": 137
+  },
+  {
+   "take": 33,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T33_QUIEN-LIDERA_PRORES4444.mov",
+   "start": 4500,
+   "count": 161
+  },
+  {
+   "take": 34,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T34_SIMULACROS_PRORES4444.mov",
+   "start": 4656,
+   "count": 148
+  },
+  {
+   "take": 35,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T35_YAMILA-LO-PRACTICO_PRORES4444.mov",
+   "start": 4800,
+   "count": 123
+  },
+  {
+   "take": 36,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T36_ALARMA_PRORES4444.mov",
+   "start": 4961,
+   "count": 149
+  },
+  {
+   "take": 37,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T37_LEVE_PRORES4444.mov",
+   "start": 5106,
+   "count": 141
+  },
+  {
+   "take": 38,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T38_EVACUAR_PRORES4444.mov",
+   "start": 5243,
+   "count": 107
+  },
+  {
+   "take": 39,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T39_EXTINTORES_PRORES4444.mov",
+   "start": 5340,
+   "count": 128
+  },
+  {
+   "take": 40,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T40_COMUNICACION_PRORES4444.mov",
+   "start": 5464,
+   "count": 131
+  },
+  {
+   "take": 41,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T41_COORDINACION-EXTERNA_PRORES4444.mov",
+   "start": 5591,
+   "count": 138
+  },
+  {
+   "take": 42,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T42_REGRESO-A-LA-NORMALIDAD_PRORES4444.mov",
+   "start": 5742,
+   "count": 122
+  },
+  {
+   "take": 43,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T43_EVALUAR-DANOS_PRORES4444.mov",
+   "start": 5860,
+   "count": 145
+  },
+  {
+   "take": 44,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T44_RESTAURAR_PRORES4444.mov",
+   "start": 6000,
+   "count": 133
+  },
+  {
+   "take": 45,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T45_TRANSICION-DE-MANDO_PRORES4444.mov",
+   "start": 6128,
+   "count": 132
+  },
+  {
+   "take": 46,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T46_LECCIONES-APRENDIDAS_PRORES4444.mov",
+   "start": 6256,
+   "count": 150
+  },
+  {
+   "take": 47,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T47_ACTUALIZAR-EL-PLAN_PRORES4444.mov",
+   "start": 6402,
+   "count": 111
+  },
+  {
+   "take": 48,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T48_IN-ITINERE_PRORES4444.mov",
+   "start": 6551,
+   "count": 121
+  },
+  {
+   "take": 49,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T49_HECHO-SUBITO-Y-VIOLENTO_PRORES4444.mov",
+   "start": 6663,
+   "count": 192
+  },
+  {
+   "take": 50,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T50_RECORRIDO-NORMAL-Y-HABITUAL_PRORES4444.mov",
+   "start": 6854,
+   "count": 179
+  },
+  {
+   "take": 51,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T51_DE-CASA-AL-TRABAJO-O-AL-REVES_PRORES4444.mov",
+   "start": 7040,
+   "count": 157
+  },
+  {
+   "take": 52,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T52_SOLO-TRES-DESVIOS_PRORES4444.mov",
+   "start": 7194,
+   "count": 201
+  },
+  {
+   "take": 53,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T53_AVISO-POR-ESCRITO_PRORES4444.mov",
+   "start": 7386,
+   "count": 126
+  },
+  {
+   "take": 54,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T54_TECNICAS_PRORES4444.mov",
+   "start": 7522,
+   "count": 180
+  },
+  {
+   "take": 55,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T55_HUMANAS_PRORES4444.mov",
+   "start": 7698,
+   "count": 177
+  },
+  {
+   "take": 56,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T56_NORMAS-DE-TRANSITO_PRORES4444.mov",
+   "start": 7870,
+   "count": 125
+  },
+  {
+   "take": 57,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T57_CASCO_PRORES4444.mov",
+   "start": 7991,
+   "count": 117
+  },
+  {
+   "take": 58,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T58_ANTES-DE-SALIR_PRORES4444.mov",
+   "start": 8100,
+   "count": 120
+  },
+  {
+   "take": 59,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T59_CELULAR-GUARDADO_PRORES4444.mov",
+   "start": 8232,
+   "count": 126
+  },
+  {
+   "take": 60,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T60_QUEDARTE-PARALIZADO_PRORES4444.mov",
+   "start": 8418,
+   "count": 176
+  },
+  {
+   "take": 61,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T61_SIN-CASCO-Y-CON-CELULAR_PRORES4444.mov",
+   "start": 8592,
+   "count": 198
+  },
+  {
+   "take": 62,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T62_NO-SE-IMPROVISA_PRORES4444.mov",
+   "start": 8781,
+   "count": 127
+  },
+  {
+   "take": 63,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T63_CONOCE-EL-PLAN-TITULO_PRORES4444.mov",
+   "start": 8904,
+   "count": 149
+  },
+  {
+   "take": 64,
+   "file": "RT_CLEAR_PETROLEUM_PLAN_DE_EVACUACION_GFX_T64_CIERRE-LOGO_PRORES4444.mov",
+   "start": 9054,
+   "count": 68
+  }
+ ]
+}

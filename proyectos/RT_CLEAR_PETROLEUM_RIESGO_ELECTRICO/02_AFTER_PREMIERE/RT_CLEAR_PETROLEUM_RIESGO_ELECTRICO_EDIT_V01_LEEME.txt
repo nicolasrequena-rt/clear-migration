@@ -1,0 +1,80 @@
+﻿RIESGO ELÉCTRICO - EDIT V01
+Roger That × Clear Petroleum
+
+IMPORTAR EN PREMIERE
+  Archivo > Importar > 02_AFTER_PREMIERE/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V01.xml
+  Secuencia 1920x1080, 24 fps, duración 00:06:41:17.
+  Si pide ubicar medios, apuntar a la carpeta del proyecto en la unidad compartida.
+  Después de importar, revisar en un clip que Motion > Scale tenga la escala correcta.
+
+PISTAS
+  V1  Videos por toma (sin su audio).
+  V2  46 gráficas ProRes 4444 con alfa (straight).
+  A1  Voz en off, una toma por clip (70).
+  Marcadores: uno por toma, con el texto de la locución.
+
+TIEMPOS DE LA VOZ
+  Entra 0.5 s después del corte (1.5 s al arrancar un módulo).
+  Mínimo 1 s de aire entre una frase y la siguiente.
+  La voz sigue sobre el plano siguiente en: ninguna toma.
+
+A TENER EN CUENTA
+  - Todavía no hay música: el XML no trae pistas de música.
+  - Clips con último cuadro sostenido y acercamiento lento (el clip no alcanzaba la voz).
+    Segundos sostenidos aprox.: T23 5,3, T51 4,9, T36 4,3, T49 4, T70 3,6, T09 3,1, T34 2,7, T15 2,4, T61 2,4, T63 2,1, T18 1,8, T10 1,6, T66 1,6, T64 1, T65 0,7, T14 0,6.
+  - Reencuadrados a 1920x1080: T03 (114 %), T05 (114 %), T54 (118 %), T57 (119 %), T61 (110 %), T68 (116 %).
+  - Letras tapadas: T39.
+  - Las versiones ajustadas terminan en _AJUSTADO.mp4; los originales quedan al lado.
+  - El XML se controla por script (archivos, tiempos y solapes): confirmar la importación en Premiere.
+
+REFERENCIA
+  05_ENTREGA/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_EDIT_V01_REFERENCIA.mp4 (720p, mismos tiempos que el XML)
+
+GRÁFICAS (05_ENTREGA/GRAFICAS_RENDER/INDIVIDUALES, 2.9 GB)
+Toma ENTRA        DURACIÓN     NOMBRE
+T01  00:00:00:00  00:00:05:02  Título: Antes de tocar
+T05  00:00:21:16  00:00:04:16  Puede matarte
+T07  00:00:32:17  00:00:05:22  Electricidad
+T12  00:01:00:06  00:00:05:00  No se ve ni se oye
+T14  00:01:11:08  00:00:05:12  Tu cuerpo es conductor
+T15  00:01:16:20  00:00:06:07  Riesgo eléctrico
+T17  00:01:27:16  00:00:05:20  Tres condiciones
+T18  00:01:33:12  00:00:07:16  Electrización y electrocución
+T19  00:01:41:04  00:00:05:10  Contacto directo
+T20  00:01:46:14  00:00:05:11  Contacto indirecto
+T21  00:01:52:01  00:00:04:20  Arco eléctrico
+T22  00:01:56:21  00:00:04:21  Incendio o explosión
+T24  00:02:08:18  00:00:05:22  7 miliamperios
+T25  00:02:14:16  00:00:05:07  10 a 15 miliamperios
+T26  00:02:19:23  00:00:05:21  30 miliamperios: fibrilación
+T27  00:02:25:20  00:00:03:10  Principal causa de muerte
+T31  00:02:47:16  00:00:05:06  Intensidad y tiempo
+T34  00:03:04:01  00:00:08:14  Aislamiento
+T35  00:03:12:15  00:00:05:07  Puesta a tierra
+T36  00:03:17:22  00:00:05:15  Equipotencialidad
+T37  00:03:23:13  00:00:06:07  Barreras y envolventes
+T38  00:03:29:20  00:00:06:19  Distancias de seguridad
+T39  00:03:36:15  00:00:06:01  Interruptor diferencial
+T40  00:03:42:16  00:00:05:23  Baja tensión
+T42  00:03:53:18  00:00:06:20  Permiso de trabajo
+T43  00:04:00:14  00:00:09:09  Qué define el permiso
+T45  00:04:09:23  00:00:05:16  Solicitante
+T46  00:04:15:15  00:00:05:16  Autorizante
+T47  00:04:21:07  00:00:05:20  Empleada autorizada
+T48  00:04:27:03  00:00:05:06  Participante
+T49  00:04:32:09  00:00:06:21  Tipos de permiso
+T53  00:04:58:08  00:00:04:18  Cinco reglas de oro
+T54  00:05:03:02  00:00:05:05  Regla 1: cortar
+T55  00:05:08:07  00:00:04:21  Regla 2: bloquear
+T56  00:05:13:04  00:00:04:21  Peligro, no operar
+T57  00:05:18:01  00:00:06:05  Regla 3: verificar
+T58  00:05:24:06  00:00:04:05  Regla 4: poner a tierra
+T59  00:05:28:11  00:00:03:22  Regla 5: señalizar
+T60  00:05:32:09  00:00:05:05  Registro PO-37 y RO-95
+T63  00:05:46:22  00:00:08:01  Error y correcto: adaptadores
+T64  00:05:54:23  00:00:06:21  Error y correcto: cable dañado
+T65  00:06:01:20  00:00:08:01  Error y correcto: agua
+T66  00:06:09:21  00:00:07:12  Error y correcto: sistema de seguridad
+T67  00:06:17:09  00:00:05:21  Formación y autorización
+T69  00:06:28:02  00:00:04:03  Considerá que tiene tensión
+T70  00:06:32:05  00:00:09:12  Cierre con logo

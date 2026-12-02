@@ -1,0 +1,597 @@
+/*
+ * Roger Studio · tokens y componentes base.
+ * Fuente: PDF «Especificación de UI y UX» + HTML de referencia de Claude Design.
+ * Reglas: solo modo oscuro · un solo acento por cliente · todo color sale de un token ·
+ * el estado nunca va solo por color (marcador + texto mono) · jerarquía con borde + fondo, sin sombras salvo flotantes.
+ */
+
+:root {
+  /* Base */
+  --bg: #0b0b0d;
+  --panel: #141317;
+  --panel-2: #1a1920;
+  --panel-3: #201e27;
+  --line: #26242c;
+  --ink: #f4f2f5;
+  --muted: #918d9c;
+  --faint: #5f5b6b;
+
+  /* Marca Roger That · rechazo y avisos de sistema */
+  --mag: #ff12c6;
+  --violet: #7a2bff;
+  --grad: linear-gradient(100deg, #ff12c6 0%, #b01bff 55%, #7a2bff 100%);
+  --on-mag: #0b0b0d;
+
+  /* Estados */
+  --st-ok: #f4f2f5;
+  --st-deny: #ff12c6;
+  --st-warn: #e0b84a;
+  --st-run: #7a2bff;
+  --st-run-text: #a57bff;
+  --st-idle: #5f5b6b;
+  --st-info: #6fb8ff;
+
+  /* Tipografía (las variables --font-* las inyecta next/font en el layout) */
+  --font-display: var(--ff-archivo, "Archivo"), system-ui, sans-serif;
+  --font-body: var(--ff-inter, "Inter"), system-ui, sans-serif;
+  --font-mono: var(--ff-mono, "JetBrains Mono"), ui-monospace, monospace;
+
+  /* Forma */
+  --r: 16px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --t: 0.18s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Capa de cliente: por defecto Clear Petroleum. Se pisa con `style` desde themeToCssVars(). */
+  --client: #d41920;
+  --client-text: #dd474d;
+  --client-ink: #ffffff;
+  --client-line: #d41920;
+  --client-soft: rgba(212, 25, 32, 0.12);
+  --client-glow: rgba(212, 25, 32, 0.5);
+  --client-deep: #003745;
+
+  color-scheme: dark;
+}
+
+/* Handoff del PDF: capa por cliente. */
+[data-client="clear-petroleum"] {
+  --client: #d41920;
+  --client-text: #dd474d;
+  --client-ink: #ffffff;
+  --client-line: #d41920;
+  --client-soft: rgba(212, 25, 32, 0.12);
+  --client-glow: rgba(212, 25, 32, 0.5);
+  --client-deep: #003745;
+}
+[data-client="cliente-b"] {
+  --client: #0a2a6b;
+  --client-text: #6c7fa6;
+  --client-ink: #ffffff;
+  --client-line: #6c7fa6;
+  --client-soft: rgba(108, 127, 166, 0.14);
+  --client-glow: rgba(108, 127, 166, 0.45);
+  --client-deep: #0a2a6b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--client-text);
+}
+a:hover {
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Tipografía ---- */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.t-screen {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.t-section {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+}
+.t-panel {
+  font-size: 14px;
+  font-weight: 600;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.data-label,
+.lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Botones ---- */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 12px;
+  padding: 0 16px;
+  min-height: 40px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    transform var(--t) var(--ease),
+    box-shadow var(--t) var(--ease),
+    border-color var(--t),
+    color var(--t),
+    background var(--t);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-p {
+  background: var(--client);
+  color: var(--client-ink);
+  border: 1px solid var(--client-line);
+}
+.btn-p:hover {
+  color: var(--client-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -8px color-mix(in srgb, var(--client-line) 50%, transparent);
+}
+.btn-p:active {
+  transform: translateY(0);
+}
+.btn-g {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-g:hover {
+  border-color: var(--client-text);
+  color: var(--client-text);
+}
+/* Peligro: magenta fijo, no cambia con el cliente. */
+.btn-d {
+  background: transparent;
+  color: var(--mag);
+  border: 1px solid rgba(255, 18, 198, 0.45);
+}
+.btn-d:hover {
+  background: rgba(255, 18, 198, 0.08);
+  color: var(--mag);
+}
+.btn-t {
+  background: transparent;
+  color: var(--client-text);
+  border: 1px solid transparent;
+  padding: 0 8px;
+}
+.btn-t:hover {
+  color: var(--ink);
+}
+.btn-s {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+.btn[aria-busy="true"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ib {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    color var(--t),
+    border-color var(--t);
+}
+.ib:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+.ib-on {
+  background: var(--client);
+  color: var(--client-ink);
+  border-color: var(--client-line);
+}
+.ib-on:hover {
+  color: var(--client-ink);
+  border-color: var(--client-line);
+}
+
+/* ---- Filas, navegación y chips ---- */
+.row {
+  transition:
+    border-color var(--t),
+    background var(--t);
+}
+.row:hover {
+  border-color: var(--client-line) !important;
+}
+
+.nav-a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid transparent;
+  transition:
+    border-color var(--t),
+    background var(--t);
+}
+.nav-a:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+/* Puerta activa: borde --client-line, fondo --client-soft y halo suave. */
+.nav-a[aria-current="step"],
+.nav-a[aria-current="page"] {
+  border-color: var(--client-line);
+  background: var(--client-soft);
+  box-shadow: 0 0 28px -10px var(--client-glow);
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--panel-3);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Estado: marcador + texto mono, nunca solo color. */
+.st {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.s-ok {
+  color: var(--st-ok);
+}
+.s-deny {
+  color: var(--st-deny);
+}
+.s-warn {
+  color: var(--st-warn);
+}
+.s-run {
+  color: var(--st-run-text);
+}
+.s-idle {
+  color: var(--muted);
+}
+.s-rev {
+  color: var(--client-text);
+}
+.s-info {
+  color: var(--st-info);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+/* Esquinas tipo visor. */
+.cn {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--client-line);
+  pointer-events: none;
+}
+.cn.tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.cn.tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+.cn.bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+.cn.br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+/* ---- Campos ---- */
+.field {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 9px 12px;
+  transition: border-color var(--t);
+}
+.field:hover {
+  border-color: var(--faint);
+}
+.field[readonly] {
+  color: var(--muted);
+}
+.field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.field-err {
+  border-color: var(--st-warn);
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23918d9c' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+.halo {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+
+/* Foco: anillo de 2 px --client-line separado por --bg. */
+:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--client-line) !important;
+}
+
+/* ---- Modal y cajón: fundido + 8 px desde abajo (.2 s / .15 s al salir) ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 13, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+  animation: fade-in 0.2s var(--ease) both;
+}
+.overlay[data-closing="true"] {
+  animation: fade-out 0.15s var(--ease) both;
+}
+.modal {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 80px -20px rgba(0, 0, 0, 0.8);
+  animation: rise-in 0.2s var(--ease) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Toasts ---- */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 60;
+  max-width: min(420px, calc(100vw - 40px));
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
+  animation: rise-in 0.2s var(--ease) both;
+}
+
+/* ---- Utilidades de layout usadas por las pantallas ---- */
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tbl th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-transform: uppercase;
+}
+.tbl td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.tbl tr.row-sel td {
+  background: var(--client-soft);
+}
+.tbl tr.row-sel td:first-child {
+  box-shadow: inset 2px 0 0 var(--client-line);
+}
+
+/* Reduced motion: hover del primario solo cambia color; modal solo fundido; progreso en saltos. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
+  .btn-p:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .modal {
+    animation: fade-in 0.2s linear both;
+  }
+}

@@ -1,0 +1,6 @@
+Copia del motor de gráficas (skills rt-clear-v2-09 y 10) ajustada para Riesgo Eléctrico el 30/11/2026.
+- AJUSTE en graficas-datos.js: adelanto, entrada, cola y minimo (en segundos).
+- El render mide el espacio libre en E: (caché de Drive). XML y LEEME van a 02_AFTER_PREMIERE.
+- Usar SIEMPRE estos scripts para esta vista previa, el render y el XML: los de la skill no leen AJUSTE.
+
+node scripts/construir-preview.mjs --proyecto ../../EDITS/proyecto.json

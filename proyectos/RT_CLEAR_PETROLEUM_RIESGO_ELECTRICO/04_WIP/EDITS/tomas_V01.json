@@ -1,0 +1,562 @@
+[
+ {
+  "n": 1,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC00 · Antes de tocar",
+  "texto": "Amanece en el yacimiento, y un aparato de bombeo está detenido.",
+  "prompt": "Amanece en el yacimiento, y un aparato de bombeo está detenido."
+ },
+ {
+  "n": 2,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC00 · Antes de tocar",
+  "texto": "Tomás tiene veinte años. Norma, electricista autorizada, viene a revisar el tablero.",
+  "prompt": "Tomás tiene veinte años. [short pause] Norma, electricista autorizada, viene a revisar el tablero."
+ },
+ {
+  "n": 3,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC00 · Antes de tocar",
+  "texto": "A simple vista, ese tablero parece apagado y tranquilo.",
+  "prompt": "A simple vista, ese tablero parece apagado y tranquilo."
+ },
+ {
+  "n": 4,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC00 · Antes de tocar",
+  "texto": "No hace ruido, no huele, no se mueve nada.",
+  "prompt": "No hace ruido, no huele, no se mueve nada."
+ },
+ {
+  "n": 5,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC00 · Antes de tocar",
+  "texto": "Pero puede tener tensión. Y puede matarte.",
+  "prompt": "Pero puede tener tensión. [short pause] Y puede matarte."
+ },
+ {
+  "n": 6,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC00 · Antes de tocar",
+  "texto": "Antes de tocar, los dos se detienen. Hay mucho que no se ve.",
+  "prompt": "Antes de tocar, los dos se detienen. [short pause] Hay mucho que no se ve."
+ },
+ {
+  "n": 7,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "La electricidad es el movimiento de cargas a través de un conductor.",
+  "prompt": "La electricidad es el movimiento de cargas a través de un conductor."
+ },
+ {
+  "n": 8,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "En un rayo, millones de voltios cruzan el aire en milisegundos.",
+  "prompt": "En un rayo, mishones de voltios cruzan el aire en milisegundos."
+ },
+ {
+  "n": 9,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "Imaginá agua entre dos tanques: la corriente es como el caudal.",
+  "prompt": "Imaginá agua entre dos tanques: la corriente es como el caudal."
+ },
+ {
+  "n": 10,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "La resistencia es como un caño angosto que le dificulta el paso.",
+  "prompt": "La resistencia es como un caño angosto que le dificulta el paso."
+ },
+ {
+  "n": 11,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "La intensidad se mide en amperios: más corriente, más electrones.",
+  "prompt": "La intensidad se mide en amperios: más corriente, más electrones."
+ },
+ {
+  "n": 12,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "Y tus sentidos no te avisan: no la ves ni la escuchás.",
+  "prompt": "Y tus sentidos no te avisan: no la ves ni la escuchás."
+ },
+ {
+  "n": 13,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "No tiene olor: solo en un cortocircuito el aire se descompone y aparece ozono.",
+  "prompt": "No tiene olor: solo en un cortocircuito el aire se descompone y aparece ozono."
+ },
+ {
+  "n": 14,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC01 · La corriente que no se ve",
+  "texto": "Y tu cuerpo puede actuar como circuito entre dos puntos con distinta tensión.",
+  "prompt": "Y tu cuerpo puede actuar como circuito entre dos puntos con distinta tensión."
+ },
+ {
+  "n": 15,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Riesgo eléctrico es la posibilidad de que la corriente atraviese tu cuerpo.",
+  "prompt": "Riesgo eléctrico es la posibilidad de que la corriente atraviese tu cuerpo."
+ },
+ {
+  "n": 16,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "También es riesgo un cortocircuito o un arco eléctrico.",
+  "prompt": "También es riesgo un cortocircuito o un arco eléctrico."
+ },
+ {
+  "n": 17,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Pasa si sos conductor, formás parte del circuito y hay diferencia de potencial.",
+  "prompt": "Pasa si sos conductor, formás parte del circuito y hay diferencia de potencial."
+ },
+ {
+  "n": 18,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Si recibís una descarga, es electrización. Si te mata, es electrocución.",
+  "prompt": "Si recibís una descarga, es electrización. [short pause] Si te mata, es electrocución."
+ },
+ {
+  "n": 19,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Contacto directo: tocar una parte conductora desnuda o sin aislar.",
+  "prompt": "Contacto directo: tocar una parte conductora desnuda o sin aislar."
+ },
+ {
+  "n": 20,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Contacto indirecto: tocar un equipo que quedó con tensión por una falla.",
+  "prompt": "Contacto indirecto: tocar un equipo que quedó con tensión por una fasha."
+ },
+ {
+  "n": 21,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Arco eléctrico: una descarga que salta a través del aire.",
+  "prompt": "Arco eléctrico: una descarga que salta a través del aire."
+ },
+ {
+  "n": 22,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Y las sobrecargas pueden provocar un incendio o una explosión.",
+  "prompt": "Y las sobrecargas pueden provocar un incendio o una explosión."
+ },
+ {
+  "n": 23,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC02 · Cómo llega al cuerpo",
+  "texto": "Directo, indirecto, arco o incendio: reconocé el riesgo antes de acercarte.",
+  "prompt": "Directo, indirecto, arco o incendio: reconocé el riesgo antes de acercarte."
+ },
+ {
+  "n": 24,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Con siete miliamperios, el cuerpo ya puede reaccionar por reflejo.",
+  "prompt": "Con siete miliamperios, el cuerpo ya puede reaccionar por reflejo."
+ },
+ {
+  "n": 25,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Entre diez y quince, los músculos se agarrotan y te inmovilizan.",
+  "prompt": "Entre diez y quince, los músculos se agarrotan y te inmovilizan."
+ },
+ {
+  "n": 26,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "A treinta miliamperios aparece la fibrilación ventricular, en décimas de segundo.",
+  "prompt": "A treinta miliamperios aparece la fibrilación ventricular, en décimas de segundo."
+ },
+ {
+  "n": 27,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Es la principal causa de muerte.",
+  "prompt": "Es la principal causa de muerte."
+ },
+ {
+  "n": 28,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Según su recorrido, puede causar asfixia o paro cardiorrespiratorio.",
+  "prompt": "Según su recorrido, puede causar asfixia o paro cardiorrespiratorio."
+ },
+ {
+  "n": 29,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Después pueden aparecer quemaduras internas o superficiales y problemas cardíacos o renales.",
+  "prompt": "Después pueden aparecer quemaduras internas o superficiales y problemas cardíacos o renales."
+ },
+ {
+  "n": 30,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Y la reacción involuntaria puede causar caídas, golpes o proyección de partículas.",
+  "prompt": "Y la reacción involuntaria puede causar caídas, golpes o proyección de partículas."
+ },
+ {
+  "n": 31,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Cuánto daño hace depende de la intensidad y del tiempo de contacto.",
+  "prompt": "Cuánto daño hace depende de la intensidad y del tiempo de contacto."
+ },
+ {
+  "n": 32,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "La piel húmeda o lastimada resiste menos, así que el peligro crece.",
+  "prompt": "La piel húmeda o lastimada resiste menos, así que el peligro crece."
+ },
+ {
+  "n": 33,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC03 · Lo que le hace a tu cuerpo",
+  "texto": "Y del recorrido: más órganos vitales en el camino, más peligro.",
+  "prompt": "Y del recorrido: más órganos vitales en el camino, más peligro."
+ },
+ {
+  "n": 34,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "Primera barrera, el aislamiento: cables recubiertos, herramientas aisladas y enchufes protegidos.",
+  "prompt": "Primera barrera, el aislamiento: cables recubiertos, herramientas aisladas y enchufes protegidos."
+ },
+ {
+  "n": 35,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "La puesta a tierra deriva la corriente de falla desde las partes metálicas.",
+  "prompt": "La puesta a tierra deriva la corriente de fasha desde las partes metálicas."
+ },
+ {
+  "n": 36,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "La equipotencialidad une esas partes y evita diferencias peligrosas.",
+  "prompt": "La equipotencialidad une esas partes y evita diferencias peligrosas."
+ },
+ {
+  "n": 37,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "Tapas, gabinetes cerrados y rejas ponen una barrera entre vos y la tensión.",
+  "prompt": "Tapas, gabinetes cerrados y rejas ponen una barrera entre vos y la tensión."
+ },
+ {
+  "n": 38,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "La instalación va alta o fuera de alcance. Respetá las distancias de seguridad.",
+  "prompt": "La instalación va alta o fuera de alcance. [short pause] Respetá las distancias de seguridad."
+ },
+ {
+  "n": 39,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "El interruptor diferencial corta la corriente automáticamente cuando detecta una fuga.",
+  "prompt": "El interruptor diferencial corta la corriente automáticamente cuando detecta una fuga."
+ },
+ {
+  "n": 40,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "Otra opción es la baja tensión de seguridad: doce o veinticuatro voltios.",
+  "prompt": "Otra opción es la baja tensión de seguridad: doce o veinticuatro voltios."
+ },
+ {
+  "n": 41,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC04 · Barreras antes del contacto",
+  "texto": "Y todo se revisa periódicamente, para detectar fallas a tiempo.",
+  "prompt": "Y todo se revisa periódicamente, para detectar fashas a tiempo."
+ },
+ {
+  "n": 42,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Antes de intervenir, el trabajo necesita un permiso: una barrera de control.",
+  "prompt": "Antes de intervenir, el trabajo necesita un permiso: una barrera de control."
+ },
+ {
+  "n": 43,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Ahí se define la tarea y se identifican sus peligros.",
+  "prompt": "Ahí se define la tarea y se identifican sus peligros."
+ },
+ {
+  "n": 44,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "También las medidas de seguridad y quién responde por cada cosa.",
+  "prompt": "También las medidas de seguridad y quién responde por cada cosa."
+ },
+ {
+  "n": 45,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "José es el solicitante: coordina los trabajos y pide el permiso.",
+  "prompt": "José es el solicitante: coordina los trabajos y pide el permiso."
+ },
+ {
+  "n": 46,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Beatriz autoriza: responde por la instalación y comprueba las condiciones.",
+  "prompt": "Beatriz autoriza: responde por la instalación y comprueba las condiciones."
+ },
+ {
+  "n": 47,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Norma es la ejecutante: la empleada autorizada responsable de la tarea.",
+  "prompt": "Norma es la ejecutante: la empleada autorizada responsable de la tarea."
+ },
+ {
+  "n": 48,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Y Tomás participa: apoya a Norma, bajo su responsabilidad.",
+  "prompt": "Y Tomás participa: apoya a Norma, bajo su responsabilidad."
+ },
+ {
+  "n": 49,
+  "seg": 5,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Hay permisos en frío, en altura, eléctricos, radiactivos y de espacios confinados.",
+  "prompt": "Hay permisos en frío, en altura, eléctricos, radiactivos y de espacios confinados."
+ },
+ {
+  "n": 50,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC05 · El permiso de trabajo",
+  "texto": "Recién con la aprobación de Beatriz, el trabajo puede ejecutarse.",
+  "prompt": "Recién con la aprobación de Beatriz, el trabajo puede ejecutarse."
+ },
+ {
+  "n": 51,
+  "seg": 5,
+  "plano": "Primer plano",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Para esta tarea, Norma revisa casco, anteojos, calzado y guantes dieléctricos.",
+  "prompt": "Para esta tarea, Norma revisa casco, anteojos, calzado y guantes dieléctricos."
+ },
+ {
+  "n": 52,
+  "seg": 5,
+  "plano": "Plano detalle",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Cada elemento dieléctrico sirve para una tensión determinada y se ensaya periódicamente.",
+  "prompt": "Cada elemento dieléctrico sirve para una tensión determinada y se ensaya periódicamente."
+ },
+ {
+  "n": 53,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Ahora, cinco reglas de oro para trabajar sin tensión.",
+  "prompt": "Ahora, cinco reglas de oro para trabajar sin tensión."
+ },
+ {
+  "n": 54,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Uno: cortar de forma efectiva todas las fuentes de tensión.",
+  "prompt": "Uno: cortar de forma efectiva todas las fuentes de tensión."
+ },
+ {
+  "n": 55,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Dos: bloquear los aparatos de corte y colocar la etiqueta.",
+  "prompt": "Dos: bloquear los aparatos de corte y colocar la etiqueta."
+ },
+ {
+  "n": 56,
+  "seg": 3,
+  "plano": "Primer plano",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "La etiqueta avisa a todos: peligro, no operar.",
+  "prompt": "La etiqueta avisa a todos: peligro, no operar."
+ },
+ {
+  "n": 57,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Tres: verificar la ausencia de tensión. Nunca la des por hecha.",
+  "prompt": "Tres: verificar la ausencia de tensión. [short pause] Nunca la des por hecha."
+ },
+ {
+  "n": 58,
+  "seg": 3,
+  "plano": "Plano detalle",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Cuatro: poner a tierra y en cortocircuito.",
+  "prompt": "Cuatro: poner a tierra y en cortocircuito."
+ },
+ {
+  "n": 59,
+  "seg": 3,
+  "plano": "Plano general",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Cinco: señalizar la zona de trabajo.",
+  "prompt": "Cinco: señalizar la zona de trabajo."
+ },
+ {
+  "n": 60,
+  "seg": 4,
+  "plano": "Plano detalle",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "El bloqueo y etiquetado sigue su procedimiento y queda registrado.",
+  "prompt": "El bloqueo y etiquetado sigue su procedimiento y queda registrado."
+ },
+ {
+  "n": 61,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Recién con las cinco reglas cumplidas, Norma empieza a trabajar.",
+  "prompt": "Recién con las cinco reglas cumplidas, Norma empieza a trabajar."
+ },
+ {
+  "n": 62,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC06 · Cero tensión",
+  "texto": "Tomás la apoya desde afuera, sin intervenir.",
+  "prompt": "Tomás la apoya desde afuera, sin intervenir."
+ },
+ {
+  "n": 63,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: sumar adaptadores al tomacorriente. Correcto: evitar la sobrecarga.",
+  "prompt": "Error: sumar adaptadores al tomacorriente. [short pause] Correcto: evitar la sobrecarga."
+ },
+ {
+  "n": 64,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: emparchar un cable dañado. Correcto: revisarlo y reemplazarlo.",
+  "prompt": "Error: emparchar un cable dañado. [short pause] Correcto: revisarlo y reemplazarlo."
+ },
+ {
+  "n": 65,
+  "seg": 5,
+  "plano": "Plano general",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: usar equipos con cables en charcos o estando mojado. Correcto: no usarlos.",
+  "prompt": "Error: usar equipos con cables en charcos o estando mojado. [short pause] Correcto: no usarlos."
+ },
+ {
+  "n": 66,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Error: anular un sistema de seguridad. Correcto: no manipularlo jamás.",
+  "prompt": "Error: anular un sistema de seguridad. [short pause] Correcto: no manipularlo jamás."
+ },
+ {
+  "n": 67,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Sin formación ni autorización, no hagas trabajos en instalaciones eléctricas.",
+  "prompt": "Sin formación ni autorización, no hagas trabajos en instalaciones eléctricas."
+ },
+ {
+  "n": 68,
+  "seg": 4,
+  "plano": "Primer plano",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Antes de empezar, considerá que todo conductor lleva corriente.",
+  "prompt": "Antes de empezar, considerá que todo conductor sheva corriente."
+ },
+ {
+  "n": 69,
+  "seg": 4,
+  "plano": "Plano medio",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Si no lo verificaste, considerá que tiene tensión.",
+  "prompt": "Si no lo verificaste, considerá que tiene tensión."
+ },
+ {
+  "n": 70,
+  "seg": 4,
+  "plano": "Plano general",
+  "modulo": "SC07 · Errores frecuentes y cierre",
+  "texto": "Permiso, bloqueo y verificación. Así se trabaja y así se vuelve.",
+  "prompt": "Permiso, bloqueo y verificación. [short pause] Así se trabaja y así se vuelve."
+ }
+]

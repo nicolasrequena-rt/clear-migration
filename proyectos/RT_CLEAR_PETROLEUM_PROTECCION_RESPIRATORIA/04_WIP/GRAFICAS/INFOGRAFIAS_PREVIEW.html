@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Antes de respirar · Infografías</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#003745;--teal2:#0b4b5c;--teal3:#1b7c92;--tealL:#7fc0cf;--red:#D41920;--ink:#021a21}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#021a21;color:#fff;font-family:Montserrat,'Segoe UI',system-ui,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:330px 1fr;height:100vh}
+.side{background:#03232c;border-right:1px solid rgba(255,255,255,.08);overflow:auto;padding:18px 14px 40px}
+.side h1{font-size:13px;letter-spacing:.3em;font-weight:700;margin:6px 8px 4px}
+.side p{font-size:12px;color:#8fb3bc;margin:6px 8px 16px;line-height:1.5}
+.mbtn{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#cfe3e8;font:600 13px Montserrat,sans-serif;padding:10px 10px;border-radius:8px;cursor:pointer}
+.mbtn b{color:var(--red);font-weight:800;min-width:42px}
+.mbtn:hover{background:rgba(255,255,255,.06)}
+.mbtn.on{background:var(--red);color:#fff}.mbtn.on b{color:#fff}
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#010f13}
+.ctrl{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#03232c;border-top:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:600;flex-wrap:wrap}
+.ctrl button,.ctrl select{font:700 12px Montserrat,sans-serif}
+.ctrl button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;letter-spacing:.1em}
+.ctrl button.g{background:#0b4b5c}
+.ctrl select{background:#0b4b5c;color:#fff;border:0;border-radius:8px;padding:9px 10px}
+.ctrl input[type=range]{flex:1;min-width:160px;accent-color:var(--red)}
+.ctrl .tm{font-variant-numeric:tabular-nums;min-width:96px;text-align:right;color:#cfe3e8}
+.solo .side,.solo .ctrl{display:none}.solo .app{grid-template-columns:1fr}
+.sw{position:relative;overflow:hidden;flex:none}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.stage.bg-dark{background:radial-gradient(circle at 30% 20%,#1a3a44,#061e26 70%)}
+.stage.bg-wb{background:linear-gradient(160deg,#eef2f4,#d9e0e4)}
+.stage.bg-chk{background:repeating-conic-gradient(#2b3d44 0% 25%,#1b2b31 0% 50%) 0 0/60px 60px}
+.scene{position:absolute;inset:0;display:none}
+.scene.on{display:block}
+.it{position:absolute;opacity:0;will-change:transform,opacity}
+/* ---- panel ---- */
+.pn{position:absolute;left:110px;top:70px;width:1700px;height:940px;border-radius:8px 34px 34px 8px;background:linear-gradient(105deg,rgba(0,55,69,.98) 0%,rgba(0,55,69,.95) 62%,rgba(11,75,92,.93) 100%);box-shadow:0 34px 70px rgba(0,18,24,.5),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.pn .bar{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--red);box-shadow:0 0 30px rgba(212,25,32,.8)}
+.kick{position:absolute;left:70px;top:44px;font-weight:800;font-size:46px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:18px}
+.kick::before{content:"";width:52px;height:8px;background:var(--red);border-radius:4px;box-shadow:0 0 18px rgba(212,25,32,.7)}
+.abs{position:absolute}
+.ctr{text-align:center}
+sub{font-size:.58em;vertical-align:baseline;position:relative;top:.22em}
+/* particulas */
+.col{position:absolute;top:130px;width:520px;height:560px}
+.col .nm{position:absolute;left:0;right:0;top:0;text-align:center;font-weight:700;font-size:38px;color:var(--tealL)}
+.col .pm{position:absolute;left:0;right:0;top:44px;text-align:center;font-weight:800;font-size:84px;line-height:1}
+.col .ex{position:absolute;left:0;right:0;top:500px;text-align:center;font-weight:600;font-size:32px;color:rgba(255,255,255,.92)}
+.col svg{position:absolute;left:110px;top:150px;width:300px;height:340px;overflow:visible}
+.fr{position:absolute;top:720px;height:76px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px;letter-spacing:.1em;text-transform:uppercase}
+/* tiempo */
+.sph{position:absolute;border-radius:50%;opacity:0}
+.sph.w{background:radial-gradient(circle at 35% 30%,#fff 0%,#9fd3df 42%,#1b7c92 100%);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.sph.r{background:radial-gradient(circle at 35% 30%,#ffd0d2 0%,#ff5a60 40%,#a60f16 100%);box-shadow:0 0 40px rgba(212,25,32,.6)}
+.sz{position:absolute;width:260px;text-align:center;font-weight:800;font-size:46px;color:var(--tealL)}
+.tt{position:absolute;width:260px;text-align:center;font-weight:800;font-size:56px;line-height:1}
+.tt small{font-size:.55em;font-weight:700;margin-left:6px}
+/* viento */
+.lab{position:absolute;font-weight:700;font-size:36px;text-align:center}
+.chip{position:absolute;font-weight:800;font-size:34px;letter-spacing:.08em;text-transform:uppercase;padding:12px 28px;border-radius:40px;white-space:nowrap}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:46px}
+/* h2s */
+.cd{position:absolute;background:#fff;color:var(--teal);border-radius:14px;box-shadow:0 22px 44px rgba(0,18,24,.45);overflow:hidden}
+.cd::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--red)}
+.efx{position:absolute;width:450px;height:84px;border-radius:42px;background:linear-gradient(100deg,#0b4b5c,#0a4254);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 14px 30px rgba(0,18,24,.35);display:flex;align-items:center;gap:14px;padding:0 24px 0 14px;font-weight:700;font-size:27px;white-space:nowrap}
+.efx i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:28px}
+.bn{position:absolute;left:70px;right:56px;height:104px;border-radius:14px;background:linear-gradient(105deg,#e11f27,#D41920 60%,#b0121a);box-shadow:0 22px 50px rgba(80,0,5,.55);display:flex;align-items:center;justify-content:center;gap:28px;font-weight:800;font-size:60px;letter-spacing:.03em;text-transform:uppercase}
+</style></head><body>
+<div class="app">
+ <div class="side">
+  <h1>ANTES DE RESPIRAR</h1>
+  <p>Infografías de apoyo · Protección respiratoria. Mismo estilo de las gráficas de la serie. Elegí la fondo para ver cómo se lee sobre el video.</p>
+  <div id="menu"></div>
+ </div>
+ <div class="main">
+  <div class="view" id="view"><div class="sw" id="sw"><div class="stage bg-dark" id="stage"></div></div></div>
+  <div class="ctrl">
+   <button id="play">PAUSA</button><button class="g" id="rep">REPETIR</button><button class="g" id="end">VER FINAL</button>
+   <input type="range" id="scrub" min="0" max="1000" value="0"><span class="tm" id="tm">0,0 s</span>
+   <select id="bg"><option value="bg-dark">Fondo oscuro</option><option value="bg-wb">Sobre pizarra</option><option value="bg-chk">Cuadros (alfa)</option></select>
+  </div>
+ </div>
+</div>
+<script>
+const W=1920,H=1080;
+const ease={out:p=>1-Math.pow(1-p,3),io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,lin:p=>p,back:p=>{const c=1.6;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const SCN=[];
+function el(html,parent){const d=document.createElement('div');d.innerHTML=html.trim();const e=d.firstChild;parent.appendChild(e);return e}
+const NS='http://www.w3.org/2000/svg';
+
+class Scene{
+ constructor(id,num,label,dur){this.id=id;this.num=num;this.label=label;this.dur=dur;this.items=[];this.root=document.createElement('div');this.root.className='scene';document.getElementById('stage').appendChild(this.root)}
+ add(e,t0,d,o={}){this.items.push({e,t0,d,fx:o.fx||{o:[0,1]},ease:o.ease||'out',dash:o.dash,hold:o.hold});e.classList.add('it');return e}
+ render(t){
+  for(const it of this.items){
+   const p=clamp((t-it.t0)/it.d);const k=ease[it.ease](p);const f=it.fx;let tr='';
+   const v=(a)=>a[0]+(a[1]-a[0])*k;
+   const o=f.o?v(f.o):1;
+   if(f.x||f.y){tr+=`translate(${f.x?v(f.x):0}px,${f.y?v(f.y):0}px) `}
+   if(f.s)tr+=`scale(${v(f.s)}) `;
+   if(f.sx)tr+=`scaleX(${v(f.sx)}) `;
+   it.e.style.opacity=t<it.t0?0:o;
+   it.e.style.transform=tr;
+   if(it.dash){const L=it.dash;it.e.style.strokeDashoffset=L*(1-(t<it.t0?0:p));it.e.style.opacity=t<it.t0?0:1}
+   if(it.pulse){}
+  }
+ }
+}
+function panel(sc,kick){
+ const pn=el('<div class="pn"><div class="bar"></div></div>',sc.root);
+ sc.add(pn,0.05,0.7,{fx:{o:[0,1],x:[-60,0]}});
+ const k=el(`<div class="kick">${kick}</div>`,pn);sc.add(k,0.5,0.7,{fx:{o:[0,1],x:[-40,0]}});
+ return pn;
+}
+/* ================= 1. PARTÍCULAS ================= */
+(function(){
+ const sc=new Scene('part','01','Partículas gruesas, finas y ultrafinas',10);SCN.push(sc);
+ const pn=panel(sc,'Clasificación de partículas');
+ const cols=[
+  {nm:'Partículas gruesas',pm:'PM<sub>10</sub>',ex:'→ movimiento de suelos',k:0},
+  {nm:'Partículas finas',pm:'PM<sub>2,5</sub>',ex:'→ combustión y soldadura',k:1},
+  {nm:'Partículas ultrafinas',pm:'PM<sub>0,1</sub>',ex:'→ humos metálicos y combustión',k:2}];
+ const body=`<circle cx="150" cy="48" r="38" fill="rgba(127,192,207,.28)" stroke="rgba(127,192,207,.7)" stroke-width="3"/><rect x="135" y="82" width="30" height="30" fill="rgba(127,192,207,.28)"/><path d="M40 340V190Q40 118 110 108H190Q260 118 260 190V340Z" fill="rgba(127,192,207,.22)" stroke="rgba(127,192,207,.7)" stroke-width="3"/>`;
+ const airway=`<path class="aw" d="M150 38V160M150 160L110 205M150 160L190 205" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>`;
+ const lungs=`<ellipse cx="102" cy="240" rx="50" ry="70" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><ellipse cx="198" cy="240" rx="50" ry="70" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>`;
+ cols.forEach((c,i)=>{
+  const x=62+i*558, t0=1.0+i*0.9;
+  const col=el(`<div class="col" style="left:${x}px"><div class="nm">${c.nm}</div><div class="pm">${c.pm}</div><div class="ex">${c.ex}</div><svg viewBox="0 0 300 340">${body}${i>0?lungs:''}${airway}</svg></div>`,pn);
+  const nm=col.querySelector('.nm'),pm=col.querySelector('.pm'),ex=col.querySelector('.ex'),sv=col.querySelector('svg');
+  // los hijos se animan por separado
+  sc.add(nm,t0,.6,{fx:{o:[0,1],y:[24,0]}});sc.add(pm,t0+.15,.7,{fx:{o:[0,1],y:[30,0],s:[.8,1]},ease:'back'});
+  sc.add(sv,t0+.3,.7,{fx:{o:[0,1],y:[30,0]}});
+  sc.add(ex,t0+4.6,.7,{fx:{o:[0,1],y:[20,0]}});
+  // pasaje de partículas
+  const svg=sv;
+  const dot=(cx,cy,r,col)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('fill',col||'#ff5a60');svg.appendChild(c);return c};
+  const pts=[[
+   [150,52],[144,74],[156,92],[150,114],[146,136]],
+   [[150,54],[146,84],[154,118],[150,150],[118,198],[104,228],[92,258],[112,282],[182,198],[196,226],[206,256],[186,284]],
+   [[150,54],[150,90],[102,230],[94,262],[116,278],[198,232],[206,262],[184,282],[150,236],[150,300],[110,310],[196,308],[150,128]]][i];
+  let ti=t0+1.0;
+  pts.forEach((p,j)=>{const d=dot(p[0],p[1],i==2?5:(i==1?6:8));sc.add(d,ti+j*(i==2?0.16:0.2),.35,{fx:{o:[0,1],s:[.2,1]},ease:'back'})});
+  if(i==2){
+   const ves=['M150 200C150 240 125 270 98 312','M150 200C150 245 178 275 204 312','M150 200V112','M150 232C128 240 112 232 104 214','M150 232C172 240 190 232 198 214'];
+   ves.forEach((d,j)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#D41920');p.setAttribute('stroke-width',5);p.setAttribute('stroke-linecap','round');p.style.strokeDasharray=200;p.style.strokeDashoffset=200;svg.insertBefore(p,svg.querySelector('.aw').nextSibling);sc.add(p,t0+1.6+j*.25,.9,{dash:200,fx:{o:[1,1]}})});
+   const h=document.createElementNS(NS,'circle');h.setAttribute('cx',150);h.setAttribute('cy',200);h.setAttribute('r',16);h.setAttribute('fill','#D41920');svg.appendChild(h);sc.add(h,t0+1.5,.5,{fx:{o:[0,1],s:[.3,1]},ease:'back'});
+  }
+ });
+ // barra de fracciones
+ const bar=el('<div class="abs" style="left:62px;top:770px;width:1580px;height:76px;border-radius:38px;background:linear-gradient(90deg,#d9eef3 0%,#7fc0cf 22%,#1b7c92 50%,#5a6fd0 70%,#D41920 100%);transform-origin:0 50%;box-shadow:0 14px 34px rgba(0,18,24,.45)"></div>',pn);
+ sc.add(bar,5.2,.9,{fx:{o:[1,1],sx:[0,1]},ease:'io'});
+ const labs=[['Fracción inhalable',62,'#003745'],['Fracción torácica',620,'#fff'],['Fracción respirable',1178,'#fff']];
+ labs.forEach((l,i)=>{const e=el(`<div class="fr" style="left:${l[1]}px;width:464px;top:770px;color:${l[2]};white-space:nowrap;font-size:30px;letter-spacing:.06em">${l[0]}</div>`,pn);sc.add(e,5.8+i*.25,.6,{fx:{o:[0,1],y:[14,0]}})});
+ const a=el('<div class="abs" style="left:62px;top:858px;font-weight:800;font-size:44px">&lt;10 µm</div>',pn);sc.add(a,6.6,.6,{fx:{o:[0,1]}});
+ const b=el('<div class="abs" style="right:116px;top:858px;font-weight:800;font-size:44px;text-align:right">&lt;0,1 µm</div>',pn);sc.add(b,7.0,.6,{fx:{o:[0,1]}});
+ const c=el('<div class="abs ctr" style="left:0;right:0;top:872px;font-weight:600;font-size:30px;color:#cfe3e8">Ejemplo: industria petrolera</div>',pn);sc.add(c,6.8,.6,{fx:{o:[0,1]}});
+})();
+/* ================= 2. TIEMPO EN EL AIRE ================= */
+(function(){
+ const sc=new Scene('aire','02','Cuánto tiempo permanecen en el aire',10.5);SCN.push(sc);
+ const pn=panel(sc,'¿Cuánto tiempo permanecen en el aire?');
+ const sub=el('<div class="abs" style="left:70px;top:128px;width:1580px;font-weight:500;font-size:32px;line-height:1.3;color:rgba(255,255,255,.92)">Tiempo de precipitación típico de gotas de niebla desde 1,5 metros de altura, en aire estático</div>',pn);sc.add(sub,0.9,.7,{fx:{o:[0,1],y:[16,0]}});
+ // regla 1,5 m
+ const rule=el('<svg class="abs" style="left:34px;top:300px;width:90px;height:470px;overflow:visible" viewBox="0 0 90 470"><path d="M60 8H78M60 462H78M70 8V462" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/></svg>',pn);sc.add(rule,1.2,.6,{fx:{o:[0,1]}});
+ const m=el('<div class="abs" style="left:120px;top:500px;font-weight:800;font-size:32px;color:#cfe3e8;white-space:nowrap">1,5 m</div>',pn);sc.add(m,1.3,.6,{fx:{o:[0,1]}});
+ const base=el('<div class="abs" style="left:130px;top:770px;width:1520px;height:4px;background:rgba(255,255,255,.5);transform-origin:0 50%"></div>',pn);sc.add(base,1.0,.8,{fx:{o:[1,1],sx:[0,1]},ease:'io'});
+ const D=[['20','3,6','min',100,1.1],['10','8,3','min',72,1.7],['5','35,7','min',52,2.7],['2','2,8','hs',38,3.9],['1','12','hs',28,5.8],['0,5','41,7','hs',20,7.6]];
+ D.forEach((d,i)=>{
+  const cx=340+i*250, r=d[3], red=(i==4);
+  const sph=el(`<div class="sph ${red?'r':'w'}" style="left:${cx-r}px;width:${2*r}px;height:${2*r}px;top:310px"></div>`,pn);
+  const fall=(770-310-2*r);
+  // caída lineal: usamos 2 pasos: aparecer y caer
+  sc.add(sph,1.6,.4,{fx:{o:[0,1]}});
+  const fe=el(`<div class="abs" style="left:0;top:0;width:0;height:0"></div>`,pn);
+  sph.dataset.fall=fall;sph.dataset.t0=1.9;sph.dataset.d=d[4];
+  const sz=el(`<div class="sz" style="left:${cx-130}px;top:796px;${red?'color:#ff9a9e':''}">${d[0]} µm</div>`,pn);sc.add(sz,1.9+i*.12,.5,{fx:{o:[0,1],y:[10,0]}});
+  const tt=el(`<div class="tt" style="left:${cx-130}px;top:852px;${red?'color:#ff5a60':''}">${d[1]}<small>${d[2]}</small></div>`,pn);sc.add(tt,1.9+d[4]-.2,.5,{fx:{o:[0,1],y:[14,0]},ease:'back'});
+  sc._falls=sc._falls||[];sc._falls.push(sph);
+ });
+ const f=el('<div class="abs" style="right:56px;top:910px;font-weight:500;font-size:24px;color:#9fc3cc">Fuente: UART.</div>',pn);sc.add(f,2,.6,{fx:{o:[0,1]}});
+ const nt=el('<div class="abs ctr" style="left:0;right:0;top:136px;"></div>',pn);
+ sc.extra=(t)=>{(sc._falls||[]).forEach(s=>{const t0=+s.dataset.t0,d=+s.dataset.d,fl=+s.dataset.fall;const p=clamp((t-t0)/d);s.style.top=(310+fl*p)+'px'})};
+})();
+/* ================= 3. VIENTO ================= */
+(function(){
+ const sc=new Scene('viento','03','Dirección del viento',9);SCN.push(sc);
+ const pn=panel(sc,'Dirección del viento');
+ const person=(x,col,id)=>`<svg class="abs" style="left:${x-70}px;top:400px;width:140px;height:300px" viewBox="0 0 140 300"><circle cx="70" cy="40" r="34" fill="${col}"/><path d="M22 300V120Q22 82 60 78H80Q118 82 118 120V300H88V200H52V300Z" fill="${col}"/><path d="M16 118Q16 84 54 78V190H34V120Z" fill="${col}"/></svg>`;
+ // flecha viento
+ const wl=el('<div class="abs ctr" style="left:330px;width:1100px;top:150px;font-weight:700;font-size:38px;color:#cfe3e8">Dirección del viento</div>',pn);sc.add(wl,0.9,.6,{fx:{o:[0,1],y:[12,0]}});
+ const ar=el('<svg class="abs" style="left:330px;top:210px;width:1100px;height:60px;overflow:visible" viewBox="0 0 1100 60"><path d="M0 30H1060" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" style="stroke-dasharray:1060;stroke-dashoffset:1060" class="ln"/><path d="M1030 4L1090 30L1030 56" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" class="hd"/></svg>',pn);
+ const ln=ar.querySelector('.ln'),hd=ar.querySelector('.hd');
+ sc.add(ln,1.1,1.0,{dash:1060,fx:{o:[1,1]},ease:'io'});sc.add(hd,2.0,.4,{fx:{o:[0,1],x:[-20,0]}});
+ sc.add(ar,0.9,.1,{fx:{o:[0,1]}});
+ // suelo
+ const g=el('<div class="abs" style="left:110px;top:700px;width:1480px;height:5px;background:rgba(255,255,255,.55);transform-origin:0 50%"></div>',pn);sc.add(g,0.9,.8,{fx:{o:[1,1],sx:[0,1]},ease:'io'});
+ // fuente
+ const src=el('<svg class="abs" style="left:690px;top:560px;width:240px;height:140px" viewBox="0 0 240 140"><path d="M20 24H220L200 140H40Z" fill="#7a8b91"/><path d="M20 24L56 0H184L220 24Z" fill="#b9c6ca"/><path d="M200 140L220 24L184 0V112Z" fill="#4a5a60"/></svg>',pn);sc.add(src,1.4,.7,{fx:{o:[0,1],y:[30,0]}});
+ // penachos
+ [0,1,2].forEach(i=>{const p=el(`<svg class="abs" style="left:${742+i*52}px;top:420px;width:40px;height:140px;overflow:visible" viewBox="0 0 40 140"><path d="M20 140C0 120 40 100 20 80C0 60 40 40 20 20C14 10 24 4 24 0" stroke="#d6e3e6" stroke-width="7" fill="none" stroke-linecap="round" style="stroke-dasharray:240;stroke-dashoffset:240"/></svg>`,pn);const pa=p.querySelector('path');sc.add(pa,2.2+i*.3,1.0,{dash:240,fx:{o:[1,1]}});sc.add(p,2.2+i*.3,.1,{fx:{o:[0,1]}})});
+ // nube que se desplaza a la derecha
+ const cloud=el('<svg class="abs" style="left:800px;top:330px;width:760px;height:300px;overflow:visible;transform-origin:0 70%" viewBox="0 0 760 300"><g fill="rgba(210,225,229,.34)"><ellipse cx="120" cy="190" rx="110" ry="80"/><ellipse cx="270" cy="150" rx="150" ry="95"/><ellipse cx="450" cy="170" rx="170" ry="100"/><ellipse cx="620" cy="190" rx="130" ry="85"/></g></svg>',pn);
+ sc.add(cloud,3.0,2.2,{fx:{o:[0,1],sx:[0.1,1]},ease:'out'});
+ // trabajadores
+ const w1=el(person(250,'#fff'),pn);sc.add(w1,1.8,.7,{fx:{o:[0,1],y:[30,0]}});
+ const w2=el(person(1380,'#ff7a80'),pn);sc.add(w2,2.0,.7,{fx:{o:[0,1],y:[30,0]}});
+ const l1=el('<div class="lab" style="left:130px;width:240px;top:722px">Trabajador</div>',pn);sc.add(l1,2.4,.5,{fx:{o:[0,1]}});
+ const l2=el('<div class="lab" style="left:1260px;width:240px;top:722px">Trabajador</div>',pn);sc.add(l2,2.4,.5,{fx:{o:[0,1]}});
+ const l3=el('<div class="lab" style="left:700px;width:220px;top:722px">Fuente</div>',pn);sc.add(l3,2.4,.5,{fx:{o:[0,1]}});
+ const c1=el('<div class="chip" style="left:140px;top:790px;background:#7fc0cf;color:#003745">✓ Seguro</div>',pn);sc.add(c1,5.6,.6,{fx:{o:[0,1],s:[.7,1]},ease:'back'});
+ const c2=el('<div class="chip" style="left:1236px;top:790px;background:#D41920;color:#fff;box-shadow:0 0 30px rgba(212,25,32,.7)">✕ Expuesto</div>',pn);sc.add(c2,5.2,.6,{fx:{o:[0,1],s:[.7,1]},ease:'back'});
+ const cp=el('<div class="cap" style="top:872px"><span style="display:inline-block;width:46px;height:8px;background:#D41920;border-radius:4px;margin-right:20px;vertical-align:middle"></span>Ubicate donde el viento aleje el contaminante de vos</div>',pn);sc.add(cp,6.4,.8,{fx:{o:[0,1],y:[18,0]}});
+})();
+/* ================= 4. H2S ================= */
+(function(){
+ const sc=new Scene('h2s','04','Sulfuro de hidrógeno',10);SCN.push(sc);
+ const pn=panel(sc,'Efectos tóxicos agudos');
+ const mol=el(`<svg class="abs" style="left:60px;top:150px;width:560px;height:440px;overflow:visible" viewBox="0 0 560 440"><defs><radialGradient id="gs" cx="35%" cy="30%"><stop offset="0" stop-color="#fffbb0"/><stop offset=".5" stop-color="#f3e300"/><stop offset="1" stop-color="#b8a900"/></radialGradient><radialGradient id="gh" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9c8cc"/></radialGradient></defs>
+ <path d="M280 170L140 330M280 170L420 330" stroke="#dfe9ec" stroke-width="26" stroke-linecap="round"/>
+ <circle cx="280" cy="150" r="104" fill="url(#gs)"/><text x="280" y="186" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="104" fill="#5b5400">S</text>
+ <circle cx="130" cy="340" r="64" fill="url(#gh)"/><text x="130" y="368" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="76" fill="#003745">H</text>
+ <circle cx="430" cy="340" r="64" fill="url(#gh)"/><text x="430" y="368" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="76" fill="#003745">H</text></svg>`,pn);
+ sc.add(mol,1.0,.9,{fx:{o:[0,1],s:[.8,1]},ease:'back'});
+ const f=el('<div class="abs" style="left:60px;top:610px;width:560px;text-align:center;font-weight:900;font-size:150px;line-height:1">H<sub style="font-size:.5em">2</sub>S</div>',pn);sc.add(f,1.6,.7,{fx:{o:[0,1],y:[24,0]}});
+ const n=el('<div class="abs" style="left:60px;top:780px;width:560px;text-align:center;font-weight:700;font-size:34px;letter-spacing:.1em;color:#7fc0cf;text-transform:uppercase">Sulfuro de hidrógeno</div>',pn);sc.add(n,2.0,.6,{fx:{o:[0,1]}});
+ // huevo
+ const egg=el('<div class="abs" style="left:60px;top:830px;width:560px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:600;font-size:30px;color:#cfe3e8"><svg width="64" height="64" viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="20" ry="24" fill="#e7d3b0"/><path d="M14 30L22 36L28 26L36 36L44 26L52 32" stroke="#8a6f43" stroke-width="3" fill="none"/><path d="M18 8C10 14 26 18 18 26M34 4C26 10 42 14 34 22M50 8C42 14 58 18 50 26" stroke="#4fb35a" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(2,-6) scale(.9)"/></svg>Olor a huevo podrido</div>',pn);sc.add(egg,2.6,.6,{fx:{o:[0,1]}});
+ // lado derecho
+ const inh=el('<div class="abs" style="left:720px;top:150px;font-weight:800;font-size:32px;letter-spacing:.2em;color:#7fc0cf;text-transform:uppercase">Inhalación</div>',pn);sc.add(inh,2.2,.5,{fx:{o:[0,1]}});
+ const cd=el('<div class="cd" style="left:720px;top:196px;width:930px;height:170px;padding:36px 40px 0;font-weight:800;font-size:42px;line-height:1.2">Contrae la actividad del SNC, ocasionando parálisis respiratoria</div>',pn);sc.add(cd,2.6,.8,{fx:{o:[0,1],y:[26,0]}});
+ const E=['Dolor de cabeza','Mareos, vértigo','Aturdimiento','Confusión','Dolores de pecho','Fatiga olfativa','Pérdida del conocimiento'];
+ E.forEach((t,i)=>{const col=i%2,row=Math.floor(i/2);const e=el(`<div class="efx" style="left:${720+col*480}px;top:${400+row*100}px"><i>!</i>${t}</div>`,pn);sc.add(e,3.8+i*.45,.5,{fx:{o:[0,1],x:[30,0]}})});
+ const bn=el('<div class="bn" style="top:810px"><svg width="70" height="64" viewBox="0 0 70 64"><path d="M35 4L66 60H4Z" fill="#fff"/><path d="M35 24V42M35 48V52" stroke="#D41920" stroke-width="7" stroke-linecap="round"/></svg>¡La muerte puede ser inmediata!</div>',pn);
+ bn.style.left='720px';bn.style.right='56px';bn.style.fontSize='40px';bn.style.height='100px';bn.style.top='824px';bn.style.whiteSpace='nowrap';bn.style.gap='20px';
+ sc.add(bn,7.4,.7,{fx:{o:[0,1],s:[.9,1]},ease:'back'});
+})();
+
+/* ================= app ================= */
+let cur=0,t=0,playing=true,last=performance.now();
+const menu=document.getElementById('menu'),stage=document.getElementById('stage'),sw=document.getElementById('sw'),view=document.getElementById('view');
+SCN.forEach((s,i)=>{const b=document.createElement('button');b.className='mbtn';b.innerHTML=`<b>${s.num}</b>${s.label}`;b.onclick=()=>go(i);menu.appendChild(b);s.btn=b});
+function go(i){cur=i;t=0;playing=true;document.getElementById('play').textContent='PAUSA';SCN.forEach((s,j)=>{s.root.classList.toggle('on',j==i);s.btn.classList.toggle('on',j==i)});draw()}
+function fit(){const r=view.getBoundingClientRect();const sc=Math.min(r.width/W,r.height/H);sw.style.width=W*sc+'px';sw.style.height=H*sc+'px';stage.style.transform=`scale(${sc})`}
+function draw(){const s=SCN[cur];s.render(t);if(s.extra)s.extra(t);document.getElementById('scrub').value=Math.round(t/s.dur*1000);document.getElementById('tm').textContent=t.toFixed(1).replace('.',',')+' s'}
+function tick(n){const dt=(n-last)/1000;last=n;if(playing){t+=dt;if(t>=SCN[cur].dur){t=SCN[cur].dur;playing=false;document.getElementById('play').textContent='SEGUIR'}draw()}requestAnimationFrame(tick)}
+document.getElementById('play').onclick=()=>{playing=!playing;if(playing&&t>=SCN[cur].dur-.05)t=0;document.getElementById('play').textContent=playing?'PAUSA':'SEGUIR'};
+document.getElementById('rep').onclick=()=>{t=0;playing=true;document.getElementById('play').textContent='PAUSA'};
+document.getElementById('end').onclick=()=>{t=SCN[cur].dur;playing=false;document.getElementById('play').textContent='SEGUIR';draw()};
+document.getElementById('scrub').oninput=e=>{playing=false;document.getElementById('play').textContent='SEGUIR';t=e.target.value/1000*SCN[cur].dur;draw()};
+document.getElementById('bg').onchange=e=>{stage.className='stage '+e.target.value};
+window.addEventListener('resize',fit);
+const H0=new URLSearchParams(location.hash.slice(1));
+if(H0.get('solo'))document.body.classList.add('solo');
+fit();go(+(H0.get('s')||0));if(H0.get('t')){t=+H0.get('t');playing=false;draw()}if(H0.get('bg'))stage.className='stage '+H0.get('bg');
+document.fonts&&document.fonts.ready.then(()=>draw());
+requestAnimationFrame(tick);
+</script></body></html>

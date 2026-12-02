@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clear Petroleum · Operación segura de autoelevador · Gráficas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>:root{--teal:#003745;--teal2:#0b4b5c;--teal3:#1b7c92;--tealL:#7fc0cf;--red:#D41920;--ink:#021a21;--paper:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#021a21;color:#fff;font-family:Montserrat,'Segoe UI',system-ui,sans-serif;overflow:hidden}
+/* ---------- app ---------- */
+.app{display:grid;grid-template-columns:360px 1fr;height:100vh}
+.side{background:#03232c;border-right:1px solid rgba(255,255,255,.08);overflow:auto;padding:18px 14px 40px}
+.side h1{font-size:13px;letter-spacing:.32em;font-weight:700;color:#fff;margin:6px 8px 4px}
+.side .logo{display:block;width:200px;margin:10px 8px 18px}
+.side h2{font-size:11px;letter-spacing:.3em;font-weight:700;color:var(--tealL);margin:20px 8px 8px;text-transform:uppercase}
+.mbtn{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#cfe3e8;font:600 13px Montserrat,sans-serif;padding:8px 10px;border-radius:8px;cursor:pointer}
+.mbtn b{color:var(--red);font-weight:800;min-width:34px}
+.mbtn:hover{background:rgba(255,255,255,.06)}
+.mbtn.on{background:var(--red);color:#fff}.mbtn.on b{color:#fff}
+.main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#010f13}
+.ctrl{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#03232c;border-top:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:600}
+.ctrl button,.ctrl label{font:700 12px Montserrat,sans-serif}
+.ctrl button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;letter-spacing:.1em}
+.ctrl input[type=range]{flex:1;accent-color:var(--red)}
+.ctrl .tm{font-variant-numeric:tabular-nums;min-width:96px;text-align:right;color:#cfe3e8}
+.ctrl label{display:flex;gap:6px;align-items:center;color:#cfe3e8;cursor:pointer}
+.hint{color:#7fa5ae;font-weight:500}
+/* ---------- stage 1920x1080 ---------- */
+.sw{position:relative;overflow:hidden;flex:none}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+.stage .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;inset:0;opacity:0;pointer-events:none}
+.gfx{position:absolute;inset:0}
+.item{position:absolute;will-change:transform,opacity}
+.sheet{display:grid;grid-template-columns:repeat(3,640px);gap:0;background:#021a21}
+.sheet .cell{position:relative;width:640px;height:380px;padding-bottom:20px;background:#021a21}
+.sheet .cap{position:absolute;left:8px;bottom:2px;font:700 12px Montserrat;color:#9bd}
+/* ---------- kicker ---------- */
+.kick{font-weight:700;font-size:24px;letter-spacing:.42em;text-transform:uppercase;color:#fff;text-shadow:0 2px 14px rgba(0,20,28,.75);display:flex;align-items:center;gap:16px;margin-bottom:16px;white-space:nowrap}
+.kick::before{content:"";width:46px;height:7px;background:var(--red);border-radius:4px;box-shadow:0 0 18px rgba(212,25,32,.7)}
+/* ---------- KEY ---------- */
+.key .panel{position:relative;display:inline-block;min-width:700px;padding:34px 70px 36px 58px;border-radius:8px 34px 34px 8px;background:linear-gradient(105deg,rgba(0,55,69,.97) 0%,rgba(0,55,69,.92) 62%,rgba(11,75,92,.88) 100%);box-shadow:0 34px 70px rgba(0,18,24,.5),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.key .bar{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--red);transform-origin:50% 100%;box-shadow:0 0 30px rgba(212,25,32,.8)}
+.key .wm{position:absolute;right:-28px;bottom:-46px;width:230px;height:400px;fill:#fff;opacity:.07;transform:rotate(14deg)}
+.key .ttl{position:relative;font-weight:800;font-size:86px;line-height:1.02;letter-spacing:.012em;text-transform:uppercase;white-space:nowrap}
+.key .sub{position:relative;margin-top:16px;font-weight:500;font-size:36px;line-height:1.25;color:rgba(255,255,255,.9);max-width:1180px}
+.key.red .panel{background:linear-gradient(105deg,#e11f27 0%,#D41920 60%,#b0121a 100%);box-shadow:0 34px 70px rgba(80,0,5,.55)}
+.key.red .bar{background:#fff;box-shadow:0 0 30px rgba(255,255,255,.7)}
+.ch{display:inline-block;will-change:transform,opacity,filter}
+.wd{display:inline-block;white-space:nowrap}
+/* ---------- LIST ---------- */
+.list .rows{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.row{display:flex;align-items:center;gap:18px;height:96px;padding:0 50px 0 16px;border-radius:48px;background:linear-gradient(100deg,rgba(0,55,69,.97),rgba(0,55,69,.9));box-shadow:0 22px 44px rgba(0,18,24,.45),inset 0 0 0 1px rgba(255,255,255,.08);font-weight:800;font-size:46px;letter-spacing:.015em;text-transform:uppercase;white-space:nowrap}
+.row .bul{flex:none;width:66px;height:66px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px;box-shadow:0 0 24px rgba(212,25,32,.55)}
+.row .bul svg{width:24px;height:42px;fill:#fff}
+.row.sm{height:72px;font-size:34px;margin-left:84px;padding-right:40px}
+.row.sm .bul{width:44px;height:44px}.row.sm .bul svg{width:16px;height:28px}
+.row.row-w{background:#fff;color:var(--teal)}
+/* ---------- BADGES ---------- */
+.badges .rowb{display:flex;gap:26px}
+.badge{position:relative;background:#fff;color:var(--teal);border-radius:14px;padding:30px 44px 26px;min-width:290px;box-shadow:0 26px 54px rgba(0,18,24,.5);overflow:hidden}
+.badge::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--red)}
+.badge .bk{font-weight:700;font-size:22px;letter-spacing:.42em;color:var(--red);text-transform:uppercase}
+.badge .bv{margin-top:8px;font-weight:800;font-size:72px;line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+/* ---------- CHIPS (tracker) ---------- */
+.chips .trk{display:flex;align-items:center;gap:0}
+.pill{display:flex;align-items:center;gap:14px;height:66px;padding:0 30px 0 12px;border-radius:33px;font-weight:800;font-size:28px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(6px)}
+.pill .n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:0}
+.pill.act{background:var(--red);color:#fff;box-shadow:0 0 34px rgba(212,25,32,.65)}.pill.act .n{background:#fff;color:var(--red)}
+.pill.done{background:var(--teal);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.pill.done .n{background:rgba(255,255,255,.2);color:#fff}
+.pill.fut{background:rgba(0,35,45,.55);color:rgba(255,255,255,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}.pill.fut .n{background:rgba(255,255,255,.18);color:#fff}
+.con{width:46px;height:4px;background:rgba(255,255,255,.55);border-radius:2px}
+/* ---------- STAGES hero ---------- */
+.stages .st{display:flex;gap:38px;align-items:stretch}
+.card{width:480px;padding:32px 36px 34px;border-radius:26px;background:linear-gradient(160deg,rgba(0,55,69,.97),rgba(0,55,69,.9));box-shadow:0 34px 70px rgba(0,18,24,.5),inset 0 0 0 1px rgba(255,255,255,.09);position:relative;overflow:hidden}
+.card .cn{width:90px;height:90px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:54px;box-shadow:0 0 34px rgba(212,25,32,.6)}
+.card .ct{margin-top:22px;font-weight:800;font-size:60px;letter-spacing:.012em;text-transform:uppercase}
+.card .cs{margin-top:8px;font-weight:600;font-size:28px;letter-spacing:.32em;color:var(--tealL);text-transform:uppercase}
+.card .wm{position:absolute;right:-26px;bottom:-40px;width:170px;height:300px;fill:#fff;opacity:.06;transform:rotate(14deg)}
+.arr{align-self:center;width:54px;height:54px;fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+/* ---------- STAT ---------- */
+.stat .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.stat .disc{position:relative;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(11,75,92,.95),rgba(0,55,69,.97) 70%);box-shadow:0 36px 80px rgba(0,18,24,.55),inset 0 0 0 2px rgba(255,255,255,.1)}
+.stat svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.stat .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:196px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:92px;color:#ff7378;margin-left:4px;margin-top:-40px;font-weight:800}
+.stat .lab{margin-top:-40px;position:relative;background:#fff;color:var(--teal);font-weight:800;font-size:36px;letter-spacing:.04em;text-transform:uppercase;padding:20px 44px;border-radius:50px;box-shadow:0 22px 44px rgba(0,18,24,.5);white-space:nowrap}
+.stat .lab::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);margin-right:18px;vertical-align:middle;margin-top:-4px}
+.clock .cardc{position:relative;padding:54px 90px 40px;border-radius:36px;background:linear-gradient(160deg,rgba(0,55,69,.96),rgba(0,38,48,.96));box-shadow:0 40px 90px rgba(0,18,24,.6),inset 0 0 0 2px rgba(255,255,255,.1);text-align:center;overflow:hidden}
+.clock .dg{font-weight:800;font-size:250px;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(255,255,255,.25)}
+.clock .col{color:var(--red);text-shadow:0 0 36px rgba(212,25,32,.9)}
+.clock .cl{margin-top:14px;font-weight:700;font-size:28px;letter-spacing:.6em;text-transform:uppercase;color:var(--tealL);padding-left:.6em}
+.clock .sec{position:absolute;left:0;bottom:0;height:10px;background:var(--red);box-shadow:0 0 24px rgba(212,25,32,.9)}
+/* ---------- METER ---------- */
+.meter .bars{display:flex;align-items:flex-end;gap:22px}
+.bar3{position:relative;width:250px;border-radius:18px 18px 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;font-weight:800;font-size:40px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 28px 54px rgba(0,18,24,.5);transform-origin:50% 100%;overflow:hidden}
+.bar3.b0{background:linear-gradient(180deg,#9ad3df,#6fb6c7);color:var(--teal)}
+.bar3.b1{background:linear-gradient(180deg,#0f6379,#003745);color:#fff;box-shadow:0 28px 54px rgba(0,18,24,.5),inset 0 0 0 2px rgba(255,255,255,.2)}
+.bar3.b2{background:linear-gradient(180deg,#ee2a32,#c0141b);color:#fff}
+.meter .desc{margin-top:22px;max-width:850px;padding:22px 34px;border-radius:14px;background:#fff;color:var(--teal);font-weight:700;font-size:32px;line-height:1.25;box-shadow:0 22px 44px rgba(0,18,24,.45);border-left:12px solid var(--red)}
+/* ---------- COMPARE ---------- */
+.compare .cp{display:flex;flex-direction:column;gap:22px}
+.cmp{display:flex;align-items:center;gap:26px;padding:20px 54px 20px 20px;border-radius:80px;box-shadow:0 26px 54px rgba(0,18,24,.5);white-space:nowrap}
+.cmp.bad{background:linear-gradient(100deg,#e5222a,#c0141b);color:#fff}
+.cmp.ok{background:linear-gradient(100deg,#0d5468,#003745);color:#fff;box-shadow:0 26px 54px rgba(0,18,24,.5),inset 0 0 0 2px rgba(255,255,255,.18)}
+.cmp .ic{flex:none;width:100px;height:100px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.cmp.bad .ic svg{stroke:var(--red)}.cmp.ok .ic svg{stroke:var(--teal)}
+.cmp .ic svg{width:56px;height:56px;fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.cmp .cl1{font-weight:700;font-size:24px;letter-spacing:.42em;opacity:.85;text-transform:uppercase}
+.cmp .cl2{margin-top:4px;font-weight:800;font-size:50px;letter-spacing:.012em;text-transform:uppercase}
+/* ---------- STATEMENT ---------- */
+.statement .ln{overflow:hidden;margin-top:12px;padding:4px 0}
+.statement .ln span.sl{display:inline-block;font-weight:800;font-size:104px;line-height:1.05;letter-spacing:.01em;text-transform:uppercase;padding:12px 40px 14px;white-space:nowrap;border-radius:6px 22px 22px 6px;will-change:transform}
+.statement .ln.sm span.sl{font-size:56px;padding:10px 32px 12px}
+.statement .sl.w{background:var(--teal);color:#fff;box-shadow:0 26px 54px rgba(0,18,24,.5)}
+.statement .sl.r{background:var(--red);color:#fff;box-shadow:0 26px 54px rgba(60,0,4,.5)}
+.statement .sl.p{background:#fff;color:var(--teal);box-shadow:0 26px 54px rgba(0,18,24,.5)}
+/* ---------- TAGS ---------- */
+.tags .tg{display:flex;flex-wrap:wrap;gap:14px;max-width:1300px}
+.tag{display:flex;align-items:center;gap:14px;height:76px;padding:0 34px 0 22px;border-radius:38px;background:#fff;color:var(--teal);font-weight:800;font-size:34px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;box-shadow:0 18px 36px rgba(0,18,24,.45)}
+.tag i{width:14px;height:14px;border-radius:50%;background:var(--red)}
+/* ---------- END ---------- */
+.end{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#0b4b5c 0%,#003745 55%,#00222c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end .lg{width:760px;height:270px}
+.end .big{margin-top:46px;font-weight:800;font-size:128px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.end .tl{margin-top:26px;font-weight:600;font-size:36px;letter-spacing:.34em;text-transform:uppercase;color:var(--tealL);padding-left:.34em}
+.end .rl{margin:34px auto 0;height:8px;background:var(--red);border-radius:4px;box-shadow:0 0 24px rgba(212,25,32,.8)}
+.end .fo{position:absolute;bottom:70px;left:0;right:0;font-weight:700;font-size:22px;letter-spacing:.5em;color:rgba(255,255,255,.7);text-transform:uppercase}
+
+.mom{position:absolute;inset:0}
+.stage video.bg{background:#05161c}
+.stage .bgh{position:absolute;inset:0;background:#05161c}
+.stage .bgh.chk{background:repeating-conic-gradient(#0b2a33 0% 25%,#06191f 0% 50%) 50%/48px 48px}
+.stage .mounts{position:absolute;inset:0}
+.mbtn small{margin-left:auto;color:#7fa5ae;font-weight:600;font-variant-numeric:tabular-nums}
+.mbtn.on small{color:#fff}
+.ctrl select{background:#06303c;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:6px 8px;font:700 12px Montserrat,sans-serif}
+.cur{font-weight:800;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;min-width:56px;text-align:center}
+.mk{position:relative;flex:1;height:30px;display:flex;align-items:center}
+.mk input{width:100%}
+.mk i{position:absolute;top:2px;width:2px;height:8px;background:rgba(212,25,32,.85);pointer-events:none}
+
+/* ---------- bloques y ajustes aprobados (Línea de Fuego, 25/11/2026) ---------- */
+.side .hint{margin:6px 8px;font-size:11px;line-height:1.55;color:#7fa5ae;font-weight:500}
+.stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.stage .bgh.chk .bg{display:none}
+.al{display:flex;align-items:center;gap:30px;padding:24px 62px 24px 24px;border-radius:84px;background:linear-gradient(105deg,#e11f27 0%,#D41920 60%,#a90f17 100%);box-shadow:0 30px 70px rgba(70,0,5,.55),inset 0 0 0 2px rgba(255,255,255,.18);white-space:nowrap}
+.al .ico{position:relative;flex:none;width:116px;height:116px}
+.al .ico i{position:absolute;inset:0;border-radius:50%;border:6px solid #fff}
+.al .ico b{position:absolute;inset:0;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:76px;line-height:1}
+.al .ak{font-weight:700;font-size:22px;letter-spacing:.4em;text-transform:uppercase;opacity:.92;margin-bottom:4px}
+.al .at{font-weight:800;font-size:68px;line-height:1.05;text-transform:uppercase;letter-spacing:.012em}
+.al.huge{padding:30px 90px 30px 30px;border-radius:110px}.al.huge .ico{width:160px;height:160px}.al.huge .ico b{font-size:108px}.al.huge .at{font-size:132px}
+.steps .kick{justify-content:center}
+.stp{display:flex;gap:30px;align-items:stretch}
+.card.sm{width:400px;padding:24px 30px 24px}.card.sm .cn{width:68px;height:68px;font-size:40px}.card.sm .ct{margin-top:14px;font-size:54px}.card.sm .cs{font-size:21px}
+.split{left:0;right:0;bottom:70px;height:190px}
+.split .cmp{position:absolute;bottom:0;width:860px;white-space:normal;border-radius:100px;min-height:160px}
+.split .cmp.bad{left:60px}.split .cmp.ok{left:1000px}
+.split .cmp .cl2{font-size:42px;line-height:1.1}
+.item.tags .tg{max-width:1500px}
+.item.end{position:absolute;inset:0}
+.end .big{font-size:108px;line-height:1.08}
+.cell{position:relative;width:640px;height:384px;background:#021a21}.cell .cap{position:absolute;left:8px;bottom:3px;font:700 12px Montserrat,sans-serif;color:#9bd}
+/* líneas superiores más grandes (pedido del 25/11) */
+.kick{font-weight:800;font-size:46px;letter-spacing:.14em;gap:20px;margin-bottom:18px;text-shadow:0 2px 6px rgba(0,20,28,.9),0 0 26px rgba(0,20,28,.85)}
+.kick::before{width:62px;height:11px;border-radius:6px;flex:none}
+.al .ak{font-weight:800;font-size:45px;letter-spacing:.1em;opacity:1;margin-bottom:6px;line-height:1.1}
+.al .ico{width:136px;height:136px}.al .ico b{font-size:88px}
+.al.huge .ico{width:160px;height:160px}.al.huge .ico b{font-size:108px}
+.badge .bk{font-weight:800;font-size:34px;letter-spacing:.12em}
+.cmp .cl1{font-weight:800;font-size:40px;letter-spacing:.2em;opacity:1;line-height:1.1}
+.statement .ln.sm span.sl{font-size:74px;padding:12px 34px 14px}
+.item.right .kick{justify-content:flex-end}
+.item.right .rows{align-items:flex-end}
+.item.right.key{text-align:right}.item.right.key .panel{text-align:left}
+.item.right.statement{text-align:right}
+.end .tl{font-size:46px;letter-spacing:.24em;padding-left:.24em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="drop" viewBox="150 213 42 74"><path d="M184.458 243.991 C180.468 238.242 162.475 215.114 162.475 215.114 C162.475 215.114 159.934 218.379 156.546 222.765 C153.012 228.47 152.269 236.155 161.377 252.008 C165 258.315 165.257 264.408 163.796 269.603 C163.514 270.606 163.162 271.568 162.765 272.498 C160.578 277.61 156.821 281.57 153.41 283.557 C153.472 283.576 153.532 283.595 153.595 283.614 C156.352 284.44 159.332 284.885 162.475 284.885 C177.956 284.885 189.538 274.268 189.538 258.787 C189.538 254.156 187.986 249.073 184.458 243.991"/></symbol>
+<symbol id="logo" viewBox="130 208 242 86"><path fill="#003745" d="M162.764 272.498 C164.651 262.327 148.537 249.207 147.542 234.515 L147.494 234.563 C144.397 238.637 141.687 242.26 140.411 244.108 C136.927 249.151 135.412 254.192 135.412 258.787 C135.412 271.054 142.688 280.261 153.409 283.557 C156.82 281.57 160.578 277.61 162.764 272.498"/><path fill="#d41920" d="M184.458 243.991 C180.468 238.242 162.475 215.114 162.475 215.114 C162.475 215.114 159.934 218.379 156.546 222.765 C153.012 228.47 152.269 236.155 161.377 252.008 C165 258.315 165.257 264.408 163.796 269.603 C163.514 270.606 163.162 271.568 162.765 272.498 C160.578 277.61 156.821 281.57 153.41 283.557 C153.472 283.576 153.532 283.595 153.595 283.614 C156.352 284.44 159.332 284.885 162.475 284.885 C177.956 284.885 189.538 274.268 189.538 258.787 C189.538 254.156 187.986 249.073 184.458 243.991"/><path fill="#003745" d="M274.978 251.069 L286.973 251.069 C286.818 250.577 286.617 250.052 286.371 249.496 C286.125 248.94 285.815 248.43 285.444 247.968 C285.074 247.504 284.633 247.127 284.124 246.834 C283.614 246.539 283.021 246.391 282.34 246.391 L274.978 246.391 L274.978 237.5 L288.548 237.5 L288.548 232.73 L268.355 232.73 L268.355 266.402 L289.29 266.402 L289.29 261.63 L274.978 261.63 Z"/><path fill="#003745" d="M256.307 264.721 C256.049 264.14 255.725 263.606 255.337 263.118 C254.948 262.635 254.488 262.237 253.952 261.93 C253.419 261.624 252.798 261.469 252.084 261.469 L244.735 261.469 L244.735 232.73 L238.065 232.73 L238.065 266.401 L256.87 266.401 L256.834 266.371 L256.938 266.371 C256.777 265.854 256.567 265.306 256.307 264.721"/><path fill="#003745" d="M309.89 232.73 L297.803 266.401 L304.657 266.401 L312.994 241.345 L313.364 239.631 L313.781 241.438 L317.717 253.434 L318.273 254.358 L317.578 254.266 L314.059 254.266 C313.381 254.266 312.793 254.421 312.299 254.73 C311.806 255.039 311.373 255.426 311.001 255.888 C310.632 256.352 310.316 256.869 310.053 257.439 C309.789 258.012 309.582 258.544 309.428 259.038 L319.477 259.038 L321.932 266.401 L328.462 266.401 L316.375 232.73 Z"/><path fill="#003745" d="M362.989 262.024 C362.603 260.589 362.217 259.229 361.832 257.948 C361.446 256.667 360.988 255.479 360.465 254.384 C359.939 253.286 359.213 252.337 358.289 251.533 C358.164 251.443 357.994 251.348 357.778 251.257 C357.563 251.163 357.392 251.086 357.27 251.026 L358.566 250.517 C359.955 249.681 361.067 248.586 361.902 247.229 C362.735 245.867 363.151 244.263 363.151 242.41 C363.151 240.775 362.803 239.314 362.108 238.035 C361.415 236.753 360.465 235.673 359.261 234.792 C358.057 233.913 356.65 233.242 355.046 232.776 C353.44 232.314 351.728 232.081 349.906 232.081 C349.072 232.081 348.283 232.099 347.543 232.129 C346.803 232.159 346.038 232.214 345.251 232.289 C344.462 232.368 343.59 232.476 342.633 232.616 C341.676 232.753 340.579 232.932 339.345 233.147 L339.345 266.402 L346.015 266.402 L346.015 237.132 C346.415 237.099 346.77 237.061 347.08 237.015 C347.389 236.967 347.681 236.938 347.959 236.923 C348.238 236.908 348.524 236.892 348.817 236.874 C349.109 236.861 349.473 236.852 349.906 236.852 C350.801 236.852 351.642 236.991 352.431 237.269 C353.217 237.548 353.895 237.934 354.467 238.428 C355.038 238.921 355.493 239.509 355.833 240.185 C356.173 240.867 356.343 241.608 356.343 242.41 C356.343 243.153 356.219 243.845 355.973 244.494 C355.726 245.144 355.394 245.707 354.978 246.186 C354.581 246.64 354.121 247.003 353.601 247.288 L353.238 247.406 C353.238 247.406 351.055 247.849 350.545 248.14 C350.037 248.434 349.598 248.811 349.225 249.275 C348.856 249.739 348.545 250.249 348.3 250.805 C348.054 251.36 347.853 251.887 347.698 252.379 L351.599 252.379 C351.837 252.487 352.032 252.559 352.082 252.554 C352.947 253.233 353.626 254.112 354.119 255.191 C354.613 256.273 355.046 257.447 355.417 258.712 C355.788 259.981 356.135 261.283 356.46 262.626 C356.782 263.973 357.223 265.228 357.778 266.402 L364.588 266.402 C363.907 264.919 363.374 263.461 362.989 262.024"/><path fill="#003745" d="M211.705 240.908 C212.6 239.735 213.728 238.785 215.086 238.06 C216.445 237.336 218.051 236.972 219.903 236.972 C220.953 236.972 221.955 237.049 222.914 237.202 C223.871 237.359 225.028 237.636 226.386 238.037 L228.055 233.775 C226.572 233.219 225.167 232.82 223.84 232.571 C222.511 232.325 221.2 232.201 219.903 232.201 C217.125 232.201 214.624 232.656 212.4 233.567 C210.178 234.477 208.293 235.721 206.749 237.296 C205.204 238.869 204.025 240.718 203.206 242.83 C202.389 244.946 201.98 247.208 201.98 249.614 C201.98 252.055 202.373 254.332 203.161 256.446 C203.948 258.563 205.105 260.405 206.634 261.98 C208.162 263.555 210.039 264.79 212.261 265.686 C214.484 266.582 217.031 267.031 219.903 267.031 C221.2 267.031 222.535 266.852 223.909 266.497 C225.282 266.143 226.666 265.609 228.055 264.9 L226.341 260.686 C224.118 261.735 221.972 262.259 219.903 262.259 C218.051 262.259 216.445 261.905 215.086 261.194 C213.728 260.484 212.6 259.536 211.705 258.346 C210.81 257.158 210.139 255.807 209.69 254.293 C209.243 252.78 209.02 251.219 209.02 249.614 C209.02 248.009 209.243 246.452 209.69 244.937 C210.139 243.424 210.81 242.081 211.705 240.908"/><path fill="#003745" d="M214.292 275.047 C214.292 275.669 214.171 276.224 213.929 276.715 C213.687 277.206 213.363 277.628 212.96 277.982 C212.556 278.335 212.097 278.618 211.581 278.829 C211.065 279.041 210.528 279.171 209.969 279.22 C209.683 279.246 209.386 279.249 209.075 279.229 C208.764 279.211 208.435 279.152 208.087 279.053 C208.161 278.879 208.245 278.696 208.339 278.503 C208.432 278.311 208.543 278.134 208.674 277.972 C208.804 277.811 208.953 277.674 209.121 277.562 C209.289 277.451 209.478 277.383 209.69 277.358 C209.95 277.332 210.193 277.254 210.416 277.124 C210.64 276.995 210.836 276.827 211.004 276.621 C211.171 276.416 211.305 276.178 211.404 275.904 C211.503 275.631 211.553 275.345 211.553 275.047 C211.553 274.723 211.49 274.422 211.367 274.142 C211.242 273.863 211.065 273.618 210.836 273.407 C210.606 273.196 210.332 273.028 210.015 272.904 C209.699 272.78 209.348 272.718 208.963 272.718 C208.789 272.718 208.643 272.72 208.526 272.727 C208.407 272.734 208.293 272.739 208.18 272.745 C208.069 272.753 207.95 272.764 207.827 272.783 C207.702 272.802 207.559 272.817 207.397 272.83 L207.397 284.606 L204.714 284.606 L204.714 271.227 C205.212 271.14 205.652 271.069 206.037 271.013 C206.422 270.957 206.773 270.913 207.09 270.882 C207.407 270.851 207.714 270.83 208.012 270.817 C208.311 270.805 208.627 270.799 208.963 270.799 C209.72 270.799 210.423 270.898 211.069 271.096 C211.714 271.296 212.277 271.577 212.755 271.944 C213.233 272.311 213.609 272.754 213.882 273.277 C214.156 273.798 214.292 274.388 214.292 275.047"/><path fill="#003745" d="M226.218 278.438 C226.28 278.239 226.361 278.028 226.46 277.804 C226.559 277.581 226.684 277.376 226.833 277.19 C226.982 277.004 227.159 276.851 227.364 276.733 C227.569 276.615 227.808 276.556 228.081 276.556 L230.336 276.556 L230.336 278.438 Z M222.846 271.059 L230.97 271.059 L230.97 272.979 L225.51 272.979 L225.51 282.686 L231.268 282.686 L231.268 284.606 L222.846 284.606 Z"/><path fill="#003745" d="M238.498 272.978 L238.498 271.059 L248.225 271.059 L248.225 272.978 L244.684 272.978 L244.684 284.605 L242.038 284.605 L242.038 272.978 Z"/><path fill="#003745" d="M265.628 274.953 C265.628 275.698 265.46 276.345 265.124 276.891 C264.79 277.437 264.342 277.878 263.783 278.214 L263.262 278.419 C263.311 278.444 263.38 278.474 263.467 278.512 C263.553 278.549 263.622 278.587 263.671 278.623 C264.044 278.946 264.336 279.329 264.547 279.77 C264.758 280.211 264.941 280.689 265.097 281.205 C265.252 281.72 265.407 282.267 265.563 282.844 C265.717 283.421 265.932 284.008 266.205 284.605 L263.467 284.605 C263.243 284.133 263.066 283.627 262.935 283.086 C262.805 282.546 262.665 282.022 262.516 281.512 C262.367 281.002 262.193 280.53 261.994 280.096 C261.795 279.661 261.522 279.307 261.175 279.033 C260.914 279.059 260.637 279.062 260.345 279.043 C260.054 279.025 259.746 278.966 259.423 278.867 C259.497 278.692 259.581 278.509 259.675 278.316 C259.768 278.124 259.879 277.944 260.01 277.776 C260.14 277.608 260.289 277.469 260.457 277.357 C260.625 277.244 260.814 277.177 261.026 277.152 C261.286 277.127 261.528 277.056 261.752 276.937 C261.976 276.819 262.172 276.664 262.34 276.471 C262.506 276.279 262.64 276.053 262.739 275.791 C262.839 275.53 262.888 275.251 262.888 274.953 C262.888 274.631 262.821 274.333 262.684 274.059 C262.547 273.786 262.364 273.55 262.134 273.349 C261.904 273.151 261.631 272.997 261.314 272.884 C260.998 272.772 260.659 272.717 260.299 272.717 C260.124 272.717 259.979 272.72 259.861 272.726 C259.742 272.733 259.628 272.738 259.516 272.744 C259.405 272.752 259.286 272.764 259.162 272.782 C259.038 272.801 258.895 272.816 258.733 272.83 L258.733 284.605 L256.05 284.605 L256.05 271.226 C256.547 271.139 256.988 271.068 257.373 271.012 C257.758 270.956 258.109 270.912 258.426 270.881 C258.743 270.851 259.05 270.829 259.348 270.816 C259.646 270.804 259.963 270.798 260.299 270.798 C261.032 270.798 261.721 270.891 262.367 271.077 C263.013 271.263 263.579 271.533 264.062 271.888 C264.547 272.242 264.929 272.676 265.208 273.192 C265.488 273.708 265.628 274.295 265.628 274.953"/><path fill="#003745" d="M280.945 272.698 C280.299 272.698 279.734 272.835 279.249 273.109 C278.766 273.382 278.358 273.755 278.029 274.227 C277.7 274.699 277.452 275.246 277.284 275.867 C277.116 276.487 277.032 277.139 277.032 277.823 C277.032 278.469 277.116 279.099 277.284 279.714 C277.452 280.329 277.7 280.876 278.029 281.354 C278.358 281.832 278.766 282.217 279.249 282.509 C279.734 282.802 280.299 282.947 280.945 282.947 C281.454 282.947 281.945 282.833 282.417 282.602 C282.89 282.373 283.305 282.04 283.666 281.606 C284.026 281.171 284.315 280.636 284.532 280.003 C284.749 279.37 284.859 278.642 284.859 277.823 C284.859 277.09 284.768 276.409 284.588 275.783 C284.408 275.155 284.151 274.615 283.815 274.161 C283.479 273.709 283.07 273.35 282.585 273.09 C282.1 272.83 281.554 272.698 280.945 272.698 M280.945 284.867 C279.864 284.867 278.908 284.686 278.075 284.326 C277.243 283.965 276.538 283.472 275.961 282.845 C275.383 282.217 274.945 281.476 274.647 280.617 C274.349 279.761 274.2 278.829 274.2 277.823 C274.2 276.854 274.352 275.94 274.657 275.083 C274.96 274.227 275.402 273.478 275.98 272.839 C276.557 272.198 277.263 271.696 278.094 271.329 C278.927 270.963 279.876 270.78 280.945 270.78 C282.162 270.78 283.197 270.991 284.048 271.413 C284.898 271.835 285.594 272.384 286.135 273.061 C286.675 273.739 287.066 274.497 287.309 275.335 C287.551 276.174 287.672 277.004 287.672 277.823 C287.672 278.742 287.523 279.624 287.225 280.468 C286.927 281.314 286.495 282.062 285.93 282.715 C285.364 283.367 284.662 283.888 283.824 284.279 C282.986 284.67 282.026 284.867 280.945 284.867"/><path fill="#003745" d="M295.777 271.059 L298.46 271.059 L298.46 282.686 L303.342 282.686 L303.342 284.605 L295.777 284.605 Z"/><path fill="#003745" d="M315.211 278.438 C315.273 278.239 315.355 278.028 315.453 277.804 C315.552 277.581 315.677 277.376 315.826 277.19 C315.975 277.004 316.152 276.851 316.357 276.733 C316.562 276.615 316.801 276.556 317.074 276.556 L319.329 276.556 L319.329 278.438 Z M311.839 271.059 L319.963 271.059 L319.963 272.979 L314.503 272.979 L314.503 282.686 L320.261 282.686 L320.261 284.606 L311.839 284.606 Z"/><path fill="#003745" d="M334.367 284.867 C333.534 284.867 332.782 284.748 332.112 284.512 C331.441 284.276 330.873 283.929 330.407 283.469 C329.941 283.009 329.581 282.441 329.326 281.764 C329.072 281.087 328.944 280.308 328.944 279.426 L328.944 271.059 L331.553 271.059 L331.553 279.704 C331.553 280.214 331.624 280.668 331.768 281.065 C331.911 281.462 332.107 281.802 332.357 282.081 C332.606 282.36 332.902 282.575 333.245 282.724 C333.588 282.873 333.959 282.947 334.357 282.947 C334.756 282.947 335.127 282.873 335.47 282.724 C335.812 282.575 336.109 282.36 336.358 282.081 C336.607 281.802 336.804 281.462 336.946 281.065 C337.089 280.668 337.162 280.214 337.162 279.704 L337.162 271.059 L339.771 271.059 L339.771 279.426 C339.771 280.246 339.646 280.991 339.398 281.661 C339.149 282.332 338.792 282.907 338.327 283.385 C337.861 283.863 337.292 284.23 336.622 284.484 C335.95 284.739 335.199 284.867 334.367 284.867"/><path fill="#003745" d="M349.776 271.059 L353.15 271.059 L356.112 281.512 L356.243 282.183 L356.392 281.512 L359.336 271.059 L362.727 271.059 L363.994 284.605 L361.553 284.605 L360.826 274.394 L360.77 273.5 L360.547 274.394 L357.603 284.42 L354.863 284.42 L351.882 274.376 L351.659 273.5 L351.603 274.376 L350.913 284.605 L348.472 284.605 Z"/></symbol>
+<symbol id="logow" viewBox="130 208 242 86"><path fill="#ffffff" d="M162.764 272.498 C164.651 262.327 148.537 249.207 147.542 234.515 L147.494 234.563 C144.397 238.637 141.687 242.26 140.411 244.108 C136.927 249.151 135.412 254.192 135.412 258.787 C135.412 271.054 142.688 280.261 153.409 283.557 C156.82 281.57 160.578 277.61 162.764 272.498"/><path fill="#d41920" d="M184.458 243.991 C180.468 238.242 162.475 215.114 162.475 215.114 C162.475 215.114 159.934 218.379 156.546 222.765 C153.012 228.47 152.269 236.155 161.377 252.008 C165 258.315 165.257 264.408 163.796 269.603 C163.514 270.606 163.162 271.568 162.765 272.498 C160.578 277.61 156.821 281.57 153.41 283.557 C153.472 283.576 153.532 283.595 153.595 283.614 C156.352 284.44 159.332 284.885 162.475 284.885 C177.956 284.885 189.538 274.268 189.538 258.787 C189.538 254.156 187.986 249.073 184.458 243.991"/><path fill="#ffffff" d="M274.978 251.069 L286.973 251.069 C286.818 250.577 286.617 250.052 286.371 249.496 C286.125 248.94 285.815 248.43 285.444 247.968 C285.074 247.504 284.633 247.127 284.124 246.834 C283.614 246.539 283.021 246.391 282.34 246.391 L274.978 246.391 L274.978 237.5 L288.548 237.5 L288.548 232.73 L268.355 232.73 L268.355 266.402 L289.29 266.402 L289.29 261.63 L274.978 261.63 Z"/><path fill="#ffffff" d="M256.307 264.721 C256.049 264.14 255.725 263.606 255.337 263.118 C254.948 262.635 254.488 262.237 253.952 261.93 C253.419 261.624 252.798 261.469 252.084 261.469 L244.735 261.469 L244.735 232.73 L238.065 232.73 L238.065 266.401 L256.87 266.401 L256.834 266.371 L256.938 266.371 C256.777 265.854 256.567 265.306 256.307 264.721"/><path fill="#ffffff" d="M309.89 232.73 L297.803 266.401 L304.657 266.401 L312.994 241.345 L313.364 239.631 L313.781 241.438 L317.717 253.434 L318.273 254.358 L317.578 254.266 L314.059 254.266 C313.381 254.266 312.793 254.421 312.299 254.73 C311.806 255.039 311.373 255.426 311.001 255.888 C310.632 256.352 310.316 256.869 310.053 257.439 C309.789 258.012 309.582 258.544 309.428 259.038 L319.477 259.038 L321.932 266.401 L328.462 266.401 L316.375 232.73 Z"/><path fill="#ffffff" d="M362.989 262.024 C362.603 260.589 362.217 259.229 361.832 257.948 C361.446 256.667 360.988 255.479 360.465 254.384 C359.939 253.286 359.213 252.337 358.289 251.533 C358.164 251.443 357.994 251.348 357.778 251.257 C357.563 251.163 357.392 251.086 357.27 251.026 L358.566 250.517 C359.955 249.681 361.067 248.586 361.902 247.229 C362.735 245.867 363.151 244.263 363.151 242.41 C363.151 240.775 362.803 239.314 362.108 238.035 C361.415 236.753 360.465 235.673 359.261 234.792 C358.057 233.913 356.65 233.242 355.046 232.776 C353.44 232.314 351.728 232.081 349.906 232.081 C349.072 232.081 348.283 232.099 347.543 232.129 C346.803 232.159 346.038 232.214 345.251 232.289 C344.462 232.368 343.59 232.476 342.633 232.616 C341.676 232.753 340.579 232.932 339.345 233.147 L339.345 266.402 L346.015 266.402 L346.015 237.132 C346.415 237.099 346.77 237.061 347.08 237.015 C347.389 236.967 347.681 236.938 347.959 236.923 C348.238 236.908 348.524 236.892 348.817 236.874 C349.109 236.861 349.473 236.852 349.906 236.852 C350.801 236.852 351.642 236.991 352.431 237.269 C353.217 237.548 353.895 237.934 354.467 238.428 C355.038 238.921 355.493 239.509 355.833 240.185 C356.173 240.867 356.343 241.608 356.343 242.41 C356.343 243.153 356.219 243.845 355.973 244.494 C355.726 245.144 355.394 245.707 354.978 246.186 C354.581 246.64 354.121 247.003 353.601 247.288 L353.238 247.406 C353.238 247.406 351.055 247.849 350.545 248.14 C350.037 248.434 349.598 248.811 349.225 249.275 C348.856 249.739 348.545 250.249 348.3 250.805 C348.054 251.36 347.853 251.887 347.698 252.379 L351.599 252.379 C351.837 252.487 352.032 252.559 352.082 252.554 C352.947 253.233 353.626 254.112 354.119 255.191 C354.613 256.273 355.046 257.447 355.417 258.712 C355.788 259.981 356.135 261.283 356.46 262.626 C356.782 263.973 357.223 265.228 357.778 266.402 L364.588 266.402 C363.907 264.919 363.374 263.461 362.989 262.024"/><path fill="#ffffff" d="M211.705 240.908 C212.6 239.735 213.728 238.785 215.086 238.06 C216.445 237.336 218.051 236.972 219.903 236.972 C220.953 236.972 221.955 237.049 222.914 237.202 C223.871 237.359 225.028 237.636 226.386 238.037 L228.055 233.775 C226.572 233.219 225.167 232.82 223.84 232.571 C222.511 232.325 221.2 232.201 219.903 232.201 C217.125 232.201 214.624 232.656 212.4 233.567 C210.178 234.477 208.293 235.721 206.749 237.296 C205.204 238.869 204.025 240.718 203.206 242.83 C202.389 244.946 201.98 247.208 201.98 249.614 C201.98 252.055 202.373 254.332 203.161 256.446 C203.948 258.563 205.105 260.405 206.634 261.98 C208.162 263.555 210.039 264.79 212.261 265.686 C214.484 266.582 217.031 267.031 219.903 267.031 C221.2 267.031 222.535 266.852 223.909 266.497 C225.282 266.143 226.666 265.609 228.055 264.9 L226.341 260.686 C224.118 261.735 221.972 262.259 219.903 262.259 C218.051 262.259 216.445 261.905 215.086 261.194 C213.728 260.484 212.6 259.536 211.705 258.346 C210.81 257.158 210.139 255.807 209.69 254.293 C209.243 252.78 209.02 251.219 209.02 249.614 C209.02 248.009 209.243 246.452 209.69 244.937 C210.139 243.424 210.81 242.081 211.705 240.908"/><path fill="#ffffff" d="M214.292 275.047 C214.292 275.669 214.171 276.224 213.929 276.715 C213.687 277.206 213.363 277.628 212.96 277.982 C212.556 278.335 212.097 278.618 211.581 278.829 C211.065 279.041 210.528 279.171 209.969 279.22 C209.683 279.246 209.386 279.249 209.075 279.229 C208.764 279.211 208.435 279.152 208.087 279.053 C208.161 278.879 208.245 278.696 208.339 278.503 C208.432 278.311 208.543 278.134 208.674 277.972 C208.804 277.811 208.953 277.674 209.121 277.562 C209.289 277.451 209.478 277.383 209.69 277.358 C209.95 277.332 210.193 277.254 210.416 277.124 C210.64 276.995 210.836 276.827 211.004 276.621 C211.171 276.416 211.305 276.178 211.404 275.904 C211.503 275.631 211.553 275.345 211.553 275.047 C211.553 274.723 211.49 274.422 211.367 274.142 C211.242 273.863 211.065 273.618 210.836 273.407 C210.606 273.196 210.332 273.028 210.015 272.904 C209.699 272.78 209.348 272.718 208.963 272.718 C208.789 272.718 208.643 272.72 208.526 272.727 C208.407 272.734 208.293 272.739 208.18 272.745 C208.069 272.753 207.95 272.764 207.827 272.783 C207.702 272.802 207.559 272.817 207.397 272.83 L207.397 284.606 L204.714 284.606 L204.714 271.227 C205.212 271.14 205.652 271.069 206.037 271.013 C206.422 270.957 206.773 270.913 207.09 270.882 C207.407 270.851 207.714 270.83 208.012 270.817 C208.311 270.805 208.627 270.799 208.963 270.799 C209.72 270.799 210.423 270.898 211.069 271.096 C211.714 271.296 212.277 271.577 212.755 271.944 C213.233 272.311 213.609 272.754 213.882 273.277 C214.156 273.798 214.292 274.388 214.292 275.047"/><path fill="#ffffff" d="M226.218 278.438 C226.28 278.239 226.361 278.028 226.46 277.804 C226.559 277.581 226.684 277.376 226.833 277.19 C226.982 277.004 227.159 276.851 227.364 276.733 C227.569 276.615 227.808 276.556 228.081 276.556 L230.336 276.556 L230.336 278.438 Z M222.846 271.059 L230.97 271.059 L230.97 272.979 L225.51 272.979 L225.51 282.686 L231.268 282.686 L231.268 284.606 L222.846 284.606 Z"/><path fill="#ffffff" d="M238.498 272.978 L238.498 271.059 L248.225 271.059 L248.225 272.978 L244.684 272.978 L244.684 284.605 L242.038 284.605 L242.038 272.978 Z"/><path fill="#ffffff" d="M265.628 274.953 C265.628 275.698 265.46 276.345 265.124 276.891 C264.79 277.437 264.342 277.878 263.783 278.214 L263.262 278.419 C263.311 278.444 263.38 278.474 263.467 278.512 C263.553 278.549 263.622 278.587 263.671 278.623 C264.044 278.946 264.336 279.329 264.547 279.77 C264.758 280.211 264.941 280.689 265.097 281.205 C265.252 281.72 265.407 282.267 265.563 282.844 C265.717 283.421 265.932 284.008 266.205 284.605 L263.467 284.605 C263.243 284.133 263.066 283.627 262.935 283.086 C262.805 282.546 262.665 282.022 262.516 281.512 C262.367 281.002 262.193 280.53 261.994 280.096 C261.795 279.661 261.522 279.307 261.175 279.033 C260.914 279.059 260.637 279.062 260.345 279.043 C260.054 279.025 259.746 278.966 259.423 278.867 C259.497 278.692 259.581 278.509 259.675 278.316 C259.768 278.124 259.879 277.944 260.01 277.776 C260.14 277.608 260.289 277.469 260.457 277.357 C260.625 277.244 260.814 277.177 261.026 277.152 C261.286 277.127 261.528 277.056 261.752 276.937 C261.976 276.819 262.172 276.664 262.34 276.471 C262.506 276.279 262.64 276.053 262.739 275.791 C262.839 275.53 262.888 275.251 262.888 274.953 C262.888 274.631 262.821 274.333 262.684 274.059 C262.547 273.786 262.364 273.55 262.134 273.349 C261.904 273.151 261.631 272.997 261.314 272.884 C260.998 272.772 260.659 272.717 260.299 272.717 C260.124 272.717 259.979 272.72 259.861 272.726 C259.742 272.733 259.628 272.738 259.516 272.744 C259.405 272.752 259.286 272.764 259.162 272.782 C259.038 272.801 258.895 272.816 258.733 272.83 L258.733 284.605 L256.05 284.605 L256.05 271.226 C256.547 271.139 256.988 271.068 257.373 271.012 C257.758 270.956 258.109 270.912 258.426 270.881 C258.743 270.851 259.05 270.829 259.348 270.816 C259.646 270.804 259.963 270.798 260.299 270.798 C261.032 270.798 261.721 270.891 262.367 271.077 C263.013 271.263 263.579 271.533 264.062 271.888 C264.547 272.242 264.929 272.676 265.208 273.192 C265.488 273.708 265.628 274.295 265.628 274.953"/><path fill="#ffffff" d="M280.945 272.698 C280.299 272.698 279.734 272.835 279.249 273.109 C278.766 273.382 278.358 273.755 278.029 274.227 C277.7 274.699 277.452 275.246 277.284 275.867 C277.116 276.487 277.032 277.139 277.032 277.823 C277.032 278.469 277.116 279.099 277.284 279.714 C277.452 280.329 277.7 280.876 278.029 281.354 C278.358 281.832 278.766 282.217 279.249 282.509 C279.734 282.802 280.299 282.947 280.945 282.947 C281.454 282.947 281.945 282.833 282.417 282.602 C282.89 282.373 283.305 282.04 283.666 281.606 C284.026 281.171 284.315 280.636 284.532 280.003 C284.749 279.37 284.859 278.642 284.859 277.823 C284.859 277.09 284.768 276.409 284.588 275.783 C284.408 275.155 284.151 274.615 283.815 274.161 C283.479 273.709 283.07 273.35 282.585 273.09 C282.1 272.83 281.554 272.698 280.945 272.698 M280.945 284.867 C279.864 284.867 278.908 284.686 278.075 284.326 C277.243 283.965 276.538 283.472 275.961 282.845 C275.383 282.217 274.945 281.476 274.647 280.617 C274.349 279.761 274.2 278.829 274.2 277.823 C274.2 276.854 274.352 275.94 274.657 275.083 C274.96 274.227 275.402 273.478 275.98 272.839 C276.557 272.198 277.263 271.696 278.094 271.329 C278.927 270.963 279.876 270.78 280.945 270.78 C282.162 270.78 283.197 270.991 284.048 271.413 C284.898 271.835 285.594 272.384 286.135 273.061 C286.675 273.739 287.066 274.497 287.309 275.335 C287.551 276.174 287.672 277.004 287.672 277.823 C287.672 278.742 287.523 279.624 287.225 280.468 C286.927 281.314 286.495 282.062 285.93 282.715 C285.364 283.367 284.662 283.888 283.824 284.279 C282.986 284.67 282.026 284.867 280.945 284.867"/><path fill="#ffffff" d="M295.777 271.059 L298.46 271.059 L298.46 282.686 L303.342 282.686 L303.342 284.605 L295.777 284.605 Z"/><path fill="#ffffff" d="M315.211 278.438 C315.273 278.239 315.355 278.028 315.453 277.804 C315.552 277.581 315.677 277.376 315.826 277.19 C315.975 277.004 316.152 276.851 316.357 276.733 C316.562 276.615 316.801 276.556 317.074 276.556 L319.329 276.556 L319.329 278.438 Z M311.839 271.059 L319.963 271.059 L319.963 272.979 L314.503 272.979 L314.503 282.686 L320.261 282.686 L320.261 284.606 L311.839 284.606 Z"/><path fill="#ffffff" d="M334.367 284.867 C333.534 284.867 332.782 284.748 332.112 284.512 C331.441 284.276 330.873 283.929 330.407 283.469 C329.941 283.009 329.581 282.441 329.326 281.764 C329.072 281.087 328.944 280.308 328.944 279.426 L328.944 271.059 L331.553 271.059 L331.553 279.704 C331.553 280.214 331.624 280.668 331.768 281.065 C331.911 281.462 332.107 281.802 332.357 282.081 C332.606 282.36 332.902 282.575 333.245 282.724 C333.588 282.873 333.959 282.947 334.357 282.947 C334.756 282.947 335.127 282.873 335.47 282.724 C335.812 282.575 336.109 282.36 336.358 282.081 C336.607 281.802 336.804 281.462 336.946 281.065 C337.089 280.668 337.162 280.214 337.162 279.704 L337.162 271.059 L339.771 271.059 L339.771 279.426 C339.771 280.246 339.646 280.991 339.398 281.661 C339.149 282.332 338.792 282.907 338.327 283.385 C337.861 283.863 337.292 284.23 336.622 284.484 C335.95 284.739 335.199 284.867 334.367 284.867"/><path fill="#ffffff" d="M349.776 271.059 L353.15 271.059 L356.112 281.512 L356.243 282.183 L356.392 281.512 L359.336 271.059 L362.727 271.059 L363.994 284.605 L361.553 284.605 L360.826 274.394 L360.77 273.5 L360.547 274.394 L357.603 284.42 L354.863 284.42 L351.882 274.376 L351.659 273.5 L351.603 274.376 L350.913 284.605 L348.472 284.605 Z"/></symbol>
+</defs></svg>
+<div id="root"></div>
+<script>
+const SHOTS=[{"n":1,"sec":4,"text":"Tomás espera del otro lado del cruce.","audio":""},{"n":2,"sec":4,"text":"Desde el asiento, Fernanda ve las cajas.","audio":""},{"n":3,"sec":4,"text":"Pero a Tomás ya no lo ve.","audio":""},{"n":4,"sec":4,"text":"¿Cómo sabés que el camino está libre?","audio":""},{"n":5,"sec":4,"text":"La respuesta empieza antes de subir al equipo.","audio":""},{"n":6,"sec":4,"text":"Para conducir, necesitás autorización de tu empleador.","audio":""},{"n":7,"sec":3,"text":"La experiencia sola no te habilita.","audio":""},{"n":8,"sec":4,"text":"La capacitación combina teoría, práctica y evaluación final.","audio":""},{"n":9,"sec":4,"text":"Al empezar el turno, usá el RO-43.","audio":""},{"n":10,"sec":4,"text":"Recorré el equipo antes de completar el control.","audio":""},{"n":11,"sec":4,"text":"Una rueda dañada merece atención antes de arrancar.","audio":""},{"n":12,"sec":3,"text":"Revisá la fijación de las horquillas.","audio":""},{"n":13,"sec":4,"text":"Si encontrás una pérdida, detené la puesta en marcha.","audio":""},{"n":14,"sec":4,"text":"Avisá para que se evalúe la falla.","audio":""},{"n":15,"sec":4,"text":"En el equipo apto, ajustá el asiento.","audio":""},{"n":16,"sec":4,"text":"El cinturón te acompaña durante toda la maniobra.","audio":""},{"n":17,"sec":4,"text":"Comprobá que puedas ver por ambos espejos.","audio":""},{"n":18,"sec":4,"text":"El aviso de retroceso tiene luz y sonido.","audio":""},{"n":19,"sec":3,"text":"¿Puede este equipo mover ese pallet?","audio":""},{"n":20,"sec":4,"text":"Buscá el peso en los datos de la carga.","audio":""},{"n":21,"sec":5,"text":"Consultá la tabla para la configuración que vas a usar.","audio":""},{"n":22,"sec":4,"text":"Si falta el dato, la carga espera.","audio":""},{"n":23,"sec":4,"text":"Volvemos al cruce. ¿Dónde está Tomás ahora?","audio":""},{"n":24,"sec":4,"text":"Desde la cabina, el frente sigue tapado.","audio":""},{"n":25,"sec":4,"text":"Antes de retroceder, comprobá el recorrido detrás tuyo.","audio":""},{"n":26,"sec":4,"text":"Esperá hasta que la zona de maniobra quede libre.","audio":""},{"n":27,"sec":4,"text":"Si la carga tapa el frente, circulá en reversa.","audio":""},{"n":28,"sec":4,"text":"Mantené manos y pies dentro del equipo.","audio":""},{"n":29,"sec":4,"text":"Nadie puede pasar por debajo de una carga.","audio":""},{"n":30,"sec":4,"text":"En una rampa, seguí derecho y evitá girar.","audio":""},{"n":31,"sec":4,"text":"¿Y si alguien te pide que lo acerques?","audio":""},{"n":32,"sec":4,"text":"El autoelevador no lleva pasajeros en ninguna parte.","audio":""},{"n":33,"sec":3,"text":"El celular queda guardado mientras conducís.","audio":""},{"n":34,"sec":4,"text":"Antes de retirarte, dejá la carga apoyada.","audio":""},{"n":35,"sec":4,"text":"Al estacionar, bajá las horquillas hasta el piso.","audio":""},{"n":36,"sec":4,"text":"Aplicá el freno de estacionamiento antes de bajar.","audio":""},{"n":37,"sec":4,"text":"Tomás llega al módulo. Fernanda también termina su turno.","audio":""},{"n":38,"sec":4,"text":"Si no ves el recorrido, frená y comprobalo.","audio":""}];
+const EDIT={"shots":{"1":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S01.mp4","in":0},"vi":0,"len":96,"s":0,"vs":0},"2":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S02.mp4","in":0},"vi":0,"len":96,"s":96,"vs":96},"3":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S03.mp4","in":0},"vi":0,"len":96,"s":192,"vs":192},"4":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S04.mp4","in":0},"vi":0,"len":96,"s":288,"vs":288},"5":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S05.mp4","in":0},"vi":0,"len":96,"s":384,"vs":384},"6":{"vl":101,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S06.mp4","in":0},"vi":0,"len":107,"s":480,"vs":480},"7":{"vl":68,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S07.mp4","in":0},"vi":0,"len":74,"s":587,"vs":587},"8":{"vl":122,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S08.mp4","in":0},"vi":0,"len":128,"s":661,"vs":661},"9":{"vl":98,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S09.mp4","in":0},"vi":0,"len":104,"s":789,"vs":789},"10":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S10.mp4","in":0},"vi":0,"len":96,"s":893,"vs":893},"11":{"vl":95,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S11.mp4","in":0},"vi":0,"len":101,"s":989,"vs":989},"12":{"vl":66,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S12.mp4","in":0},"vi":0,"len":72,"s":1090,"vs":1090},"13":{"vl":97,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S13.mp4","in":0},"vi":0,"len":103,"s":1162,"vs":1162},"14":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S14.mp4","in":0},"vi":0,"len":96,"s":1265,"vs":1265},"15":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S15.mp4","in":0},"vi":0,"len":96,"s":1361,"vs":1361},"16":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S16.mp4","in":0},"vi":0,"len":96,"s":1457,"vs":1457},"17":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S17.mp4","in":0},"vi":0,"len":96,"s":1553,"vs":1553},"18":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S18.mp4","in":0},"vi":0,"len":96,"s":1649,"vs":1649},"19":{"vl":66,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S19.mp4","in":0},"vi":0,"len":72,"s":1745,"vs":1745},"20":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S20.mp4","in":0},"vi":0,"len":96,"s":1817,"vs":1817},"21":{"vl":114,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S21.mp4","in":0},"vi":0,"len":120,"s":1913,"vs":1913},"22":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S22.mp4","in":0},"vi":0,"len":96,"s":2033,"vs":2033},"23":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S23.mp4","in":0},"vi":0,"len":96,"s":2129,"vs":2129},"24":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S24.mp4","in":0},"vi":0,"len":96,"s":2225,"vs":2225},"25":{"vl":100,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S25.mp4","in":0},"vi":0,"len":106,"s":2321,"vs":2321},"26":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S26.mp4","in":0},"vi":0,"len":96,"s":2427,"vs":2427},"27":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S27.mp4","in":0},"vi":0,"len":96,"s":2523,"vs":2523},"28":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S28.mp4","in":0},"vi":0,"len":96,"s":2619,"vs":2619},"29":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S29.mp4","in":0},"vi":0,"len":96,"s":2715,"vs":2715},"30":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S30.mp4","in":0},"vi":0,"len":96,"s":2811,"vs":2811},"31":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S31.mp4","in":0},"vi":0,"len":96,"s":2907,"vs":2907},"32":{"vl":108,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S32.mp4","in":0},"vi":0,"len":114,"s":3003,"vs":3003},"33":{"vl":82,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S33.mp4","in":0},"vi":0,"len":88,"s":3117,"vs":3117},"34":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S34.mp4","in":0},"vi":0,"len":96,"s":3205,"vs":3205},"35":{"vl":103,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S35.mp4","in":0},"vi":0,"len":109,"s":3301,"vs":3301},"36":{"vl":90,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S36.mp4","in":0},"vi":0,"len":96,"s":3410,"vs":3410},"37":{"vl":120,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S37.mp4","in":0},"vi":0,"len":126,"s":3506,"vs":3506},"38":{"vl":93,"clip":{"file":"03_AI/01_VIDEOS/MINIMAX_3D_EPP_AB/S38.mp4","in":0},"vi":0,"len":99,"s":3632,"vs":3632}},"fps":24,"total":3731,"moments":{"4":{"s":288,"count":96},"6":{"s":480,"count":107},"9":{"s":789,"count":104},"12":{"s":1090,"count":72},"13":{"s":1162,"count":103},"16":{"s":1457,"count":96},"18":{"s":1649,"count":96},"21":{"s":1913,"count":120},"22":{"s":2033,"count":96},"25":{"s":2321,"count":106},"27":{"s":2523,"count":96},"29":{"s":2715,"count":96},"30":{"s":2811,"count":96},"32":{"s":3003,"count":114},"33":{"s":3117,"count":88},"35":{"s":3301,"count":109},"36":{"s":3410,"count":96},"38":{"s":3632,"count":99}}};
+const CLIPS={"1":{"src":"../Imagen/S01.mp4","start":0,"end":4},"2":{"src":"../Imagen/S02.mp4","start":0,"end":4},"3":{"src":"../Imagen/S03.mp4","start":0,"end":4},"4":{"src":"../Imagen/S04.mp4","start":0,"end":4},"5":{"src":"../Imagen/S05.mp4","start":0,"end":4},"6":{"src":"../Imagen/S06.mp4","start":0,"end":4.458333333333333},"7":{"src":"../Imagen/S07.mp4","start":0,"end":3.0833333333333335},"8":{"src":"../Imagen/S08.mp4","start":0,"end":5.333333333333333},"9":{"src":"../Imagen/S09.mp4","start":0,"end":4.333333333333333},"10":{"src":"../Imagen/S10.mp4","start":0,"end":4},"11":{"src":"../Imagen/S11.mp4","start":0,"end":4.208333333333333},"12":{"src":"../Imagen/S12.mp4","start":0,"end":3},"13":{"src":"../Imagen/S13.mp4","start":0,"end":4.291666666666667},"14":{"src":"../Imagen/S14.mp4","start":0,"end":4},"15":{"src":"../Imagen/S15.mp4","start":0,"end":4},"16":{"src":"../Imagen/S16.mp4","start":0,"end":4},"17":{"src":"../Imagen/S17.mp4","start":0,"end":4},"18":{"src":"../Imagen/S18.mp4","start":0,"end":4},"19":{"src":"../Imagen/S19.mp4","start":0,"end":3},"20":{"src":"../Imagen/S20.mp4","start":0,"end":4},"21":{"src":"../Imagen/S21.mp4","start":0,"end":5},"22":{"src":"../Imagen/S22.mp4","start":0,"end":4},"23":{"src":"../Imagen/S23.mp4","start":0,"end":4},"24":{"src":"../Imagen/S24.mp4","start":0,"end":4},"25":{"src":"../Imagen/S25.mp4","start":0,"end":4.416666666666667},"26":{"src":"../Imagen/S26.mp4","start":0,"end":4},"27":{"src":"../Imagen/S27.mp4","start":0,"end":4},"28":{"src":"../Imagen/S28.mp4","start":0,"end":4},"29":{"src":"../Imagen/S29.mp4","start":0,"end":4},"30":{"src":"../Imagen/S30.mp4","start":0,"end":4},"31":{"src":"../Imagen/S31.mp4","start":0,"end":4},"32":{"src":"../Imagen/S32.mp4","start":0,"end":4.75},"33":{"src":"../Imagen/S33.mp4","start":0,"end":3.6666666666666665},"34":{"src":"../Imagen/S34.mp4","start":0,"end":4},"35":{"src":"../Imagen/S35.mp4","start":0,"end":4.541666666666667},"36":{"src":"../Imagen/S36.mp4","start":0,"end":4},"37":{"src":"../Imagen/S37.mp4","start":0,"end":5.25},"38":{"src":"../Imagen/S38.mp4","start":0,"end":4.125}};
+const POSTERS={"1":"frames/S01.jpg","2":"frames/S02.jpg","3":"frames/S03.jpg","4":"frames/S04.jpg","5":"frames/S05.jpg","6":"frames/S06.jpg","7":"frames/S07.jpg","8":"frames/S08.jpg","9":"frames/S09.jpg","10":"frames/S10.jpg","11":"frames/S11.jpg","12":"frames/S12.jpg","13":"frames/S13.jpg","14":"frames/S14.jpg","15":"frames/S15.jpg","16":"frames/S16.jpg","17":"frames/S17.jpg","18":"frames/S18.jpg","19":"frames/S19.jpg","20":"frames/S20.jpg","21":"frames/S21.jpg","22":"frames/S22.jpg","23":"frames/S23.jpg","24":"frames/S24.jpg","25":"frames/S25.jpg","26":"frames/S26.jpg","27":"frames/S27.jpg","28":"frames/S28.jpg","29":"frames/S29.jpg","30":"frames/S30.jpg","31":"frames/S31.jpg","32":"frames/S32.jpg","33":"frames/S33.jpg","34":"frames/S34.jpg","35":"frames/S35.jpg","36":"frames/S36.jpg","37":"frames/S37.jpg","38":"frames/S38.jpg"};
+const MUSIC="";
+const CFG={"titulo":"Operación segura de autoelevador","pie":"Clear Petroleum · Operación segura de autoelevador","musicaDb":-15,"provisorias":[]};
+const STAGES=[];
+const MODS = [['Antes de mover el equipo',[4,6,9,12,13,16,18,21,22]],['En movimiento',[25,27,29,30,32,33]],['Estacionamiento y cierre',[35,36,38]]];
+const G = {
+  12:{label:'Fijación de las horquillas',items:[{type:'key',kicker:'Antes de arrancar',title:'Revisá la fijación',at:/revisá/,pos:'bl'}]},
+  13:{label:'Pérdida detectada',items:[{type:'alert',kicker:'Si encontrás una pérdida',title:'Detené el arranque',at:/si encontrás/,pos:'br'}]},
+  16:{label:'Cinturón',items:[{type:'key',kicker:'Durante la maniobra',title:'Cinturón abrochado',at:/el cinturón/,pos:'tl'}]},
+  22:{label:'Falta el dato',items:[{type:'alert',kicker:'Si falta el dato',title:'La carga espera',at:/si falta/,pos:'bl'}]},
+  25:{label:'Antes de retroceder',items:[{type:'key',kicker:'Antes de retroceder',title:'Comprobá el recorrido',at:/antes/,pos:'bl'}]},
+  29:{label:'Zona de descarga',items:[{type:'alert',kicker:'Zona de descarga',title:'Nadie debajo de la carga',at:/nadie/,pos:'tl'}]},
+  33:{label:'Celular guardado',items:[{type:'key',kicker:'Mientras conducís',title:'Celular guardado',at:/el celular/,pos:'br'}]},
+  35:{label:'Al estacionar',items:[{type:'key',kicker:'Al estacionar',title:'Horquillas al piso',at:/al estacionar/,pos:'tl'}]},
+  4:{label:'Camino libre',items:[{type:'key',kicker:'Antes de moverte',title:'¿Camino libre?',at:/cómo/,pos:'br'}]},
+  6:{label:'Autorización',items:[{type:'key',kicker:'Para conducir',title:'Autorización del empleador',at:/para/,pos:'bl'}]},
+  9:{label:'Control diario',items:[{type:'key',kicker:'Al empezar el turno',title:'Control diario · RO-43',at:/al empezar/,pos:'br'}]},
+  18:{label:'Aviso de retroceso',items:[{type:'key',kicker:'Aviso de retroceso',title:'Luz y sonido',at:/aviso/,pos:'br'}]},
+  21:{label:'Tabla de carga',items:[{type:'key',kicker:'Capacidad del equipo',title:'Consultá la tabla de carga',at:/consultá/,pos:'bl'}]},
+  27:{label:'En reversa',items:[{type:'key',kicker:'Si la carga tapa el frente',title:'Circulá en reversa',at:/si la carga/,pos:'bl'}]},
+  30:{label:'Sin giros',items:[{type:'alert',kicker:'En una rampa',title:'Sin giros',at:/rampa/,pos:'br'}]},
+  32:{label:'Sin pasajeros',items:[{type:'alert',kicker:'Autoelevador',title:'Sin pasajeros',at:/autoelevador/,pos:'bl'}]},
+  36:{label:'Freno de estacionamiento',items:[{type:'key',kicker:'Antes de bajar',title:'Freno de estacionamiento',at:/aplicá/,pos:'br'}]},
+  38:{label:'Frená y comprobalo',items:[{type:'end',big:['Frená y comprobalo'],sub:'Si no ves el recorrido',at:/si no ves/}]}
+};
+
+
+/* Motor de gráficas aprobado (render(t) determinista). Bloques: key, list, badges, stat, clock, tags, meter, stages, compare, statement, chips. */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E={out:x=>1-Math.pow(1-x,4),expo:x=>x>=1?1:1-Math.pow(2,-10*x),inOut:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back:x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},lin:x=>x};
+const P=(t,s,d,e=E.out)=>e(clamp((t-s)/d));
+const H=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const DROP=(cls='')=>`<svg class="${cls}" viewBox="0 0 42 74"><use href="#drop" width="42" height="74"/></svg>`;
+function splitChars(el,text){
+  el.innerHTML='';const chs=[];
+  text.split(' ').forEach((w,wi,arr)=>{
+    const ws=document.createElement('span');ws.className='wd';
+    [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;ws.appendChild(s);chs.push(s)});
+    el.appendChild(ws);if(wi<arr.length-1)el.appendChild(document.createTextNode(' '));
+  });return chs;
+}
+const POS={
+ bl:'left:120px;bottom:128px;',br:'right:120px;bottom:128px;',tl:'left:120px;top:110px;',tr:'right:120px;top:110px;',
+ c:'left:50%;top:50%;transform:translate(-50%,-50%);',bc:'left:50%;bottom:128px;transform:translateX(-50%);',
+ cl:'left:120px;top:50%;transform:translateY(-50%);',cr:'right:150px;top:50%;transform:translateY(-50%);'
+};
+function mount(c,html){const el=H(`<div class="item ${c.type}" style="${POS[c.pos||'bl']}">${html}</div>`);return el}
+
+const B={};
+/* ---- KEY: título con panel ---- */
+B.key=(c,x)=>{
+  const el=mount(c,`${c.kicker?`<div class="kick"></div>`:''}<div class="panel"><i class="bar"></i>${DROP('wm')}<div class="ttl"></div>${c.sub?'<div class="sub"></div>':''}</div>`);
+  if(c.tone==='red')el.classList.add('red');
+  const kick=el.querySelector('.kick'),panel=el.querySelector('.panel'),bar=el.querySelector('.bar'),sub=el.querySelector('.sub');
+  if(kick)kick.textContent=c.kicker;
+  const chs=splitChars(el.querySelector('.ttl'),c.title.toUpperCase());
+  if(sub)sub.textContent=c.sub;
+  const t0=c.at?x.tw(c.at):.35, ts=c.subAt?Math.max(x.tw(c.subAt),t0+.55):t0+.6;
+  return {el,reveal:Math.max(t0+.9+chs.length*.02,ts+.6),upd(t){
+    const X=x.X(t),pb=P(t,t0,.4,E.expo),pp=P(t,t0+.04,.7,E.expo);
+    bar.style.transform=`scaleY(${pb})`;
+    panel.style.clipPath=`inset(0 ${(1-pp)*100}% 0 0 round 8px 34px 34px 8px)`;
+    if(kick){const k=P(t,t0,.5);kick.style.opacity=k;kick.style.transform=`translateX(${-34*(1-k)}px)`}
+    chs.forEach((s,i)=>{const p=P(t,t0+.18+i*.022,.55);s.style.opacity=p;s.style.transform=`translateY(${(1-p)*52}px)`;s.style.filter=`blur(${(1-p)*10}px)`});
+    if(sub){const p=P(t,ts,.55);sub.style.opacity=p;sub.style.transform=`translateY(${(1-p)*18}px)`}
+    el.style.opacity=1-X;el.style.translate=`${-70*X}px 0`;
+  }};
+};
+/* ---- LIST: filas tipo píldora ---- */
+B.list=(c,x)=>{
+  const rows=c.rows.map(r=>H(`<div class="row${r.sm?' sm':''}"><span class="bul">${r.n?r.n:DROP()}</span><span class="tx">${esc(r.t)}</span></div>`));
+  const el=mount(c,`${c.kicker?`<div class="kick"></div>`:''}<div class="rows"></div>`);
+  rows.forEach(r=>el.querySelector('.rows').appendChild(r));
+  const kick=el.querySelector('.kick');if(kick)kick.textContent=c.kicker;
+  const ts=c.rows.map(r=>x.tw(r.at||''));const tk=Math.max(.2,ts[0]-.25);
+  return {el,reveal:Math.max(...ts)+.8,upd(t){
+    const X=x.X(t);
+    if(kick){const k=P(t,tk,.5);kick.style.opacity=k;kick.style.transform=`translateX(${-34*(1-k)}px)`}
+    rows.forEach((r,i)=>{const p=P(t,ts[i],.65,E.expo),b=P(t,ts[i]+.1,.5,E.back);
+      r.style.clipPath=`inset(0 ${(1-p)*100}% 0 0 round 50px)`;r.style.opacity=p>0?1:0;r.style.transform=`translateX(${-46*(1-p)}px)`;
+      r.querySelector('.bul').style.transform=`scale(${.4+.6*b})`});
+    el.style.opacity=1-X;el.style.translate=`${-70*X}px 0`;
+  }};
+};
+/* ---- BADGES: tarjetas normativas ---- */
+B.badges=(c,x)=>{
+  const el=mount(c,`${c.kicker?`<div class="kick"></div>`:''}<div class="rowb"></div>`);
+  const kick=el.querySelector('.kick');if(kick)kick.textContent=c.kicker;
+  const cards=c.cards.map(k=>{const b=H(`<div class="badge"><div class="bk">${esc(k.k)}</div><div class="bv">${esc(k.v)}</div></div>`);el.querySelector('.rowb').appendChild(b);return b});
+  const ts=c.cards.map(k=>x.tw(k.at||''));
+  return {el,reveal:Math.max(...ts)+.8,upd(t){
+    const X=x.X(t);
+    if(kick){const k=P(t,Math.max(.2,ts[0]-.25),.5);kick.style.opacity=k;kick.style.transform=`translateX(${-34*(1-k)}px)`}
+    cards.forEach((b,i)=>{const p=P(t,ts[i],.7,E.back),o=P(t,ts[i],.3);b.style.opacity=o;b.style.transform=`translateY(${(1-p)*60}px) scale(${.7+.3*p})`});
+    el.style.opacity=1-X;
+  }};
+};
+/* ---- STAT: anillo / puntos / reloj ---- */
+B.stat=(c,x)=>{
+  const C=2*Math.PI*205;
+  let inner;
+  if(c.kind==='dots'){
+    inner=`<div class="wrap"><div class="disc"><svg class="ring" viewBox="0 0 500 500">${Array.from({length:c.value},(_,i)=>{const a=i/c.value*Math.PI*2;return `<circle class="dt" cx="${250+205*Math.cos(a)}" cy="${250+205*Math.sin(a)}" r="15" fill="#D41920"/>`}).join('')}</svg><div class="num"><span class="nv">0</span></div></div><div class="lab"></div></div>`;
+  }else{
+    inner=`<div class="wrap"><div class="disc"><svg class="ring" viewBox="0 0 500 500"><circle cx="250" cy="250" r="205" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="22"/><circle class="arc" cx="250" cy="250" r="205" fill="none" stroke="#D41920" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="filter:drop-shadow(0 0 14px rgba(212,25,32,.85))"/></svg><div class="num"><span class="nv">0</span>${c.suffix?`<small>${c.suffix}</small>`:''}</div></div><div class="lab"></div></div>`;
+  }
+  const el=mount(c,inner);const nv=el.querySelector('.nv'),lab=el.querySelector('.lab'),disc=el.querySelector('.disc'),arc=el.querySelector('.arc'),dts=[...el.querySelectorAll('.dt')];
+  lab.appendChild(document.createTextNode(c.label));
+  if(c.kind==='dots'){el.querySelector('.lab').style.fontSize='30px'}
+  const t0=x.tw(c.at||'');
+  return {el,reveal:t0+1.7,upd(t){
+    const X=x.X(t),pd=P(t,t0-.1,.7,E.expo),pn=P(t,t0+.1,1.3,E.out);
+    disc.style.transform=`scale(${.7+.3*pd})`;disc.style.opacity=pd;
+    nv.textContent=Math.round(c.value*pn);
+    if(arc)arc.style.strokeDashoffset=C*(1-c.value/100*pn);
+    dts.forEach((d,i)=>{const p=P(t,t0+.15+i*.07,.35,E.back);d.setAttribute('r',15*p)});
+    const pl=P(t,t0+.7,.6,E.expo);lab.style.opacity=pl;lab.style.transform=`translateY(${(1-pl)*40}px)`;
+    el.style.opacity=1-X;el.style.scale=1-.06*X;
+  }};
+};
+B.clock=(c,x)=>{
+  const el=mount(c,`<div class="cardc"><div class="dg"><span class="h">${c.time[0]}</span><span class="col">:</span><span class="m">${c.time[1]}</span></div><div class="cl">${esc(c.label)}</div><i class="sec"></i></div>`);
+  const card=el.querySelector('.cardc'),col=el.querySelector('.col'),dg=el.querySelector('.dg'),sec=el.querySelector('.sec'),cl=el.querySelector('.cl');
+  const t0=x.tw(c.at||'')-.2;
+  return {el,reveal:t0+1.4,upd(t){
+    const X=x.X(t),p=P(t,t0,.7,E.expo);
+    card.style.transform=`scale(${.85+.15*p})`;card.style.opacity=p;
+    const fl=t<t0+.5?((Math.floor((t-t0)*22)%3)===1?.35:1):1;dg.style.opacity=fl;
+    col.style.opacity=(Math.floor(t*2)%2===0)?1:.25;
+    sec.style.width=(clamp((t-t0)/(x.L-t0))*100)+'%';
+    const pl=P(t,t0+.5,.6);cl.style.opacity=pl;
+    el.style.opacity=1-X;
+  }};
+};
+/* ---- TAGS: etiquetas blancas ---- */
+B.tags=(c,x)=>{
+  const el=mount(c,`${c.kicker?`<div class="kick"></div>`:''}<div class="tg"></div>`);
+  const kick=el.querySelector('.kick');if(kick)kick.textContent=c.kicker;
+  const tgs=c.tags.map(k=>{const g=H(`<div class="tag"><i></i>${esc(k.t)}</div>`);el.querySelector('.tg').appendChild(g);return g});
+  const ts=c.tags.map(k=>x.tw(k.at||''));
+  return {el,reveal:Math.max(...ts)+.7,upd(t){
+    const X=x.X(t);
+    if(kick){const k=P(t,Math.max(.2,ts[0]-.25),.5);kick.style.opacity=k;kick.style.transform=`translateX(${-34*(1-k)}px)`}
+    tgs.forEach((g,i)=>{const p=P(t,ts[i],.6,E.back),o=P(t,ts[i],.25);g.style.opacity=o;g.style.transform=`translateY(${(1-p)*34}px) scale(${.8+.2*p})`});
+    el.style.opacity=1-X;
+  }};
+};
+/* ---- METER: baja / media / alta ---- */
+B.meter=(c,x)=>{
+  const labs=['Baja','Media','Alta'],hs=[150,240,330];
+  const el=mount(c,`${c.kicker?`<div class="kick"></div>`:''}<div class="bars">${labs.map((l,i)=>`<div class="bar3 b${i}" style="height:${hs[i]}px">${l}</div>`).join('')}</div>${c.desc?`<div class="desc"></div>`:''}`);
+  const kick=el.querySelector('.kick');if(kick)kick.textContent=c.kicker;
+  const bs=[...el.querySelectorAll('.bar3')],desc=el.querySelector('.desc');if(desc)desc.textContent=c.desc;
+  const ts=c.mode==='build'?c.at.map(a=>x.tw(a)):[.3,.45,.6];const ta=c.mode==='on'?x.tw(c.at[0]):0;
+  return {el,reveal:Math.max(...ts)+.9,upd(t){
+    const X=x.X(t);
+    if(kick){const k=P(t,Math.max(.2,ts[0]-.2),.5);kick.style.opacity=k;kick.style.transform=`translateX(${-34*(1-k)}px)`}
+    bs.forEach((b,i)=>{const p=P(t,ts[i],.7,E.back);b.style.transform=`scaleY(${Math.max(.001,p)})`;b.style.opacity=P(t,ts[i],.2);
+      if(c.mode==='on'){const a=P(t,ta,.5);const on=i===c.active;b.style.filter=on?`brightness(${1+.12*a})`:`grayscale(${.9*a}) brightness(${1-.35*a})`;b.style.opacity=on?1:1-.55*a;b.style.transform=`scaleY(${Math.max(.001,p)}) scale(${on?1+.04*a:1})`}});
+    if(desc){const p=P(t,ta+.3,.6,E.expo);desc.style.opacity=p;desc.style.transform=`translateY(${(1-p)*24}px)`}
+    el.style.opacity=1-X;
+  }};
+};
+/* ---- STAGES (hero antes/durante/después) ---- */
+B.stages=(c,x)=>{
+  const subs=['Preparación','Respuesta','Recuperación'],pats=[/antes/,/durante/,/despu/];
+  const el=mount(c,`<div class="st">${STAGES.map((s,i)=>`<div class="card"><div class="cn">${s[0]}</div><div class="ct">${s[1]}</div><div class="cs">${subs[i]}</div>${DROP('wm')}</div>${i<2?'<svg class="arr" viewBox="0 0 54 54"><path d="M10 27h32M30 14l13 13-13 13"/></svg>':''}`).join('')}</div>`);
+  const cards=[...el.querySelectorAll('.card')],arrs=[...el.querySelectorAll('.arr')];const ts=pats.map(p=>x.tw(p));
+  return {el,reveal:Math.max(...ts)+1,upd(t){
+    const X=x.X(t);
+    cards.forEach((k,i)=>{const p=P(t,ts[i]-.1,.8,E.expo);k.style.opacity=p;k.style.transform=`translateY(${(1-p)*90}px) scale(${.9+.1*p})`;
+      const n=k.querySelector('.cn');n.style.transform=`scale(${.5+.5*P(t,ts[i]+.1,.6,E.back)})`});
+    arrs.forEach((a,i)=>{a.style.opacity=P(t,ts[i+1]-.25,.3)});
+    el.style.opacity=1-X;
+  }};
+};
+/* ---- COMPARE: incorrecto / correcto ---- */
+B.compare=(c,x)=>{
+  const X1='<svg viewBox="0 0 56 56"><path d="M12 12l32 32M44 12L12 44"/></svg>',OK='<svg viewBox="0 0 56 56"><path class="ck" d="M10 30l14 14 24-26" stroke-dasharray="80" stroke-dashoffset="0"/></svg>';
+  const el=mount(c,`<div class="cp"><div class="cmp bad"><div class="ic">${X1}</div><div><div class="cl1">Incorrecto</div><div class="cl2">${esc(c.bad)}</div></div></div><div class="cmp ok"><div class="ic">${OK}</div><div><div class="cl1">Correcto</div><div class="cl2">${esc(c.ok)}</div></div></div></div>`);
+  const bad=el.querySelector('.bad'),ok=el.querySelector('.ok'),ck=el.querySelector('.ck');
+  const tb=x.tw(c.atBad),to=x.tw(c.atOk);
+  return {el,reveal:to+1,upd(t){
+    const X=x.X(t),pb=P(t,tb,.6,E.back),po=P(t,to,.6,E.back);
+    const sh=t>tb+.35&&t<tb+.95?Math.sin((t-tb-.35)*60)*(1-(t-tb-.35)/.6)*10:0;
+    bad.style.opacity=P(t,tb,.2);bad.style.transform=`translateX(${(1-pb)*-140+sh}px)`;
+    ok.style.opacity=P(t,to,.2);ok.style.transform=`translateX(${(1-po)*-140}px) scale(${1+.03*Math.sin(clamp((t-to-.5)/.6)*Math.PI)})`;
+    ck.style.strokeDashoffset=80*(1-P(t,to+.25,.5,E.out));
+    el.style.opacity=1-X;
+  }};
+};
+/* ---- STATEMENT: frase de impacto en bandas ---- */
+B.statement=(c,x)=>{
+  const el=mount(c,`${c.kicker?`<div class="kick"></div>`:''}${c.lines.map(l=>`<div class="ln${l.sm?' sm':''}"><span class="sl ${l.c||'w'}">${esc(l.t)}</span></div>`).join('')}`);
+  const kick=el.querySelector('.kick');if(kick)kick.textContent=c.kicker;
+  const sls=[...el.querySelectorAll('.sl')],lns=[...el.querySelectorAll('.ln')];const ts=c.lines.map(l=>x.tw(l.at||''));
+  return {el,reveal:Math.max(...ts)+.9,upd(t){
+    const X=x.X(t);
+    if(kick){const k=P(t,Math.max(.2,ts[0]-.3),.5);kick.style.opacity=k;kick.style.transform=`translateX(${-34*(1-k)}px)`}
+    sls.forEach((s,i)=>{const p=P(t,ts[i]-.05,.75,E.expo);s.style.transform=`translateY(${(1-p)*115}%)`;s.style.opacity=p>0?1:0});
+    el.style.opacity=1-X;el.style.translate=`${-70*X}px 0`;
+  }};
+};
+/* ---- END: cierre con logo ---- */
+B.end=(c,x)=>{
+  const el=H(`<div class="item end" style="inset:0;position:absolute;display:flex"><svg class="lg" viewBox="0 0 242 86"><use href="#logow" width="242" height="86"/></svg><div class="big">Conocé el plan</div><div class="rl"></div><div class="tl">Para no improvisar mañana</div><div class="fo">Salud Ocupacional</div></div>`);
+  el.style.cssText='';el.classList.add('end');el.style.position='absolute';el.style.inset='0';
+  const lg=el.querySelector('.lg'),big=el.querySelector('.big'),rl=el.querySelector('.rl'),tl=el.querySelector('.tl'),fo=el.querySelector('.fo');
+  const t0=x.tw(c.at||'')-.1;
+  return {el,reveal:t0+2.4,upd(t){
+    const r=P(t,t0,.9,E.expo)*150;el.style.clipPath=`circle(${r}% at 50% 56%)`;
+    const pl=P(t,t0+.55,.8,E.expo);lg.style.opacity=pl;lg.style.transform=`translateY(${(1-pl)*40}px) scale(${.92+.08*pl})`;
+    const pb=P(t,t0+.9,.7,E.expo);big.style.opacity=pb;big.style.transform=`translateY(${(1-pb)*50}px)`;
+    rl.style.width=(P(t,t0+1.2,.6,E.expo)*320)+'px';
+    const pt=P(t,t0+1.4,.7);tl.style.opacity=pt;tl.style.transform=`translateY(${(1-pt)*20}px)`;
+    fo.style.opacity=P(t,t0+1.8,.6);
+  }};
+};
+/* ---- tracker persistente de etapas ---- */
+function bChips(act,first,x){
+  const el=H(`<div class="item chips" style="left:120px;top:84px"><div class="trk">${STAGES.map((s,i)=>`<div class="pill ${i<act?'done':i===act?'act':'fut'}"><span class="n">${i<act?'✓':s[0]}</span>${s[1]}</div>${i<2?'<i class="con"></i>':''}`).join('')}</div></div>`);
+  const ac=el.querySelectorAll('.pill')[act];
+  return {el,reveal:.9,upd(t){
+    const X=x.X(t),p=first?P(t,.15,.7,E.expo):1;
+    el.style.opacity=p*(1-X*.0);el.style.translate=`0 ${(1-p)*-40}px`;
+    if(first){const pu=P(t,.7,.5,E.back);ac.style.transform=`scale(${1+.07*Math.sin(pu*Math.PI)})`}
+  }};
+}
+
+
+/* ---- bloques alert, steps, split y end + reproductor y modos ?render=1 / ?sheet=1,2 ---- */
+B.alert = (c, x) => {
+  const el = mount(c, `<div class="al${c.huge ? ' huge' : ''}"><div class="ico"><i></i><b>!</b></div><div>${c.kicker ? `<div class="ak">${esc(c.kicker)}</div>` : ''}<div class="at">${esc(c.title)}</div></div></div>`);
+  const box = el.querySelector('.al'), ico = el.querySelector('.ico'), ring = el.querySelector('.ico i');
+  const t0 = x.tw(c.at);
+  return { el, reveal: t0 + .9, upd(t) {
+    const X = x.X(t), p = P(t, t0, .55, E.back), o = P(t, t0, .22);
+    box.style.opacity = o; box.style.transform = `scale(${.72 + .28 * p})`;
+    ico.style.transform = `rotate(${(1 - P(t, t0, .6, E.expo)) * -90}deg)`;
+    const k = t > t0 ? ((t - t0) % 1.1) / 1.1 : 0; ring.style.transform = `scale(${1 + k * .75})`; ring.style.opacity = t > t0 ? (1 - k) * .8 : 0;
+    el.style.opacity = 1 - X; el.style.translate = `${-60 * X}px 0`;
+  } };
+};
+B.steps = (c, x) => {
+  const el = mount(c, `<div class="kick"></div><div class="stp">${c.cards.map((s, i) => `<div class="card sm"><div class="cn">${i + 1}</div><div class="ct">${esc(s.t)}</div><div class="cs">${esc(s.s || '')}&nbsp;</div>${DROP('wm')}</div>${i < c.cards.length - 1 ? '<svg class="arr" viewBox="0 0 54 54"><path d="M10 27h32M30 14l13 13-13 13"/></svg>' : ''}`).join('')}</div>`);
+  const kick = el.querySelector('.kick'); kick.textContent = c.kicker;
+  const cards = [...el.querySelectorAll('.card')], arrs = [...el.querySelectorAll('.arr')], ts = c.cards.map(k => x.tw(k.at));
+  return { el, reveal: Math.max(...ts) + 1, upd(t) {
+    const X = x.X(t), k = P(t, .25, .5); kick.style.opacity = k;
+    cards.forEach((d, i) => { const p = P(t, ts[i] - .1, .8, E.expo); d.style.opacity = p; d.style.transform = `translateY(${(1 - p) * 90}px) scale(${.9 + .1 * p})`; });
+    arrs.forEach((a, i) => { a.style.opacity = P(t, ts[i + 1] - .25, .3); });
+    el.style.opacity = 1 - X;
+  } };
+};
+B.split = (c, x) => {
+  const X1 = '<svg viewBox="0 0 56 56"><path d="M12 12l32 32M44 12L12 44"/></svg>', OK = '<svg viewBox="0 0 56 56"><path class="ck" d="M10 30l14 14 24-26" stroke-dasharray="80" stroke-dashoffset="0"/></svg>';
+  const el = H(`<div class="item split"><div class="cmp bad"><div class="ic">${X1}</div><div><div class="cl1">Error</div><div class="cl2">${esc(c.bad)}</div></div></div><div class="cmp ok"><div class="ic">${OK}</div><div><div class="cl1">Correcto</div><div class="cl2">${esc(c.ok)}</div></div></div></div>`);
+  const bad = el.querySelector('.bad'), ok = el.querySelector('.ok'), ck = el.querySelector('.ck'), tb = x.tw(c.atBad), to = x.tw(c.atOk);
+  return { el, reveal: to + 1, upd(t) {
+    const X = x.X(t), pb = P(t, tb, .6, E.back), po = P(t, to, .6, E.back);
+    const sh = t > tb + .35 && t < tb + .95 ? Math.sin((t - tb - .35) * 60) * (1 - (t - tb - .35) / .6) * 10 : 0;
+    bad.style.opacity = P(t, tb, .2); bad.style.transform = `translate(${sh}px,${(1 - pb) * 120}px)`;
+    ok.style.opacity = P(t, to, .2); ok.style.transform = `translateY(${(1 - po) * 120}px)`;
+    ck.style.strokeDashoffset = 80 * (1 - P(t, to + .25, .5, E.out));
+    el.style.opacity = 1 - X;
+  } };
+};
+B.end = (c, x) => {
+  const el = H(`<div class="item end"><svg class="lg" viewBox="0 0 242 86"><use href="#logow" width="242" height="86"/></svg><div class="big">${c.big.map(esc).join('<br>')}</div><div class="rl"></div><div class="tl">${esc(c.sub)}</div><div class="fo">${esc(CFG.pie)}</div></div>`);
+  const lg = el.querySelector('.lg'), big = el.querySelector('.big'), rl = el.querySelector('.rl'), tl = el.querySelector('.tl'), fo = el.querySelector('.fo');
+  const t0 = x.tw(c.at) - .1;
+  return { el, reveal: t0 + 2.4, upd(t) {
+    el.style.clipPath = `circle(${P(t, t0, .9, E.expo) * 150}% at 50% 56%)`;
+    const pl = P(t, t0 + .5, .8, E.expo); lg.style.opacity = pl; lg.style.transform = `translateY(${(1 - pl) * 40}px) scale(${.92 + .08 * pl})`;
+    const pb = P(t, t0 + .85, .7, E.expo); big.style.opacity = pb; big.style.transform = `translateY(${(1 - pb) * 50}px)`;
+    rl.style.width = (P(t, t0 + 1.2, .6, E.expo) * 320) + 'px';
+    tl.style.opacity = P(t, t0 + 1.4, .7); fo.style.opacity = P(t, t0 + 1.8, .6);
+  } };
+};
+
+/* ============ LÍNEA DE TIEMPO (viene de edit.json) ============ */
+const N = Math.max(...Object.keys(EDIT.shots).map(Number)), F = EDIT.fps;
+const T0 = {}, SLOT = {}, VOA = {}, VIN = {}, VLEN = {};
+for (let n = 1; n <= N; n++) { const s = EDIT.shots[n]; T0[n] = s.s / F; SLOT[n] = s.len / F; VOA[n] = s.vs / F; VIN[n] = s.vi / F; VLEN[n] = s.vl / F; }
+const TOTAL = EDIT.total / F;
+const VOTXT = Object.fromEntries(SHOTS.map(s => [s.n, s.text]));
+/* momento absoluto en que la voz de la toma n llega a la palabra buscada */
+const tw = (n, pat) => { const t = VOTXT[n], i = t.search(new RegExp(pat.source, 'i')); return VOA[n] + (i < 0 ? 0 : i / t.length) * VLEN[n] * .95 - .08; };
+const TAKES = Object.keys(G).map(Number).sort((a, b) => a - b);
+const LEN = {}; TAKES.forEach(n => { LEN[n] = EDIT.moments[n].count / F; });
+const takeAt = T => { for (let n = N; n >= 1; n--) if (T >= T0[n]) return n; return 1; };
+
+const SCRIM = {
+  bl: 'radial-gradient(1500px 760px at 0% 100%,rgba(0,32,42,.72),transparent 72%)', br: 'radial-gradient(1500px 760px at 100% 100%,rgba(0,32,42,.72),transparent 72%)',
+  tl: 'radial-gradient(1500px 760px at 0% 0%,rgba(0,32,42,.62),transparent 72%)', tr: 'radial-gradient(1300px 700px at 100% 0%,rgba(0,32,42,.66),transparent 72%)',
+  cl: 'linear-gradient(90deg,rgba(0,32,42,.7),transparent 55%)', cr: 'linear-gradient(270deg,rgba(0,32,42,.72),transparent 62%)',
+  bc: 'linear-gradient(0deg,rgba(0,32,42,.75),transparent 48%)',
+};
+class Moment {
+  constructor(n) {
+    this.n = n; this.m = G[n]; this.L = LEN[n];
+    this.root = H('<div class="mom"></div>'); this.scrim = H('<div class="scrim"></div>'); this.gfx = H('<div class="gfx"></div>');
+    this.root.appendChild(this.scrim); this.root.appendChild(this.gfx);
+    const x = {
+      tw: a => Math.max(.2, (Array.isArray(a) ? tw(a[0], a[1]) : tw(n, a)) - T0[n]),
+      L: this.L, X: t => (G[n].until || n) === N ? 0 : P(t, this.L - .42, .38, E.inOut),
+    };
+    this.x = x; this.items = this.m.items.map(c => B[c.type](c, x)); this.items.forEach(i => this.gfx.appendChild(i.el));
+    this.m.items.forEach((c, i) => { if (['br', 'tr', 'cr'].includes(c.pos)) this.items[i].el.classList.add('right'); });
+    const first = this.m.items[0];
+    this.noScrim = first.type === 'end';
+    this.scrim.style.background = this.noScrim ? 'none' : SCRIM[this.m.scrim || first.pos || 'bl'];
+    this.sheetT = Math.min(Math.max(...this.items.map(i => i.reveal)) + .25, this.L - .5);
+  }
+  render(t) {
+    this.items.forEach(i => i.upd(t));
+    this.scrim.style.opacity = this.noScrim ? 0 : Math.min(P(t, .1, .6), 1 - this.x.X(t));
+  }
+}
+
+class Stage {
+  constructor(host, { scale = 1, still = false } = {}) {
+    this.sw = H('<div class="sw"><div class="stage"><div class="bgh"></div><div class="mounts"></div></div></div>');
+    this.stage = this.sw.firstElementChild; this.mounts = this.stage.querySelector('.mounts'); this.bgh = this.stage.querySelector('.bgh');
+    host.appendChild(this.sw); this.setScale(scale); this.cache = {}; this.mounted = {}; this.media = {}; this.still = still;
+  }
+  setScale(s) { this.stage.style.transform = 'scale(' + s + ')'; this.sw.style.width = 1920 * s + 'px'; this.sw.style.height = 1080 * s + 'px'; }
+  poster(n) { this.bgh.innerHTML = POSTERS[n] ? `<img class="bg" src="${POSTERS[n]}" alt="">` : ''; }
+  el(n) {
+    if (this.media[n]) return this.media[n];
+    const c = CLIPS[n]; let e;
+    if (c) {
+      e = document.createElement('video'); e.muted = true; e.playsInline = true; e.preload = 'auto';
+      if (POSTERS[n]) e.poster = POSTERS[n]; e.src = c.src + '#t=' + (c.start || 0.001);
+    } else if (POSTERS[n]) { e = document.createElement('img'); e.src = POSTERS[n]; }
+    else { e = document.createElement('div'); }
+    e.className = 'bg'; e.style.visibility = 'hidden'; this.bgh.appendChild(e); this.media[n] = e; return e;
+  }
+  background(T, playing, rate) {
+    const n = takeAt(T), e = this.el(n), c = CLIPS[n];
+    if (n < N) this.el(n + 1);
+    for (const k of Object.keys(this.media)) {
+      const i = +k, m = this.media[k];
+      if (i < n - 1 || i > n + 1) { if (m.tagName === 'VIDEO') { m.pause(); m.removeAttribute('src'); m.load(); } m.remove(); delete this.media[k]; continue; }
+      m.style.visibility = i === n ? 'visible' : 'hidden';
+      if (i !== n && m.tagName === 'VIDEO' && !m.paused) m.pause();
+    }
+    if (!c) { e.style.transform = `scale(${1 + .05 * Math.min(1, (T - T0[n]) / SLOT[n])})`; return; }
+    const start = c.start || 0, end = c.end || 99, dmax = isFinite(e.duration) ? e.duration : 6.5;
+    const stop = Math.min(end, dmax) - .05, want = start + (T - T0[n]), at = Math.min(want, stop);
+    e.playbackRate = rate;
+    if (playing && want < stop) { if (Math.abs(e.currentTime - at) > .3) e.currentTime = at; if (e.paused) e.play().catch(() => {}); }
+    else { if (!e.paused) e.pause(); if (e.readyState > 0 && Math.abs(e.currentTime - at) > .05) e.currentTime = at; }
+  }
+  graphics(T) {
+    for (const n of TAKES) {
+      const on = T >= T0[n] && T < T0[n] + LEN[n] + .05;
+      if (on) {
+        const mo = this.cache[n] || (this.cache[n] = new Moment(n));
+        if (!this.mounted[n]) { this.mounts.appendChild(mo.root); this.mounted[n] = 1; }
+        mo.render(T - T0[n]);
+      } else if (this.mounted[n]) { this.mounts.removeChild(this.cache[n].root); delete this.mounted[n]; }
+    }
+  }
+}
+
+/* ---- app ---- */
+const q = new URLSearchParams(location.search), root = document.getElementById('root');
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const fmt = s => mmss(s) + '.' + Math.floor((s % 1) * 10);
+if (q.get('render')) {
+  const st = document.createElement('style'); st.textContent = 'html,body,#root{background:transparent!important;margin:0;overflow:hidden}.sw,.stage,.bgh{background:transparent!important}'; document.head.appendChild(st);
+  const s = new Stage(root, {}); s.bgh.remove(); let cur = null, mo = null;
+  window.__R = { takes: TAKES, total: EDIT.total, start: n => EDIT.moments[n].s, count: n => EDIT.moments[n].count, label: n => G[n].label,
+    set(n, f) { if (cur !== n) { s.mounts.innerHTML = ''; mo = new Moment(n); s.mounts.appendChild(mo.root); cur = n; } mo.render(f / F); void document.body.offsetHeight; return 1; } };
+} else if (q.get('sheet')) {
+  root.style.cssText = 'display:grid;grid-template-columns:repeat(3,640px);gap:0;background:#021a21;height:100vh;overflow:auto;align-content:start';
+  q.get('sheet').split(',').map(Number).forEach(n => {
+    const cell = H(`<div class="cell"><div class="cap">T${String(n).padStart(2, '0')} · ${esc(G[n].label)}</div></div>`); root.appendChild(cell);
+    const s = new Stage(cell, { scale: 1 / 3 }); s.poster(n);
+    const mo = new Moment(n); s.mounts.appendChild(mo.root);
+    const t = mo.sheetT; if (G[n].until) s.poster(G[n].until); mo.render(t);
+  });
+} else {
+  root.innerHTML = `<div class="app"><aside class="side"><svg class="logo" viewBox="0 0 242 86"><use href="#logow" width="242" height="86"/></svg><h1>${esc(CFG.titulo.toUpperCase())} · GRÁFICAS</h1>
+  <div class="hint">Previsualización con los videos, la voz y la música. Espacio = play · ← → = ±1 s · N / P = gráfica siguiente / anterior. Los tiempos son los del edit.${CFG.provisorias.length ? ' Tomas sin video (imagen fija): ' + CFG.provisorias.join(', ') + '.' : ''}</div><div id="list"></div></aside>
+  <section class="main"><div class="view" id="view"></div><div class="ctrl"><button id="pp">▶ REPRODUCIR</button><span class="cur" id="cur">—</span><div class="mk"><input id="sc" type="range" min="0" max="${Math.round(TOTAL * 100)}" value="0"></div><span class="tm" id="tm"></span>
+  <select id="spd"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+  <label><input type="checkbox" id="vo" checked>Voz</label><label><input type="checkbox" id="mu" checked>Música</label><label><input type="checkbox" id="only">Solo gráficas</label></div></section></div>`;
+  const $ = id => document.getElementById(id), view = $('view'), list = $('list'), sc = $('sc');
+  const stage = new Stage(view, {});
+  const fit = () => { const r = view.getBoundingClientRect(); stage.setScale(Math.min(r.width / 1920, r.height / 1080) * .98); };
+  MODS.forEach(([name, ts]) => {
+    const h = document.createElement('h2'); h.textContent = name; list.appendChild(h);
+    ts.forEach(n => {
+      const b = H(`<button class="mbtn" id="b${n}"><b>T${String(n).padStart(2, '0')}</b><span>${esc(G[n].label)}</span><small>${mmss(T0[n])}</small></button>`);
+      b.onclick = () => { const mo = stage.cache[n] || (stage.cache[n] = new Moment(n)); seek(playing ? T0[n] : T0[n] + (G[n].until ? LEN[n] - .6 : mo.sheetT)); };
+      list.appendChild(b);
+    });
+  });
+  TAKES.forEach(n => { const m = document.createElement('i'); m.style.left = (T0[n] / TOTAL * 100) + '%'; sc.parentElement.appendChild(m); });
+  let T = 0, playing = false, rate = 1, last = null, curTake = null;
+  const voice = {}, music = new Audio(MUSIC || undefined); music.preload = 'auto'; music.volume = Math.min(1, Math.pow(10, CFG.musicaDb / 20));
+  const vo = n => voice[n] || (voice[n] = new Audio((SHOTS.find(s => s.n === n) || {}).audio || undefined));
+  function sound() {
+    let n = takeAt(T); if (T < VOA[n] && n > 1) n--;
+    if (n < N) vo(n + 1);
+    for (const k of Object.keys(voice)) if (+k !== n && !voice[k].paused) voice[k].pause();
+    const a = vo(n), d = T - VOA[n], o = VIN[n] + d; a.playbackRate = rate;
+    if (playing && $('vo').checked && d >= 0 && d < VLEN[n]) { if (Math.abs(a.currentTime - o) > .3) a.currentTime = o; if (a.paused) a.play().catch(() => {}); }
+    else if (!a.paused) a.pause();
+    music.playbackRate = rate;
+    if (playing && $('mu').checked) { if (Math.abs(music.currentTime - T) > .4) music.currentTime = T; if (music.paused) music.play().catch(() => {}); }
+    else if (!music.paused) music.pause();
+  }
+  function draw() {
+    stage.background(T, playing, rate); stage.graphics(T); sound();
+    sc.value = Math.round(T * 100); $('tm').textContent = fmt(T) + ' / ' + mmss(TOTAL);
+    let cur = null; for (const n of TAKES) if (T >= T0[n] && T < T0[n] + LEN[n]) cur = n;
+    $('cur').textContent = 'T' + String(takeAt(T)).padStart(2, '0');
+    if (cur !== curTake) { curTake = cur; document.querySelectorAll('.mbtn').forEach(b => b.classList.toggle('on', b.id === 'b' + cur)); const b = $('b' + cur); if (b) b.scrollIntoView({ block: 'nearest' }); }
+  }
+  function loop(now) {
+    if (playing) { if (last !== null) T = Math.min(TOTAL - .01, T + Math.min(.1, (now - last) / 1000) * rate); if (T >= TOTAL - .02) setPlay(false); }
+    last = now; draw(); requestAnimationFrame(loop);
+  }
+  function setPlay(v) { playing = v; if (v && T >= TOTAL - .05) T = 0; $('pp').textContent = v ? '❚❚ PAUSA' : '▶ REPRODUCIR'; }
+  function seek(t) { T = Math.min(Math.max(0, t), TOTAL - .01); draw(); }
+  $('pp').onclick = () => setPlay(!playing);
+  sc.oninput = e => seek(e.target.value / 100);
+  $('spd').onchange = e => { rate = +e.target.value; };
+  $('only').onchange = e => { stage.bgh.classList.toggle('chk', e.target.checked); };
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); setPlay(!playing); }
+    else if (e.key === 'ArrowRight') seek(T + 1); else if (e.key === 'ArrowLeft') seek(T - 1);
+    else if (e.key === 'n' || e.key === 'N') { const n = TAKES.find(n => T0[n] > T + .3); if (n) seek(T0[n]); }
+    else if (e.key === 'p' || e.key === 'P') { const n = [...TAKES].reverse().find(n => T0[n] < T - 1.2); if (n) seek(T0[n]); }
+  });
+  fit(); if (q.get('t') != null) T = +q.get('t'); requestAnimationFrame(loop);
+}
+
+</script>
+</body>
+</html>

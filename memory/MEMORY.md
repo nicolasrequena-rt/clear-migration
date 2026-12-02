@@ -1,0 +1,26 @@
+- [Night evacuation = coverall, not jackets](feedback_clear_night_coverall.md) — Clear plan de evacuación: mameluco en tomas nocturnas; moto con jinete grande
+- [Continuidad entre escenas](feedback_clear_continuidad.md) — peligro y persona en el mismo cuadro, un lugar ancla; P20B/P2b, no P2a
+- [No Python en esta PC](feedback_no_python.md) — le reinicia la computadora; usar PowerShell/Node/ffmpeg
+- [Pipeline de videos Clear](project_pipeline_videos_clear.md) — pasos y decisiones de Evacuación a repetir en Línea de Fuego
+- [Orden de modelos de video](feedback_clear_modelo_video.md) — MiniMax H3/Omni, luego Kling 4.0, luego Seedance 2.5
+- [Skills V2 de Roger That](reference_skills_v2.md) — dónde están las 12 skills y sus scripts probados
+- [Onboarding y marca Roger That](reference_onboarding_marca_rt.md) — doc de editores, logo y colores RT, cómo sacar links de Drive
+- [Gráficas: líneas de arriba grandes](feedback_clear_graficas.md) — antetítulos ~45 px a 1080p
+- [Edit con aire en la VO](feedback_clear_aire_vo.md) — voces separadas, ~1 s mínimo entre frases
+- [VO rioplatense: «ll»](feedback_clear_vo_rioplatense.md) — «llave» → «yave», resto «sh»; solo en el texto que va a ElevenLabs
+- [VO: tags variados, confident primero](feedback_clear_vo_tags_variados.md) — sin serious ni calm (usar neutral, confident, focused)
+- [Rondas de cambios por markers](feedback_clear_rondas_de_cambios.md) — markers rojos en clips, carpeta CAMBIOS_fecha; avisos en calma, personajes de las hojas, fugas hacia atrás
+- [Plugins de pista en Premiere](reference_premiere_plugins_pista.md) — el conector no los copia; cómo hacerlo en el .prproj; voces alternativas de Evacuación
+- [PDF a imagen sin poppler](reference_pdf_laminas.md) — Windows.Data.Pdf desde PowerShell; pdftotext no ve el texto de las imágenes
+- [Fallas de Nano Banana en frames](reference_nano_banana_fallas.md) — candado, triángulo de riesgo, cambios de escala, guantes duplicados, enchufes europeos
+- [Disco C: casi lleno](project_disco_c_lleno.md) — revisar espacio antes de descargar; usar vistas previas
+- [Fallas de MiniMax H3 Max](reference_minimax_h3_max_fallas.md) — mueve el equipo de bombeo (se congela en local); bloquea siluetas humanas; 480/640 créditos
+- [Riesgo Eléctrico: voz Lionel](project_riesgo_electrico_voz.md) — ronda de markers del 01/12 aplicada en EDIT_V02; sin guardar; pendientes
+- [Render y referencia en esta PC](reference_render_xml_esta_pc.md) — espacio en E:, ffmpeg de Pinokio, corrección de color del mp4
+- [Fallas de Kling 4.0 Omni](reference_kling40_omni_fallas.md) — corta a mitad de clip, mueve el equipo de bombeo; 190 créditos/s
+- [Tracker de proyectos](reference_tracker_proyectos.md) — link del Google Sheet, entregas del 13/11 fuera de la unidad, el conector de Sheets no tiene permiso
+- [Línea de Fuego: voz Lionel](project_linea_de_fuego_voz.md) — VO vigente desde el 01/12 y cómo se reemplazó en Premiere
+- [Conector de Premiere: límites al editar](reference_premiere_conector_edicion.md) — duraciones, bloqueo por recuperación, markers
+- [Google Flow desde el chat](reference_google_flow_chrome.md) — con Claude in Chrome; link del proyecto Trabajo en Altura
+- [Protección Respiratoria: first frames](project_proteccion_respiratoria_frames.md) — 71 frames listos el 02/12; maestras V02; escala pendiente en 3 tomas
+- [VO de Clear: Lionel por defecto](feedback_clear_voz_lionel_por_defecto.md) — desde 02/12; skills actualizados; cómo generar y bajar

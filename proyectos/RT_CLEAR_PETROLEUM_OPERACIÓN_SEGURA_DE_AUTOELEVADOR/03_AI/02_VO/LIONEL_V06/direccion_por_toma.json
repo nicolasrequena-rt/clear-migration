@@ -1,0 +1,192 @@
+[
+  {
+    "toma": 1,
+    "prompt": "[confident] Tomás espera del otro lado del cruce.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 2,
+    "prompt": "[confident] Desde el asiento, Fernanda ve las cajas.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 3,
+    "prompt": "[confident] Pero a Tomás ya no lo ve.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 4,
+    "prompt": "[confident] ¿Cómo sabés que el camino está libre?",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 5,
+    "prompt": "[confident] La respuesta empieza antes de subir al equipo.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 6,
+    "prompt": "[confident] Para conducir, necesitás autorización de tu empleador.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 7,
+    "prompt": "[confident] La experiencia sola no te habilita.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 8,
+    "prompt": "[confident] La capacitación combina teoría, práctica y evaluación final.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 9,
+    "prompt": "[confident] Al empezar el turno, usá el erre o cuarenta y tres.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 10,
+    "prompt": "[confident] Recorré el equipo antes de completar el control.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 11,
+    "prompt": "[confident] Una rueda dañada merece atención antes de arrancar.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 12,
+    "prompt": "[confident] Revisá la fijación de las horquillas.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 13,
+    "prompt": "[confident] Si encontrás una pérdida, detené la puesta en marcha.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 14,
+    "prompt": "[confident] Avisá para que se evalúe la falla.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 15,
+    "prompt": "[confident] En el equipo apto, ajustá el asiento.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 16,
+    "prompt": "[confident] El cinturón te acompaña durante toda la maniobra.",
+    "estabilidad": 0.3
+  },
+  {
+    "toma": 17,
+    "prompt": "[confident] Comprobá que puedas ver por ambos espejos.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 18,
+    "prompt": "[confident] El aviso de retroceso tiene luz y sonido.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 19,
+    "prompt": "[confident] ¿Puede este equipo mover ese pallet?",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 20,
+    "prompt": "[confident] Buscá el peso en los datos de la carga.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 21,
+    "prompt": "[confident] Consultá la tabla para la configuración que vas a usar.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 22,
+    "prompt": "[confident] Si falta el dato, la carga espera.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 23,
+    "prompt": "[confident] Volvemos al cruce. ¿Dónde está Tomás ahora?",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 24,
+    "prompt": "[confident] Desde la cabina, el frente sigue tapado.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 25,
+    "prompt": "[confident] Antes de retroceder, comprobá el recorrido detrás tuyo.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 26,
+    "prompt": "[confident] Esperá hasta que la zona de maniobra quede libre.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 27,
+    "prompt": "[confident] Si la carga tapa el frente, circulá en reversa.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 28,
+    "prompt": "[confident] Mantené manos y pies dentro del equipo.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 29,
+    "prompt": "[confident] Nadie puede pasar por debajo de una carga.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 30,
+    "prompt": "[confident] En una rampa, seguí derecho y evitá girar.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 31,
+    "prompt": "[confident] ¿Y si alguien te pide que lo acerques?",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 32,
+    "prompt": "[confident] El autoelevador no lleva pasajeros en ninguna parte.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 33,
+    "prompt": "[confident] El celular queda guardado mientras conducís.",
+    "estabilidad": 0.3
+  },
+  {
+    "toma": 34,
+    "prompt": "[confident] Antes de retirarte, dejá la carga apoyada.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 35,
+    "prompt": "[confident] Al estacionar, bajá las horquillas hasta el piso.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 36,
+    "prompt": "[confident] Aplicá el freno de estacionamiento antes de bajar.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 37,
+    "prompt": "[warm] Tomás llega al módulo. Fernanda también termina su turno.",
+    "estabilidad": 0.5
+  },
+  {
+    "toma": 38,
+    "prompt": "[warm] Si no ves el recorrido, frená y comprobalo.",
+    "estabilidad": 0.5
+  }
+]

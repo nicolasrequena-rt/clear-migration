@@ -1,0 +1,19 @@
+{
+  "prefijo": "RT_CLEAR_PETROLEUM_PROTECCION_RESPIRATORIA",
+  "titulo": "Antes de respirar",
+  "raiz": "H:/Shared drives/028_CLEAR_PETROLEUM/RT_CLEAR_PETROLEUM_PROTECCION_RESPIRATORIA",
+  "fps": 24,
+  "ancho": 1920,
+  "alto": 1080,
+  "tomas": "04_WIP/EDITS/tomas.json",
+  "vo": { "patron": "03_AI/02_VO/ELEVEN_V4/{prefijo}_VO_S{nn}_ELEVENV4_V01.mp3" },
+  "clips": {
+    "tabla": "03_AI/04_PROMPTS/roger-that-clear-proteccion-respiratoria-video-prompts.md",
+    "carpeta": "03_AI/01_VIDEOS/"
+  },
+  "provisorias": { "patron": "03_AI/00_IMAGENES/FIRST_FRAMES/{prefijo}_FIRST_FRAME_S{nn}_{v}.png" },
+  "tiempos": { "entrada": 0.5, "cola": 0.6, "aire": 1.0, "respiroModulo": 1.0, "final": 3.0 },
+  "musica": { "archivo": "03_AI/03_MUSICA/{prefijo}_MUSICA_COMPLETA_ELEVENMUSIC_V01.mp3", "nivelDb": -15 },
+  "graficas": { "datos": "04_WIP/GRAFICAS/graficas-datos.js", "pie": "Salud Ocupacional" },
+  "edit": "04_WIP/EDITS/edit.json"
+}

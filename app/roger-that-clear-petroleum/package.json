@@ -1,0 +1,26 @@
+{
+  "name": "rt-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Roger Studio · app de producción de video con IA (Roger That)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @rt/web",
+    "build": "npm run build -w @rt/web",
+    "start": "npm run start -w @rt/web",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @rt/web",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

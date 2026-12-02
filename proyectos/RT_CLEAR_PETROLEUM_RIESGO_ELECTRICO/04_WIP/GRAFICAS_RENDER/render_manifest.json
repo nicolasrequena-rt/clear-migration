@@ -1,0 +1,282 @@
+{
+ "fps": 24,
+ "seqFrames": 9641,
+ "clips": [
+  {
+   "take": 1,
+   "start": 0,
+   "count": 122,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T01_TITULO-ANTES-DE-TOCAR_PRORES4444.mov"
+  },
+  {
+   "take": 5,
+   "start": 520,
+   "count": 112,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T05_PUEDE-MATARTE_PRORES4444.mov"
+  },
+  {
+   "take": 7,
+   "start": 785,
+   "count": 142,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T07_ELECTRICIDAD_PRORES4444.mov"
+  },
+  {
+   "take": 12,
+   "start": 1446,
+   "count": 120,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T12_NO-SE-VE-NI-SE-OYE_PRORES4444.mov"
+  },
+  {
+   "take": 14,
+   "start": 1712,
+   "count": 132,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T14_TU-CUERPO-ES-CONDUCTOR_PRORES4444.mov"
+  },
+  {
+   "take": 15,
+   "start": 1844,
+   "count": 151,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T15_RIESGO-ELECTRICO_PRORES4444.mov"
+  },
+  {
+   "take": 17,
+   "start": 2104,
+   "count": 140,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T17_TRES-CONDICIONES_PRORES4444.mov"
+  },
+  {
+   "take": 18,
+   "start": 2244,
+   "count": 184,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T18_ELECTRIZACION-Y-ELECTROCUCION_PRORES4444.mov"
+  },
+  {
+   "take": 19,
+   "start": 2428,
+   "count": 130,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T19_CONTACTO-DIRECTO_PRORES4444.mov"
+  },
+  {
+   "take": 20,
+   "start": 2558,
+   "count": 131,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T20_CONTACTO-INDIRECTO_PRORES4444.mov"
+  },
+  {
+   "take": 21,
+   "start": 2689,
+   "count": 116,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T21_ARCO-ELECTRICO_PRORES4444.mov"
+  },
+  {
+   "take": 22,
+   "start": 2805,
+   "count": 117,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T22_INCENDIO-O-EXPLOSION_PRORES4444.mov"
+  },
+  {
+   "take": 24,
+   "start": 3090,
+   "count": 142,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T24_7-MILIAMPERIOS_PRORES4444.mov"
+  },
+  {
+   "take": 25,
+   "start": 3232,
+   "count": 127,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T25_10-A-15-MILIAMPERIOS_PRORES4444.mov"
+  },
+  {
+   "take": 26,
+   "start": 3359,
+   "count": 141,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T26_30-MILIAMPERIOS-FIBRILACION_PRORES4444.mov"
+  },
+  {
+   "take": 27,
+   "start": 3500,
+   "count": 82,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T27_PRINCIPAL-CAUSA-DE-MUERTE_PRORES4444.mov"
+  },
+  {
+   "take": 31,
+   "start": 4024,
+   "count": 126,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T31_INTENSIDAD-Y-TIEMPO_PRORES4444.mov"
+  },
+  {
+   "take": 34,
+   "start": 4417,
+   "count": 206,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T34_AISLAMIENTO_PRORES4444.mov"
+  },
+  {
+   "take": 35,
+   "start": 4623,
+   "count": 127,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T35_PUESTA-A-TIERRA_PRORES4444.mov"
+  },
+  {
+   "take": 36,
+   "start": 4750,
+   "count": 135,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T36_EQUIPOTENCIALIDAD_PRORES4444.mov"
+  },
+  {
+   "take": 37,
+   "start": 4885,
+   "count": 151,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T37_BARRERAS-Y-ENVOLVENTES_PRORES4444.mov"
+  },
+  {
+   "take": 38,
+   "start": 5036,
+   "count": 163,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T38_DISTANCIAS-DE-SEGURIDAD_PRORES4444.mov"
+  },
+  {
+   "take": 39,
+   "start": 5199,
+   "count": 145,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T39_INTERRUPTOR-DIFERENCIAL_PRORES4444.mov"
+  },
+  {
+   "take": 40,
+   "start": 5344,
+   "count": 143,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T40_BAJA-TENSION_PRORES4444.mov"
+  },
+  {
+   "take": 42,
+   "start": 5610,
+   "count": 164,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T42_PERMISO-DE-TRABAJO_PRORES4444.mov"
+  },
+  {
+   "take": 43,
+   "start": 5774,
+   "count": 225,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T43_QUE-DEFINE-EL-PERMISO_PRORES4444.mov"
+  },
+  {
+   "take": 45,
+   "start": 5999,
+   "count": 136,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T45_SOLICITANTE_PRORES4444.mov"
+  },
+  {
+   "take": 46,
+   "start": 6135,
+   "count": 136,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T46_AUTORIZANTE_PRORES4444.mov"
+  },
+  {
+   "take": 47,
+   "start": 6271,
+   "count": 140,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T47_EMPLEADA-AUTORIZADA_PRORES4444.mov"
+  },
+  {
+   "take": 48,
+   "start": 6411,
+   "count": 126,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T48_PARTICIPANTE_PRORES4444.mov"
+  },
+  {
+   "take": 49,
+   "start": 6537,
+   "count": 165,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T49_TIPOS-DE-PERMISO_PRORES4444.mov"
+  },
+  {
+   "take": 53,
+   "start": 7160,
+   "count": 114,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T53_CINCO-REGLAS-DE-ORO_PRORES4444.mov"
+  },
+  {
+   "take": 54,
+   "start": 7274,
+   "count": 125,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T54_REGLA-1-CORTAR_PRORES4444.mov"
+  },
+  {
+   "take": 55,
+   "start": 7399,
+   "count": 117,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T55_REGLA-2-BLOQUEAR_PRORES4444.mov"
+  },
+  {
+   "take": 56,
+   "start": 7516,
+   "count": 117,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T56_PELIGRO-NO-OPERAR_PRORES4444.mov"
+  },
+  {
+   "take": 57,
+   "start": 7633,
+   "count": 149,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T57_REGLA-3-VERIFICAR_PRORES4444.mov"
+  },
+  {
+   "take": 58,
+   "start": 7782,
+   "count": 101,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T58_REGLA-4-PONER-A-TIERRA_PRORES4444.mov"
+  },
+  {
+   "take": 59,
+   "start": 7883,
+   "count": 94,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T59_REGLA-5-SENALIZAR_PRORES4444.mov"
+  },
+  {
+   "take": 60,
+   "start": 7977,
+   "count": 125,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T60_REGISTRO-PO-37-Y-RO-95_PRORES4444.mov"
+  },
+  {
+   "take": 63,
+   "start": 8326,
+   "count": 193,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T63_ERROR-Y-CORRECTO-ADAPTADORES_PRORES4444.mov"
+  },
+  {
+   "take": 64,
+   "start": 8519,
+   "count": 165,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T64_ERROR-Y-CORRECTO-CABLE-DANADO_PRORES4444.mov"
+  },
+  {
+   "take": 65,
+   "start": 8684,
+   "count": 193,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T65_ERROR-Y-CORRECTO-AGUA_PRORES4444.mov"
+  },
+  {
+   "take": 66,
+   "start": 8877,
+   "count": 180,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T66_ERROR-Y-CORRECTO-SISTEMA-DE-SEGURIDAD_PRORES4444.mov"
+  },
+  {
+   "take": 67,
+   "start": 9057,
+   "count": 141,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T67_FORMACION-Y-AUTORIZACION_PRORES4444.mov"
+  },
+  {
+   "take": 69,
+   "start": 9314,
+   "count": 99,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T69_CONSIDERA-QUE-TIENE-TENSION_PRORES4444.mov"
+  },
+  {
+   "take": 70,
+   "start": 9413,
+   "count": 228,
+   "file": "RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_GFX_T70_CIERRE-CON-LOGO_PRORES4444.mov"
+  }
+ ]
+}

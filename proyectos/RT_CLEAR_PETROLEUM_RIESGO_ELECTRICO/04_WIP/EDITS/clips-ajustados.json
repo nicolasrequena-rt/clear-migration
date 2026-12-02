@@ -1,0 +1,200 @@
+[
+ {
+  "n": 3,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S03_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0,
+  "reencuadre": 1.14,
+  "tapado": false,
+  "dur": 6.58,
+  "alcanza": true
+ },
+ {
+  "n": 5,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S05_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0,
+  "reencuadre": 1.14,
+  "tapado": false,
+  "dur": 6.58,
+  "alcanza": true
+ },
+ {
+  "n": 9,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S09_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 3.1,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 6.08,
+  "alcanza": true
+ },
+ {
+  "n": 10,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S10_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 1.6,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 5.58,
+  "alcanza": true
+ },
+ {
+  "n": 14,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S14_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0.6,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 6.08,
+  "alcanza": true
+ },
+ {
+  "n": 15,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S15_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 2.4,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 6.88,
+  "alcanza": true
+ },
+ {
+  "n": 18,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S18_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 1.8,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 8.25,
+  "alcanza": true
+ },
+ {
+  "n": 23,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S23_MINIMAXH3MAX_V02_AJUSTADO.mp4",
+  "cola": 5.3,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 7.58,
+  "alcanza": true
+ },
+ {
+  "n": 34,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S34_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 2.7,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 9.17,
+  "alcanza": true
+ },
+ {
+  "n": 36,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S36_MINIMAXH3MAX_V02_AJUSTADO.mp4",
+  "cola": 4.3,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 6.21,
+  "alcanza": true
+ },
+ {
+  "n": 39,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S39_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0,
+  "reencuadre": 0,
+  "tapado": true,
+  "dur": 6.58,
+  "alcanza": true
+ },
+ {
+  "n": 49,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S49_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 4,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 7.46,
+  "alcanza": true
+ },
+ {
+  "n": 51,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S51_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 4.9,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 8.38,
+  "alcanza": true
+ },
+ {
+  "n": 54,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S54_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0,
+  "reencuadre": 1.18,
+  "tapado": false,
+  "dur": 6.58,
+  "alcanza": true
+ },
+ {
+  "n": 57,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S57_MINIMAXH3MAX_V02_AJUSTADO.mp4",
+  "cola": 0,
+  "reencuadre": 1.19,
+  "tapado": false,
+  "dur": 6.58,
+  "alcanza": true
+ },
+ {
+  "n": 61,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S61_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 2.4,
+  "reencuadre": 1.1,
+  "tapado": false,
+  "dur": 5.88,
+  "alcanza": true
+ },
+ {
+  "n": 63,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S63_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 2.1,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 8.63,
+  "alcanza": true
+ },
+ {
+  "n": 64,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S64_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 1,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 7.46,
+  "alcanza": true
+ },
+ {
+  "n": 65,
+  "rel": "MINIMAXH3MAX_768p_8s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S65_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0.7,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 8.63,
+  "alcanza": true
+ },
+ {
+  "n": 66,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S66_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 1.6,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 8.08,
+  "alcanza": true
+ },
+ {
+  "n": 68,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S68_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 0,
+  "reencuadre": 1.16,
+  "tapado": false,
+  "dur": 6.58,
+  "alcanza": true
+ },
+ {
+  "n": 70,
+  "rel": "MINIMAXH3MAX_768p_6s/RT_CLEAR_PETROLEUM_RIESGO_ELECTRICO_CLIP_S70_MINIMAXH3MAX_V01_AJUSTADO.mp4",
+  "cola": 3.6,
+  "reencuadre": 0,
+  "tapado": false,
+  "dur": 10.08,
+  "alcanza": true
+ }
+]
